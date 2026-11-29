@@ -1,0 +1,61 @@
+/* The home page's own layout: the opening, the band with the ribbon, the hop, the demo, the device cards. The menu,
+   the footer and the column are in shell.css, shared with every page; the pieces are in pieces.css. Sizes and
+   spacing come from base.css. Every class here starts with "s-" (pieces: "p-"), so nothing collides with the
+   demo's names. */
+/* The opening: it speaks in small messages, shaped like the app's incoming chat bubbles at reading size. They are a
+   shade darker than the button's glass and their words a shade softer than its white, so the button stands out. */
+.s-open { display: flex; align-items: center; justify-content: center; min-height: calc(100svh - var(--sp-900)); padding: var(--sp-900) var(--sp-200) var(--sp-600); }
+.s-thread { display: flex; flex-direction: column; align-items: flex-start; }
+/* One turn: the message, and the typing dots that stand in its place first */
+.s-turn { position: relative; max-width: 100%; }
+.s-turn + .s-turn { margin-top: var(--sp-75); }
+.s-say { max-width: 100%; padding: var(--sp-100) var(--sp-200); border-radius: var(--r-3xl); background: var(--s1); color: #E8E8E8; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); font-size: 18px; line-height: 28px; }
+/* Under the messages: the one action as wide as they are, its fine print, the other devices */
+.s-under { display: grid; gap: var(--sp-200); justify-items: center; width: 100%; margin-top: var(--sp-400); }
+.s-get { width: 100%; }
+.s-fine { text-align: center; }
+.s-fine > span { display: block; }
+/* On a phone the build's size and needs go on a line of their own */
+@media (max-width: 479px) { .s-fine-dot { display: none; } .s-fine-b:not([hidden]) { display: block; } }
+/* The button and what is under it are there the moment the page opens: nothing here waits or fades in.
+   The outside review, where "No outside security audit yet" stood: one button of dark glass (the main button is white), that says only "Reviewed by" and zauth's mark and opens their report. The mark is zauth's own; its
+   lowest dots sit on the same line as the words. */
+.s-zauth { height: 46px; padding: 0 22px; font-family: var(--mono); font-size: 11.5px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); background: var(--p-glass); box-shadow: var(--p-glass-edge); }
+.s-zauth:hover { filter: brightness(1.14); }
+/* A small label and the mark, as on a maker's plate: "Reviewed by" in the fine print's own type, then zauth's mark as
+   the larger thing. The label sits level with the middle of the mark's small letters, and that line is the middle of
+   the button. The mark's two tall letters rise above it; they are left out of the height (the margin), so nothing
+   in the button looks dropped. */
+.s-zauth-in { display: inline-flex; align-items: center; gap: 10px; }
+.s-zauth-in > span { transform: translateY(0.5px); }
+.s-zauth img { display: block; flex: none; width: 64px; height: 20px; margin-top: -7px; }
+
+/* The band between the opening and the demo: the ribbon, and one line saying its people are made up */
+.s-band { display: flex; flex-direction: column; align-items: center; gap: var(--sp-100); padding-bottom: var(--sp-700); }
+.s-band .p-ribbon { max-width: 1184px; }
+/* At phone width the ribbon is not shown: one and a half cards fit, and it moved together with the two phones.
+   The line about made up people moves under the two phones there. */
+.s-narrow { display: none; }
+@media (max-width: 720px) {
+  .s-band { display: none; }
+  .s-narrow { display: block; }
+}
+
+/* One hop and the sentence about it: the two phones, then the decode line, as one block before the demo */
+.s-hop { display: flex; flex-direction: column; align-items: center; gap: var(--sp-400); padding: 0 var(--sp-200) var(--sp-700); }
+.s-decode-row { display: flex; justify-content: center; max-width: 100%; }
+
+/* The one object below: the demo. Its label, switch, phone and note all sit on the middle line. */
+.s-demo, .s-getblock { display: flex; justify-content: center; padding: 0 var(--sp-200); }
+.s-demo { padding-bottom: var(--sp-900); }
+.s-demo .s-col { display: flex; flex-direction: column; align-items: center; gap: var(--sp-300); }
+.s-demo .p-dz { margin: var(--sp-75) 0; }
+.s-demo-foot { display: flex; flex-direction: column; align-items: center; gap: var(--sp-100); max-width: 36ch; text-align: center; color: var(--faint); }
+
+/* The device cards: one column on a phone, two by two from a tablet up */
+.s-getblock { flex-direction: column; align-items: center; gap: var(--sp-300); padding-bottom: var(--sp-900); }
+.s-cards { display: grid; gap: var(--sp-100); width: 100%; max-width: 400px; }
+@media (min-width: 640px) { .s-cards { grid-template-columns: 1fr 1fr; max-width: 560px; } }
+
+@media (prefers-reduced-motion: reduce) {
+}

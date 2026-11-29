@@ -1,0 +1,129 @@
+<header class="s-head">
+  <p class="label">The coin</p>
+  <h1 id="title">The Shinobu coin</h1>
+  <p class="s-lead">A token on Solana. A wallet that holds any amount of it opens the holders' area on this site. The
+    app itself is free and needs no coin.</p>
+  <!-- The coin's contract address, copied by script from the dark room page's chip. holder.php checks this coin. -->
+  <div class="c-ca">
+    <button class="p-b p-chip s-ca" type="button" data-ca="7pZ5HMPTFQsLP6D8Zg6VfgjbKRycitG3H4Dq7cmBpump" aria-label="Copy the contract address 7pZ5HMPTFQsLP6D8Zg6VfgjbKRycitG3H4Dq7cmBpump"><span class="label">CA</span><span class="s-ca-full">7pZ5HMPTFQsLP6D8Zg6VfgjbKRycitG3H4Dq7cmBpump</span><span class="s-ca-short" aria-hidden="true">7pZ5HM…cmBpump</span><span class="label" data-copy-word>Copy</span></button>
+    <p class="s-note">Only this address is the coin.</p>
+  </div>
+</header>
+
+<section class="s-sec" aria-labelledby="area-title">
+  <h2 id="area-title">The holders' area</h2>
+  <p>Check your wallet once and the area opens.</p>
+
+  <ol class="gate" id="gate">
+    <li id="c-wallet" data-on="now">
+      <div class="gate-top"><h2>Connect your wallet</h2><svg class="gate-tick" aria-hidden="true"><use href="#i-check-bold"></use></svg></div>
+      <div class="gate-body">
+        <p>The page asks your Solana wallet for its address. It can't move anything.</p>
+        <div class="s-acts"><button class="p-b p-sheen" id="b-connect" type="button">Connect wallet</button></div>
+        <p class="say" id="say-wallet" role="status" aria-live="polite"></p>
+      </div>
+    </li>
+    <li id="c-proof" data-on="wait">
+      <div class="gate-top"><h2>Prove you hold the coin</h2><svg class="gate-tick" aria-hidden="true"><use href="#i-check-bold"></use></svg></div>
+      <div class="gate-body" hidden>
+        <p>Your wallet signs a short message. It is not a transaction and costs nothing. shinobu.app checks the
+        signature and whether the wallet holds any of the coin, then forgets it.</p>
+        <div class="s-acts"><button class="p-b p-sheen" id="b-sign" type="button">Sign the message</button></div>
+        <p class="say" id="say-proof" role="status" aria-live="polite"></p>
+      </div>
+    </li>
+  </ol>
+  <p class="label c-pass" id="pass" role="status" hidden>This wallet holds the coin · Open until you close this tab</p>
+  <noscript><p class="s-note">The wallet check needs JavaScript.</p></noscript>
+
+  <!-- What the area holds today. One entry per holders' feature: to add one, copy the <li>, name its page in
+       data-open, and give it a name and one line. coin.js turns "Holders only" into an Open button once the
+       check has passed.
+       The iPhone test build is the one entry with no lock here: its check is on the download page, where a wallet
+       address is pasted, so its Open button is always there and coin.js leaves it alone. -->
+  <h3 class="label c-group c-live">For holders today</h3>
+  <ul class="c-area" id="area" aria-label="For holders today">
+    <li class="c-item" data-open="darkroom.html">
+      <div class="c-what"><h3>The dark room</h3><p>An assistant with no filter that runs in your own browser. For adults. It can be wrong.</p></div>
+      <span class="label c-state">Holders only</span>
+    </li>
+    <li class="c-item c-open">
+      <div class="c-what"><h3>The iPhone test build</h3><p>An early test build, through Apple's TestFlight. It can break. You unlock it on the download page with your wallet's address.</p></div>
+      <a class="p-b p-chip" href="download.html#iphone" aria-label="Open the iPhone test build on the download page">Open</a>
+    </li>
+  </ul>
+
+  <!-- What the owner plans for holders (their pick of 2026-11-21: six of seven ideas; the sixth, "The Tor build
+       first", left this list on 2026-11-24 because Tor is in the public installers). None of it is built: these
+       rows carry no button and no link, and coin.js leaves them alone. When one is built, take its row out of here
+       and give it an entry with data-open in the list above. -->
+  <h3 class="label c-group c-next">Next for holders · planned, not built</h3>
+  <p class="s-note">None of these exists yet. They are plans, not promises, like the <a href="roadmap.html">roadmap</a>. Shinobu is free
+    for everyone and has no ads. The coin only opens extras.</p>
+  <ul class="c-road" id="planned" aria-label="Planned for holders, not built">
+    <li><b>Desktop and Android test builds first</b><span>New Windows, Mac and Android builds before everyone else.</span><i class="label">Planned</i></li>
+    <li><b>A bigger dark room</b><span>A choice of larger models, not only the small one.</span><i class="label">Planned</i></li>
+    <li><b>Roadmap votes</b><span>Vote on what gets built next by signing a message. No transaction, no cost.</span><i class="label">Planned</i></li>
+    <li><b>Progress first</b><span>Films and build notes before they go public.</span><i class="label">Planned</i></li>
+    <li><b>A feedback line</b><span>A direct way to report bugs and ask for features.</span><i class="label">Planned</i></li>
+  </ul>
+
+  <details class="s-fold"><summary>How the check works</summary>
+    <div class="s-fold-in">
+      <ul>
+        <li><h3>Any amount counts</h3><p>The wallet has to hold more than zero of the coin. There are no levels.</p></li>
+        <li><h3>A signature, not a transaction</h3><p>Your wallet signs a short message that names the wallet, the time, this site and a number that works once. It costs nothing and can't move anything.</p></li>
+        <li><h3>Checked, then forgotten</h3><p>shinobu.app receives your wallet address and the signed message, asks a public Solana node whether the wallet holds the coin, and keeps nothing beyond a minute. For that minute it keeps a scrambled fingerprint of the wallet with the answer, so that nobody can overload the check. The node sees shinobu.app's address and your wallet address.</p></li>
+        <li><h3>Kept in this tab</h3><p>A passed check is remembered in this browser tab until you close it, so the dark room does not ask again.</p></li>
+      </ul>
+    </div>
+  </details>
+  <p class="s-note">The lock is a soft one. What it opens runs in your own browser, and the dark room's model is public
+    on Hugging Face. The check only saves holders the work of setting it up.</p>
+</section>
+
+<!-- The roadmap has its own page (roadmap.html). Only the way to it is here, so no second list can go out of date. -->
+<section class="s-sec" aria-labelledby="road-title">
+  <h2 id="road-title">Roadmap</h2>
+  <p>What works today, what is being built, and what comes after. Plans, not promises. No dates.</p>
+  <div class="s-acts"><a class="p-b p-chip" href="roadmap.html">Open the roadmap</a></div>
+  <p class="s-note">The coin opens extras. It is not a share of anything.</p>
+</section>
+
+<section class="s-sec" aria-labelledby="notes-title">
+  <h2 id="notes-title">Notes from holders</h2>
+  <p>One line per wallet that holds the coin. It stays here for everyone to read.</p>
+
+  <div class="c-write">
+    <label class="label" for="note">Your note</label>
+    <input class="c-field" id="note" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Leave one line">
+    <div class="s-acts">
+      <button class="p-b p-chip" id="b-note" type="button" disabled>Sign and leave it</button>
+      <span class="label c-left" id="note-left">120 left</span>
+      <button class="p-b p-chip c-plain" id="b-unnote" type="button">Remove my note</button>
+    </div>
+    <p class="c-say" id="say-note" role="status" aria-live="polite"></p>
+  </div>
+  <!-- notes.js shows the sentence about approval when notes.php says notes wait for it. -->
+  <p class="s-note">Signing costs nothing and is not a transaction. No links, names or addresses. A new note replaces
+    your old one.<span id="note-waits" hidden> A note shows once it is approved.</span> shinobu.app keeps the note
+    and the time, not your wallet address. Notes that break the rules are taken down.</p>
+
+  <!-- notes.js fills this list from notes.php, newest first, as plain text. -->
+  <ul class="c-notes" id="notes" aria-label="Notes from holders" aria-live="polite">
+    <li class="c-quiet">Loading the notes</li>
+  </ul>
+
+  <!-- For moderators only: notes.js shows this when the page's address ends in #moderate. Nothing here works without
+       a wallet that notes.php knows as a moderator's. -->
+  <div class="c-mod" id="mod" hidden>
+    <p class="label">Moderation · needs a moderator's wallet</p>
+    <div class="s-acts">
+      <button class="p-b p-chip" id="b-mod" type="button">Show all notes</button>
+      <button class="p-b p-chip" id="b-mod-all" type="button" hidden>Approve all waiting</button>
+    </div>
+    <p class="c-say" id="say-mod" role="status" aria-live="polite"></p>
+    <ul class="c-notes" id="mod-list" aria-label="All notes, for moderators"></ul>
+  </div>
+  <noscript><p class="s-note">Reading and leaving notes needs JavaScript.</p></noscript>
+</section>

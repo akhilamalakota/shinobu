@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': this page can't send anything anywhere, so the invite in the #fragment stays in the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Join a group on Shinobu</title>
+<meta name="description" content="You were invited to a Shinobu group. Shinobu is a free messaging app that works without internet.">
+<link rel="icon" href="favicon-dark.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=19">
+<link rel="stylesheet" href="shell.css?v=19">
+<link rel="stylesheet" href="pieces.css?v=19">
+<script src="join.js?v=19" defer></script>
+<script src="field.js?v=19" defer></script>
+</head>
+<body class="simple">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="s-nav">
+  <div class="s-bar">
+    <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+    <nav class="s-links" aria-label="Pages">
+      <a href="travels.html">How it travels</a>
+      <a href="questions.html">Questions</a>
+      <a href="outages.html">Outages</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="coin.html">Coin</a>
+      <a href="review.html">Review</a>
+      <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a>
+    </nav>
+    <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+    <!-- On a phone: one button that opens all the pages. It needs no script: the browser opens and closes the sheet
+         (the popover attribute), also on a tap beside it or the Esc key. The sheet's first row repeats the bar, so
+         the bar seems to unroll into the list. Where a browser can't do that, the row of chips above shows instead. -->
+    <button class="p-b p-chip s-menu-btn" type="button" popovertarget="s-menu" aria-label="Menu: all pages"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="s-menu" id="s-menu" popover>
+      <div class="s-menu-top">
+        <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+        <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+        <button class="p-b p-chip s-menu-btn s-menu-x" type="button" popovertarget="s-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+      <nav class="s-menu-list" aria-label="Pages"><a href="travels.html">How it travels</a><a href="questions.html">Questions</a><a href="outages.html">Outages</a><a href="roadmap.html">Roadmap</a><a href="coin.html">Coin</a><a href="review.html">Review</a><a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="s-page">
+<header class="s-head">
+  <p class="label" id="kicker">You're invited to a Shinobu group</p>
+  <h1 id="title">Join the group</h1>
+</header>
+
+<section class="s-sec" id="ok" hidden>
+  <p class="s-code">Code: <bdi id="code"></bdi></p>
+  <p id="admins"></p>
+  <p>Shinobu is a free messaging app that keeps working without internet. Open this invite in the app to join.</p>
+  <div class="s-acts">
+    <a class="p-b p-sheen" id="open" href="shinobu://join">Open in Shinobu</a>
+    <button class="p-b p-chip" id="copy" type="button">Copy invite</button>
+  </div>
+  <p class="s-note" id="copied" role="status" aria-live="polite"></p>
+  <p class="s-note">Nothing happens? Install Shinobu below, then come back and tap “Open in Shinobu”, or copy the
+  invite and paste it in the app under “Join a group”.</p>
+</section>
+
+<section class="s-sec" id="bad" hidden>
+  <p>This invite link is incomplete. Ask whoever sent it for a new one, or for the group code.</p>
+</section>
+
+<noscript>
+  <p class="s-note">To read this invite, turn on JavaScript for this page. It stays on your phone: the page sends nothing anywhere.</p>
+</noscript>
+
+<section class="s-sec" aria-labelledby="download">
+  <h2 id="download">Get Shinobu</h2>
+  <div class="s-acts"><a class="p-b p-chip" href="download.html">Download</a></div>
+  <p>No internet? Ask a friend who has Shinobu on Android to share the app with you over Quick Share.
+  It works phone to phone, without a network.</p>
+  <p class="s-note">The invite (everything after “#” in this page's address) never reaches this website or anyone else:
+  browsers don't send it, and this page has no trackers. Anyone who has the invite can ask to join the group, so share
+  it only with people you trust.</p>
+</section>
+</main>
+
+<footer class="s-end" id="end">
+  <div class="s-col">
+    <p class="s-legal label"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:support@shinobu.app">support@shinobu.app</a></p>
+    <p class="s-legal-note label">This site uses no cookies, no trackers and no outside fonts or scripts.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,760 @@
+import Foundation
+import Network
+import UIKit
+import BlackoutCore
+
+/// Links to public Nostr relays while there is internet (spec/FORMAT.md, "Internet relays"), like Android's NostrLink.
+/// One peer for forwarding: the router gives it every packet and it hands the router what arrives for this phone's
+/// mailboxes. Packets written on this phone go up first. Anyone else's (this phone bridging its neighbourhood) go up
+/// only if no relay has them yet, and slowly, so the same packet isn't posted by every phone that holds it and relays
+/// don't throttle us (RelayOutbox). Each group has its own connections, key and subscription (RelayScope), so one
+/// connection never shows that two groups share a phone. Packets this phone only passes on go out with the Everyone
+/// channel's, whatever mailbox their id names (`Nostr.scope`); a link set takes only packets of its own mailboxes
+/// (`Nostr.takes`); and what came from the relays never goes back up (`MeshRouter.peerUp`, `FromRelays`). Scope links
+/// are touched only on `q`, start and stop included, so a link that was stopped never gets a new link set.
+final class NostrLink {
+    static let peer = "nostr"
+    /// Free public relays that stored a 22 KB event of this kind from a new key (tested 2026-11-06).
+    static let relays = ["wss://nos.lol", "wss://relay.damus.io", "wss://relay.primal.net", "wss://nostr.mom", "wss://nostr.oxtr.dev", "wss://relay.ditto.pub"]
+    /// Through Tor: nos.lol and nostr.mom don't answer Tor exits (tested 2026-11-06), so two others take their place.
+    static let torRelays = ["wss://relay.damus.io", "wss://relay.primal.net", "wss://nostr.oxtr.dev", "wss://relay.ditto.pub", "wss://relay.nostr.net", "wss://nostr.data.haus"]
+    #if DEBUG
+    /// Launch arguments `relays ws://127.0.0.1:7447`: the mock relay in tools/mock-relay instead of the public ones.
+    static var debugRelays: [String]?
+    #endif
+
+    /// One group's mailboxes; `id` is empty for the Everyone channel.
+    struct Scope { let id: String; let mailboxes: [UInt16] }
+
+    private let q = DispatchQueue(label: "nostr.scopes")
+    private let router: MeshRouter
+    private let scopes: () -> [Scope]
+    private let onRelays: (String) -> Void
+    private let packetKey: (String) -> String? // message id -> the packet this phone shows under it (MeshRouter.key), for reports
+    private let fromRelays: FromRelays         // the packets relays brought first; Engine gives them to the router after a restart
+    private let onStatus: (String?) -> Void
+    private let boxLock = NSLock()
+    private var boxes: [String: [UInt16]] = [:]   // guarded by boxLock: links read it on their own queues
+    private var links: [String: RelayScope] = [:] // scope id -> its links
+    private var running = false
+    private var viaTor: Bool
+    private var saver = false
+    private var linksUp = 0                       // scopes with at least one relay linked
+
+    // Off screen and back (see `leftScreen`). All on `q`.
+    private static let grace = 20.0       // seconds the links stay up once the app has left the screen
+    private static let errandTime = 25.0  // and for something this phone writes while it is off screen
+    private static let beatEvery = 2.0    // a timer that only runs while the app does:
+    private static let missed = 8.0       // a gap this long between two beats means the app was suspended
+    private var asleep = false            // the links are closed until the app is back on screen
+    private var offScreen = false
+    private var napId = 0                 // the rest that is due; a newer number cancels it
+    private var settled: (() -> Void)?    // told once the links have closed, or the app is back first
+    private var beat: DispatchSourceTimer?
+    private var lastBeat: UInt64 = 0      // on a clock that keeps counting while the phone sleeps
+    private var pathMonitor: NWPathMonitor?
+    private var pathKey: String?          // the network the links were made on ("" = none)
+    private var pathChange = 0            // counts its changes
+
+    init(router: MeshRouter, viaTor: Bool, scopes: @escaping () -> [Scope], packetKey: @escaping (String) -> String?,
+         fromRelays: FromRelays, onRelays: @escaping (String) -> Void, onStatus: @escaping (String?) -> Void) {
+        self.router = router; self.viaTor = Self.useTor(viaTor); self.scopes = scopes; self.packetKey = packetKey
+        self.fromRelays = fromRelays; self.onRelays = onRelays; self.onStatus = onStatus
+    }
+
+    /// The mock relay of debug builds is on this computer: Tor couldn't reach it.
+    private static func useTor(_ on: Bool) -> Bool {
+        #if DEBUG
+        if debugRelays != nil { return false }
+        #endif
+        return on
+    }
+
+    var isUp: Bool { q.sync { linksUp > 0 } }
+    var connected: Int { q.sync { links.values.map(\.connected).max() ?? 0 } }
+    var total: Int { Self.relays.count } // the Tor list is as long
+    /// With "Connect through Tor": true while traffic is known to leave through Tor, false while waiting. Nil without.
+    var throughTor: Bool? { q.sync { links[""]?.throughTor } }
+
+    private var ended = false // `stopAndWait` was called: this link never starts again; q
+
+    func start() { q.async { guard !self.ended else { return }; self.running = true; self.watchPath(); self.sync() } }
+
+    func stop() {
+        q.async {
+            self.running = false
+            self.links.values.forEach { $0.stop() }
+            self.links = [:]
+            self.stopWatching()
+        }
+    }
+
+    /// `stop`, for good (the engine was shut down: a group was left, or everything erased): returns once every link set
+    /// has closed its sockets and saved its lists, so nothing of this link is written afterwards. From any thread but
+    /// the links' queues.
+    func stopAndWait() {
+        let all = q.sync { () -> [RelayScope] in
+            running = false; ended = true // a late tap on "Internet" starts nothing: there is no engine behind this link any more
+            let l = Array(links.values); links = [:]
+            stopWatching(); napId += 1; settle()
+            return l
+        }
+        all.forEach { $0.stopAndWait() }
+        q.sync {} // their last `scopeUp(false)`: the router hears that the relays are gone
+    }
+
+    func setSaver(_ on: Bool) { q.async { self.saver = on; self.links.values.forEach { $0.setSaver(on) } } }
+    func setTor(_ on: Bool) { q.async { self.viaTor = Self.useTor(on); self.links.values.forEach { $0.setTor(Self.useTor(on)) } } }
+
+    /// The groups or their keys changed: new groups get their own links, and each link whose mailboxes changed asks for them. Any thread.
+    func resubscribe() { q.async { self.sync(); self.links.values.forEach { $0.resubscribe() } } }
+
+    /// Called by the router: a packet written on this phone goes up on the links of its group, and anything else with
+    /// the Everyone channel's (`Nostr.scope`). This phone's own wait a moment, at random, so the time a packet reaches
+    /// a relay says less about when it was written. `mine`: this very packet was written here, not another one under
+    /// its id. `from`: the link that brought it (`MeshRouter.source`), for its turn among the packets passed on
+    /// (`RelayOutbox`).
+    func send(_ p: Packet, mine: Bool, from: String = "") {
+        q.asyncAfter(deadline: .now() + (mine ? Double.random(in: 0..<8) : 0)) {
+            let id = Nostr.scope(p.id, mine: mine, boxes: self.boxLock.withLock { self.boxes })
+            (self.links[id] ?? self.links[""])?.send(p, mine: mine, from: from)
+        }
+    }
+
+    // MARK: - Off screen and back
+
+    /// The app left the screen. The links stay up for a moment (what is being sent still goes out, what arrives can
+    /// still alert), then close until the app is back. iOS suspends an app that is off screen and may take its sockets
+    /// away meanwhile without telling it: links kept across that look open and carry nothing, and through Tor never
+    /// come back by themselves. `then` runs once the links have closed, or the app is back first. Any thread.
+    func leftScreen(then: @escaping () -> Void) {
+        q.async {
+            self.offScreen = true
+            self.settle(); self.settled = then
+            self.restIn(Self.grace)
+        }
+    }
+
+    /// The time iOS gives an app off screen is about to end: the links close now. Any thread.
+    func restNow() { q.async { if self.offScreen { self.rest() } } }
+
+    /// The app is back on screen: links that were closed, or that the app was suspended with, are made anew; links that
+    /// only had a moment off screen are looked at (`RelayScope.nudge`). Any thread.
+    func backOnScreen() {
+        q.async {
+            let was = self.offScreen
+            self.offScreen = false; self.napId += 1
+            self.settle()
+            guard self.running else { self.asleep = false; return }
+            if self.asleep { self.wake() }
+            else if self.beat != nil && self.gap > Self.missed { self.lastBeat = Self.clock(); self.refresh("suspended") }
+            else if was { self.links.values.forEach { $0.nudge() } }
+        }
+    }
+
+    /// Something this phone writes has to go out while the app is off screen (a check-in given from an alert or through
+    /// Siri, a note on leaving): the links open for a moment. `then` as in `leftScreen`. Any thread.
+    func errand(then: @escaping () -> Void) {
+        q.async {
+            guard self.running, self.offScreen else { return then() }
+            self.settle(); self.settled = then
+            if self.asleep { self.wake() }
+            self.restIn(Self.errandTime)
+        }
+    }
+
+    /// The engine was started while the app is off screen (iOS relaunched it for Bluetooth): no links until the app is
+    /// on screen. Before `start`. Any thread.
+    func startOffScreen() { q.async { self.offScreen = true; self.asleep = true } }
+
+    private func restIn(_ s: Double) {
+        napId += 1
+        let id = napId
+        q.asyncAfter(deadline: .now() + s) { if id == self.napId && self.offScreen { self.rest() } }
+    }
+
+    private func rest() {
+        napId += 1
+        if !asleep {
+            asleep = true
+            closeLinks()
+            InAppTor.shared.rest()
+            note("relays rest")
+        }
+        settle()
+    }
+
+    private func wake() {
+        asleep = false
+        note("relays wake")
+        sync()
+    }
+
+    /// The links as they are can't be trusted (the app was suspended with them open, or the network under them is
+    /// another one now): they close, new ones are made, and Tor is repaired at its first use.
+    private func refresh(_ why: String) {
+        guard running, !asleep else { return }
+        note("relays refresh: \(why)")
+        closeLinks()
+        InAppTor.shared.rest()
+        sync()
+    }
+
+    /// Closes every link set and waits for it: their sockets are closed and their lists saved when this returns.
+    private func closeLinks() {
+        let all = Array(links.values)
+        links = [:]
+        all.forEach { $0.stopAndWait() }
+        stopBeat()
+    }
+
+    private func settle() { let s = settled; settled = nil; s?() }
+
+    private func note(_ s: String) {
+        #if DEBUG
+        DebugLog.write(s)
+        #endif
+    }
+
+    private static func clock() -> UInt64 { clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) }
+    private var gap: Double { Double(Self.clock() &- lastBeat) / 1e9 }
+
+    private func startBeat() {
+        guard beat == nil else { return }
+        lastBeat = Self.clock()
+        let t = DispatchSource.makeTimerSource(queue: q)
+        t.schedule(deadline: .now() + Self.beatEvery, repeating: Self.beatEvery)
+        t.setEventHandler { [weak self] in self?.onBeat() }
+        t.resume()
+        beat = t
+    }
+
+    private func stopBeat() { beat?.cancel(); beat = nil }
+
+    /// A beat that comes late: the app was suspended since the one before, with the links open. Off screen they
+    /// close (iOS woke the app for Bluetooth: no links then); on screen they are made anew.
+    private func onBeat() {
+        let late = gap > Self.missed
+        lastBeat = Self.clock()
+        guard late, running, !asleep else { return }
+        if offScreen { rest() } else { refresh("suspended") }
+    }
+
+    /// Another network (Wi-Fi to mobile data, a VPN that came up), or the network back after none: links made on the
+    /// old one are dead, though their sockets may not say so for minutes.
+    private func watchPath() {
+        guard pathMonitor == nil else { return }
+        let m = NWPathMonitor()
+        m.pathUpdateHandler = { [weak self] p in
+            guard let self else { return }
+            let key = p.status == .satisfied ? (p.availableInterfaces.first.map { "\($0.type) \($0.name)" } ?? "?") : ""
+            let old = self.pathKey
+            self.pathKey = key
+            guard let old, old != key, !key.isEmpty else { return }
+            // A change often comes as several reports in a row: one refresh, two seconds after the last of them.
+            self.pathChange += 1
+            let id = self.pathChange
+            self.q.asyncAfter(deadline: .now() + 2) {
+                if id == self.pathChange { self.refresh(old.isEmpty ? "network back" : "network changed") }
+            }
+        }
+        m.start(queue: q)
+        pathMonitor = m
+    }
+
+    private func stopWatching() { pathMonitor?.cancel(); pathMonitor = nil; pathKey = nil; stopBeat() }
+
+    private func sync() {
+        guard running, !asleep else { return }
+        startBeat()
+        var now: [Scope] = []
+        for s in scopes() where !now.contains(where: { $0.id == s.id }) { now.append(s) }
+        boxLock.withLock { boxes = Dictionary(uniqueKeysWithValues: now.map { ($0.id, $0.mailboxes) }) }
+        for id in links.keys where !now.contains(where: { $0.id == id }) { links.removeValue(forKey: id)?.stop() }
+        for s in now where links[s.id] == nil {
+            let id = s.id
+            let link = RelayScope(scope: id, router: router, viaTor: viaTor,
+                                  mailboxes: { [weak self] in self.map { me in me.boxLock.withLock { me.boxes[id] ?? [] } } ?? [] },
+                                  onUp: { [weak self] on in self?.scopeUp(on) }, onRelays: onRelays, packetKey: packetKey,
+                                  fromRelays: fromRelays, onStatus: id.isEmpty ? onStatus : { _ in })
+            link.setSaver(saver)
+            links[id] = link
+            link.start()
+        }
+    }
+
+    /// The router sees one peer, up while any scope has a relay.
+    private func scopeUp(_ on: Bool) {
+        q.async {
+            self.linksUp += on ? 1 : -1
+            if on && self.linksUp == 1 { self.router.peerUp(Self.peer) }
+            if !on && self.linksUp == 0 { self.router.peerDown(Self.peer) }
+        }
+    }
+}
+
+/// One group's links to the relays (or the Everyone channel's, when `scope` is empty): its own sockets, key and
+/// subscription. All state is touched only on `q`.
+final class RelayScope: NSObject, URLSessionWebSocketDelegate {
+    private static let startSpread = 8.0    // groups link at different moments, so their connections don't line up
+    private static let tick = 1.5           // at most one own packet per tick
+    private static let bridgeEvery = 3      // and one bridged packet every 3 ticks
+    private static let checkEvery = 10.0    // how often to ask relays which bridged packets they have
+    private static let checkWait = 6.0      // how long to wait for their answers
+    private static let checkBatch = 50
+    private static let rest = 600.0         // pause posting to a relay that says to slow down
+    private static let catchUpWait: Int64 = 20 // seconds: a catch-up REQ with no EOSE by then is given up on this link
+
+    private let q = DispatchQueue(label: "nostr")
+    private let router: MeshRouter
+    private let scope: String
+    private let saved: String    // the Everyone links keep the names older builds used
+    private let key = NostrKey() // a new throwaway key every start and for each group: relays can't link them by key
+    private let torUser = (0..<8).map { _ in String(format: "%02x", UInt8.random(in: .min ... .max)) }.joined() // its own Tor circuits
+    private let mailboxes: () -> [UInt16]
+    private let onUp: (Bool) -> Void
+    private let onStatus: (String?) -> Void
+    private var session: URLSession!       // direct
+    private var torSession: URLSession?    // through the app's own Tor (InAppTor), once it has a circuit
+    private var tasks: [String: URLSessionWebSocketTask] = [:]   // url -> socket
+    private var open = Set<String>()
+    private var backoff: [String: Double] = [:]
+    private var resting: [String: Date] = [:]                     // relay -> post again after
+    private let outbox: RelayOutbox
+    private let since: RelaySince
+    private var catchUps: [String: CatchUp] = [:]                  // relay -> its catch-up
+    private var paces: [String: RelayPace] = [:]                   // relay -> what it sent this minute
+    private let subjects = ReportSubjects()                        // the relay events that carried Public packets, for reports
+    private var shown: [String: String] = [:]                      // reported message id -> the packet shown under it ("" if none)
+    private var running = false
+    private var up = false
+    private var checking = false
+    private var ticks = 0
+    private var live = Nostr.subId("live") // random: an id made from the clock would be almost the same on every link set of this phone
+    private var subscribed: [String: [UInt16]] = [:]               // relay -> the mailboxes its live subscription asks for
+    private var lookup = Set<String>()                             // the packet ids of the #x lookup in flight
+    private var timers: [DispatchSourceTimer] = []
+    private var viaTor: Bool
+    private var torOK: Bool?            // with Tor: whether the check said traffic leaves through Tor; nil without
+    private var torChecking = false
+    private var torRun = 0              // the start or repair of Tor that `torSession` was made for (InAppTor)
+    private static let pongWait = 9.0   // seconds a relay has to answer a ping
+    private var pinged: [String: Date] = [:] // relay -> when a ping went out that has no answer yet
+    private var answers = Set<String>() // relays that have answered a ping on this link set
+    private var deaf = Set<String>()    // relays that never did: not pinged again
+    private var saver = false           // "Battery saver": lookups 4× less often, bridged packets more slowly
+
+    private let onRelays: (String) -> Void // a packet went up to the relays, or they had it already
+    private let packetKey: (String) -> String? // message id -> the packet this phone shows under it (MeshRouter.key)
+    private let fromRelays: FromRelays         // the packets relays brought first: they never go back up, after a restart either
+
+    init(scope: String, router: MeshRouter, viaTor: Bool, mailboxes: @escaping () -> [UInt16], onUp: @escaping (Bool) -> Void,
+         onRelays: @escaping (String) -> Void, packetKey: @escaping (String) -> String?, fromRelays: FromRelays,
+         onStatus: @escaping (String?) -> Void) {
+        self.scope = scope; self.router = router; self.viaTor = viaTor; self.mailboxes = mailboxes
+        self.onUp = onUp; self.onRelays = onRelays; self.packetKey = packetKey; self.fromRelays = fromRelays; self.onStatus = onStatus
+        saved = scope.isEmpty ? "" : ".\(scope)"
+        outbox = RelayOutbox(sent: UserDefaults.standard.stringArray(forKey: "relaySent\(saved)") ?? [])
+        since = RelaySince(UserDefaults.standard.string(forKey: "relaySince\(saved)") ?? "")
+        torOK = viaTor ? false : nil
+        super.init()
+        let config = URLSessionConfiguration.default
+        config.waitsForConnectivity = false
+        session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
+    }
+
+    var isUp: Bool { q.sync { up } }
+    var connected: Int { q.sync { open.count } }
+    #if DEBUG
+    private var relays: [String] { NostrLink.debugRelays ?? (viaTor ? NostrLink.torRelays : NostrLink.relays) }
+    #else
+    private var relays: [String] { viaTor ? NostrLink.torRelays : NostrLink.relays }
+    #endif
+    /// With "Connect through Tor": true while traffic is known to leave through Tor, false while waiting. Nil without.
+    var throughTor: Bool? { q.sync { torOK } }
+
+    private var ended = false // `stop` was called: the sessions are let go, and this link set never links again; q
+
+    func start() { q.async { self.startNow() } }
+    /// For good: this link set was dropped (its group is no longer saved, the internet was switched off, the engine was
+    /// shut down). The sockets close and both sessions are let go: a session holds on to its delegate, and with it this
+    /// link set, the router and every packet the router holds in memory, until it is invalidated.
+    func stop() { q.async { self.endNow() } }
+    /// `stop`, and returns once it is done. From any thread but `q`.
+    func stopAndWait() { q.sync { endNow() } }
+
+    private func endNow() {
+        stopNow()
+        guard !ended else { return }
+        ended = true
+        session.invalidateAndCancel()
+        torSession?.invalidateAndCancel(); torSession = nil
+    }
+
+    /// "Battery saver" on or off: the phone's own messages still go up at once; lookups for bridged packets come every
+    /// 40 s instead of 10, bridged packets go up every 8 ticks instead of 3, and lost relays are retried less often.
+    func setSaver(_ on: Bool) {
+        q.async {
+            guard self.saver != on else { return }
+            self.saver = on
+            guard self.running else { return }
+            self.timers.forEach { $0.cancel() }
+            self.timers = self.makeTimers()
+        }
+    }
+
+    private func makeTimers() -> [DispatchSourceTimer] {
+        [every(Self.tick) { $0.pump() }, every(saver ? Self.checkEvery * 4 : Self.checkEvery) { $0.check() }]
+    }
+
+    /// Turns "Connect through Tor" on or off: drops every relay link and links again.
+    func setTor(_ on: Bool) {
+        q.async {
+            let was = self.running
+            self.stopNow()
+            self.viaTor = on; self.torOK = on ? false : nil
+            if was { self.startNow() } else { self.report() }
+        }
+    }
+
+    private func startNow() {
+        guard !running, !ended else { return }
+        running = true
+        q.asyncAfter(deadline: .now() + (scope.isEmpty ? 0 : Double.random(in: 0..<Self.startSpread))) { [weak self] in
+            guard let self, self.running else { return }
+            self.relays.forEach(self.connect)
+        }
+        timers = makeTimers()
+        report()
+    }
+
+    private func stopNow() {
+        running = false
+        timers.forEach { $0.cancel() }; timers = []
+        tasks.values.forEach { $0.cancel(with: .goingAway, reason: nil) }
+        tasks = [:]; open = []; catchUps = [:]; subscribed = [:]; pinged = [:]
+        if up { up = false; onUp(false) }
+        save()
+        report()
+    }
+
+    /// The app is back on screen after a moment away: lost relays are tried now, not when their wait is over, and the
+    /// open ones are pinged. Any thread.
+    func nudge() {
+        q.async {
+            guard self.running else { return }
+            self.backoff = [:]
+            self.relays.forEach(self.connect)
+            self.pingAll()
+        }
+    }
+
+    /// A link can die without a word (the network changed under it, a router forgot it): its socket then looks open
+    /// for minutes. So every open relay is pinged, each round of `check`. One that has answered pings before and
+    /// doesn't by the next round is dropped and linked again; one that never answers pings is left alone.
+    private func pingAll() {
+        let now = Date()
+        for (url, t) in tasks where open.contains(url) {
+            if let at = pinged[url] {
+                guard now.timeIntervalSince(at) >= Self.pongWait else { continue }
+                pinged[url] = nil
+                #if DEBUG
+                DebugLog.write("relay silent \(url.replacingOccurrences(of: "wss://", with: "")): \(answers.contains(url) ? "dropped" : "never answers pings")")
+                #endif
+                if answers.contains(url) { lost(url, t) } else { deaf.insert(url) }
+                continue
+            }
+            guard !deaf.contains(url) else { continue }
+            pinged[url] = now
+            t.sendPing { [weak self] error in
+                guard let self else { return }
+                self.q.async {
+                    guard self.tasks[url] === t else { return }
+                    self.pinged[url] = nil
+                    if error == nil { self.answers.insert(url) } else { self.lost(url, t) }
+                }
+            }
+        }
+    }
+
+    private func every(_ s: Double, _ f: @escaping (RelayScope) -> Void) -> DispatchSourceTimer {
+        let t = DispatchSource.makeTimerSource(queue: q)
+        t.schedule(deadline: .now() + s, repeating: s)
+        t.setEventHandler { [weak self] in if let self { f(self) } }
+        t.resume()
+        return t
+    }
+
+    /// The groups changed: if this link set's mailboxes did, every relay gets the new live subscription and catches up
+    /// the new mailboxes. A link set whose mailboxes are the same sends nothing, so a change in one group doesn't show
+    /// on the links of all the others at the same moment. Any thread.
+    func resubscribe() {
+        q.async {
+            let boxes = self.mailboxes()
+            guard self.open.contains(where: { self.subscribed[$0] != boxes }) else { return }
+            let old = self.live
+            self.live = Nostr.subId("live")
+            for url in self.open {
+                self.tasks[url]?.send(.string(Nostr.close(old))) { _ in }
+                self.tasks[url]?.send(.string(Nostr.live(self.live, mailboxes: boxes))) { _ in }
+                self.subscribed[url] = boxes
+                self.catchUps[url]?.add(boxes)
+                if let r = self.catchUps[url]?.next(now: Self.nowS()) { self.tasks[url]?.send(.string(r.text)) { _ in } }
+            }
+        }
+    }
+
+    /// Called by the router: queues the packet unless it came from the relays, is on them already or is too old.
+    /// `mine` = written on this phone (a message or a receipt). Older own packets may be on the relays already (the
+    /// app can be killed before it saves what it posted), so they are looked up first, like anyone else's.
+    func send(_ p: Packet, mine: Bool, from: String = "") { q.async { self.outbox.offer(p, mine: mine, from: from) } }
+
+    // MARK: - Tor
+
+    /// Waits for the app's own Tor, then asks the Tor Project through it whether traffic leaves through Tor; links to
+    /// the relays if so, else tries again soon.
+    private func checkTor() {
+        guard running, !torChecking else { return }
+        guard let tor = InAppTor.shared.session(user: torUser) else { // Tor is starting, or being repaired
+            q.asyncAfter(deadline: .now() + 1) { [weak self] in self?.checkTor() }
+            return
+        }
+        if torSession == nil || torRun != tor.run { // a session made for an earlier run leads to a port that is gone
+            torSession?.invalidateAndCancel()
+            tor.conf.waitsForConnectivity = false
+            torSession = URLSession(configuration: tor.conf, delegate: self, delegateQueue: nil)
+            torRun = tor.run
+        }
+        guard let s = torSession else { return }
+        torChecking = true
+        var r = URLRequest(url: TorCheck.url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        r.httpShouldHandleCookies = false
+        s.dataTask(with: r) { [weak self] data, _, _ in
+            guard let self else { return }
+            self.q.async {
+                self.torChecking = false
+                guard self.running, self.viaTor else { return }
+                let ok = data.map(TorCheck.isTor) ?? false
+                #if DEBUG
+                let exit = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }?["IP"] as? String
+                DebugLog.write("tor check \(self.scope.isEmpty ? "everyone" : String(self.scope.prefix(6))): \(exit ?? "?")")
+                #endif
+                self.torOK = ok
+                InAppTor.shared.noteCheck(ok)
+                if ok { self.relays.forEach(self.connect) }
+                else { self.q.asyncAfter(deadline: .now() + 5) { [weak self] in self?.checkTor() } } // Tor may still be starting
+                self.report()
+            }
+        }.resume()
+    }
+
+    // MARK: - Sockets
+
+    private func connect(_ url: String) {
+        guard running, let u = URL(string: url), tasks[url] == nil else { return }
+        if viaTor && torOK != true { checkTor(); return } // with Tor: only after the check, and only through it
+        guard let s = viaTor ? torSession : session else { return }
+        let t = s.webSocketTask(with: u)
+        t.maximumMessageSize = 1 << 20
+        tasks[url] = t
+        t.resume()
+        receive(url, t)
+    }
+
+    func urlSession(_ s: URLSession, webSocketTask t: URLSessionWebSocketTask, didOpenWithProtocol p: String?) {
+        q.async {
+            guard let url = self.tasks.first(where: { $0.value === t })?.key else { return }
+            self.open.insert(url); self.backoff[url] = nil
+            #if DEBUG
+            DebugLog.write("relay open \(url.replacingOccurrences(of: "wss://", with: "")) \(self.scope.isEmpty ? "everyone" : String(self.scope.prefix(6)))")
+            #endif
+            let boxes = self.mailboxes()
+            t.send(.string(Nostr.live(self.live, mailboxes: boxes))) { _ in }
+            self.subscribed[url] = boxes
+            let pace = self.paces[url] ?? RelayPace()
+            self.paces[url] = pace
+            let cu = CatchUp(relay: url, since: self.since, pace: pace)
+            cu.add(boxes)
+            self.catchUps[url] = cu
+            if let r = cu.next(now: Self.nowS()) { t.send(.string(r.text)) { _ in } }
+            if !self.up { self.up = true; self.onUp(true) } // the router then offers every stored packet
+            self.report()
+        }
+    }
+
+    private func receive(_ url: String, _ t: URLSessionWebSocketTask) {
+        t.receive { [weak self] result in
+            guard let self else { return }
+            self.q.async {
+                guard self.tasks[url] === t else { return }
+                switch result {
+                case .failure: self.lost(url, t)
+                case .success(let m):
+                    if case .string(let text) = m { self.handle(url, text) }
+                    self.receive(url, t)
+                }
+            }
+        }
+    }
+
+    private func handle(_ url: String, _ text: String) {
+        if let ok = Nostr.ok(text) {
+            if !ok.accepted {
+                #if DEBUG
+                DebugLog.write("relay \(url) refused an event: \(ok.reason.prefix(150))")
+                #endif
+                if Nostr.isThrottle(ok.reason) { resting[url] = Date().addingTimeInterval(Self.rest) }
+            }
+            if let id = outbox.answer(relay: url, ok) { onRelays(id) } // "Sent" only once a relay took it
+            return
+        }
+        if let e = Nostr.end(text) {
+            if let r = catchUps[url]?.end(e.subId, complete: e.complete, now: Self.nowS()) { tasks[url]?.send(.string(r.text)) { _ in } } // older page or next mailbox
+            return
+        }
+        // No catch-up, no share of the relay's limit: nothing is taken without being counted.
+        guard let cu = catchUps[url], cu.allow(now: Self.nowS()) else { return }
+        cu.frame(text) // every event of a catch-up page counts, also one that carries no packet or isn't taken
+        guard let r = Nostr.received(text) else { return }
+        // Only this link set's own mailboxes, or what its lookup asked for: a relay can't plant anything else here.
+        guard Nostr.takes(r.packet, mailboxes: mailboxes(), asked: lookup) else { return }
+        subjects.note(relay: url, r)
+        if r.subId == live { cu.live(Packet.mailbox(of: r.packet.id), createdAt: r.createdAt, now: Self.nowS()) }
+        if let id = outbox.fromRelay(r) { onRelays(id) } // a copy the packet's recipients don't get isn't "on the relays"
+        // Also answers to the #x lookups: the router ignores packets it already has. One that is new came from the
+        // relays: it never goes back up, after a restart either.
+        if router.receive(from: NostrLink.peer, r.packet) { fromRelays.add(r.packet) }
+    }
+
+    private func lost(_ url: String, _ t: URLSessionWebSocketTask) {
+        guard tasks[url] === t else { return }
+        t.cancel(with: .goingAway, reason: nil) // a link dropped for not answering is still open as far as its socket knows
+        tasks[url] = nil; open.remove(url); catchUps[url] = nil; subscribed[url] = nil; pinged[url] = nil
+        if open.isEmpty && up { up = false; onUp(false) }
+        if open.isEmpty && torOK == true { torOK = false } // Tor may have lost its circuits: check again before linking
+        report()
+        guard running else { return }
+        let wait = min((backoff[url] ?? 2.5) * 2, saver ? 480 : 120) // no internet: try again, less and less often
+        backoff[url] = wait
+        q.asyncAfter(deadline: .now() + wait) { [weak self] in self?.connect(url) }
+    }
+
+    // MARK: - Posting
+
+    /// Every tick: one own packet, else (every few ticks) one bridged packet no relay had, else pending reports. Only
+    /// to relays that aren't resting; with none, packets stay queued.
+    private func pump() {
+        guard running else { return }
+        ticks += 1
+        outbox.expire() // posts no relay accepted in time go back in the queue
+        let now = Date()
+        let ready = open.filter { (resting[$0] ?? .distantPast) < now }
+        if !ready.isEmpty {
+            if let n = outbox.next(bridged: ticks % (saver ? 8 : Self.bridgeEvery) == 0) { post(n.packet, fromOwn: n.fromOwn, to: ready) }
+            else { sendReports() }
+        }
+        save()
+    }
+
+    private func post(_ p: Packet, fromOwn: Bool, to relays: Set<String>) {
+        let e = Nostr.event(p, pubkey: key.pubkey, now: Nostr.blurred(Self.nowS()), sign: key.sign)
+        let msg = Nostr.publish(e)
+        for url in relays { tasks[url]?.send(.string(msg)) { _ in } }
+        outbox.posted(eventId: e["id"] as? String ?? "", p, fromOwn: fromOwn, relays: relays)
+    }
+
+    /// The sent list, the catch-up starts and what came from the relays, when they changed.
+    private func save() {
+        if outbox.changed { UserDefaults.standard.set(outbox.sentList(), forKey: "relaySent\(saved)") }
+        if since.changed { UserDefaults.standard.set(since.save(), forKey: "relaySince\(saved)") }
+        if fromRelays.changed { UserDefaults.standard.set(fromRelays.save(), forKey: FromRelays.pref) }
+    }
+
+    /// Asks the relays which of the newest unchecked bridged packets they have; the rest get posted. Also ends stuck
+    /// catch-ups.
+    private func check() {
+        guard running else { return }
+        catchUpTimeouts()
+        pingAll()
+        guard !checking, !open.isEmpty else { return }
+        let batch = outbox.toCheck(Self.checkBatch)
+        guard !batch.isEmpty else { return }
+        checking = true
+        let subId = Nostr.subId("have")
+        lookup = Set(batch.map(\.id)) // answers to it are taken whatever their mailbox (Nostr.takes)
+        let req = Nostr.have(subId, packetIds: batch.map(\.id))
+        for url in open { tasks[url]?.send(.string(req)) { _ in } }
+        q.asyncAfter(deadline: .now() + Self.checkWait) { [weak self] in
+            guard let self else { return }
+            for url in self.open { self.tasks[url]?.send(.string(Nostr.close(subId))) { _ in } }
+            for id in self.outbox.checked(batch) { self.onRelays(id) } // only copies with the same contents count (Nostr.digest), in an event the recipients get
+            self.lookup = []; self.checking = false
+        }
+    }
+
+    private func catchUpTimeouts() {
+        let now = Self.nowS()
+        for (url, cu) in catchUps {
+            guard let c = cu.current, now - cu.sentAt >= Self.catchUpWait else { continue }
+            tasks[url]?.send(.string(Nostr.close(c.subId))) { _ in }
+            if let r = cu.end(c.subId, complete: false, now: now) { tasks[url]?.send(.string(r.text)) { _ in } }
+        }
+    }
+
+    private static func nowS() -> Int64 { Int64(Date().timeIntervalSince1970) }
+
+    private func sendReports() {
+        var done: [String] = []
+        for id in Moderation.pendingReports {
+            guard subjects.knows(id) else { continue } // only messages that came from relays can be reported there
+            if shown[id] == nil { if shown.count >= 200 { shown.removeAll() }; shown[id] = packetKey(id) ?? "" } // reads the store: once per message
+            // Named: an event that carried the very packet this phone shows, and that its author signed. Else the report waits.
+            guard let e = subjects.of(shown[id] ?? "") else { continue }
+            let msg = Nostr.publish(Nostr.report(eventId: e.eventId, author: e.pubkey, pubkey: key.pubkey, sign: key.sign))
+            for url in open { tasks[url]?.send(.string(msg)) { _ in } }
+            done.append(id)
+        }
+        if !done.isEmpty { DispatchQueue.main.async { Moderation.reportsSent(done) } }
+    }
+
+    private func report() {
+        guard running else { return onStatus(nil) }
+        onStatus(torOK == false ? "Internet: waiting for Tor"
+                 : "Internet: \(open.count) of \(relays.count) relays" + (torOK == true ? " through Tor" : ""))
+    }
+}
+
+/// Tells the relay links when the app leaves the screen and comes back, and holds iOS off until they have closed.
+/// Main thread.
+final class RelayRest {
+    private let link: NostrLink
+    private var observers: [NSObjectProtocol] = []
+
+    init(_ link: NostrLink) {
+        self.link = link
+        let nc = NotificationCenter.default
+        observers = [
+            nc.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+                self?.hold { link.leftScreen(then: $0) }
+            },
+            nc.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { _ in link.backOnScreen() },
+            // Also when the app becomes active: an app iOS started off screen may show its first screen without the notification above.
+            nc.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in link.backOnScreen() },
+        ]
+        if Thread.isMainThread, UIApplication.shared.applicationState == .background { link.startOffScreen() }
+    }
+
+    func end() { observers.forEach(NotificationCenter.default.removeObserver); observers = [] }
+
+    /// Something this phone writes has to reach the relays while the app is off screen (`NostrLink.errand`).
+    func errand() { hold { link.errand(then: $0) } }
+
+    /// Runs `work` in a background task, which ends when `work` calls what it is given, or when iOS's time is up: the
+    /// links then close at once.
+    private func hold(_ work: (@escaping () -> Void) -> Void) {
+        var task = UIBackgroundTaskIdentifier.invalid
+        let end = { if task != .invalid { UIApplication.shared.endBackgroundTask(task); task = .invalid } }
+        task = UIApplication.shared.beginBackgroundTask(withName: "relays") { [link] in link.restNow(); end() }
+        work { DispatchQueue.main.async(execute: end) }
+    }
+}

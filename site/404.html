@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Served for any address that does not exist, at any depth, so every address in it starts at the root. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Page not found · Shinobu</title>
+<link rel="icon" href="/favicon-dark.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css?v=19">
+<link rel="stylesheet" href="/shell.css?v=19">
+<link rel="stylesheet" href="/pieces.css?v=19">
+</head>
+<body class="simple">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="s-nav">
+  <div class="s-bar">
+    <a class="s-brand" href="/"><img src="/favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+    <nav class="s-links" aria-label="Pages">
+      <a href="/travels.html">How it travels</a>
+      <a href="/questions.html">Questions</a>
+      <a href="/outages.html">Outages</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/coin.html">Coin</a>
+      <a href="/review.html">Review</a>
+      <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a>
+    </nav>
+    <a class="p-b p-press p-mini s-dl" href="/download.html">Download</a>
+    <!-- On a phone: one button that opens all the pages. It needs no script: the browser opens and closes the sheet
+         (the popover attribute), also on a tap beside it or the Esc key. The sheet's first row repeats the bar, so
+         the bar seems to unroll into the list. Where a browser can't do that, the row of chips above shows instead. -->
+    <button class="p-b p-chip s-menu-btn" type="button" popovertarget="s-menu" aria-label="Menu: all pages"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="s-menu" id="s-menu" popover>
+      <div class="s-menu-top">
+        <a class="s-brand" href="/"><img src="/favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+        <a class="p-b p-press p-mini s-dl" href="/download.html">Download</a>
+        <button class="p-b p-chip s-menu-btn s-menu-x" type="button" popovertarget="s-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+      <nav class="s-menu-list" aria-label="Pages"><a href="/travels.html">How it travels</a><a href="/questions.html">Questions</a><a href="/outages.html">Outages</a><a href="/roadmap.html">Roadmap</a><a href="/coin.html">Coin</a><a href="/review.html">Review</a><a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="s-page">
+<header class="s-head">
+  <p class="label">Error 404</p>
+  <h1 id="title">This page went dark.</h1>
+  <p class="s-lead">There is nothing at this address. The link may be old, or it may have been typed wrong.</p>
+  <div class="s-acts">
+    <a class="p-b p-sheen" href="/">Back to Shinobu</a>
+    <a class="p-b p-chip" href="/#demo">Try the demo</a>
+  </div>
+  <p class="s-note">Were you opening an invite? Invite links start with shinobu.app/join. Ask whoever sent it for a new one.</p>
+</header>
+</main>
+
+<footer class="s-end" id="end">
+  <div class="s-col">
+    <p class="s-legal label"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="mailto:support@shinobu.app">support@shinobu.app</a></p>
+    <p class="s-legal-note label">This site uses no cookies, no trackers and no outside fonts or scripts.</p>
+  </div>
+</footer>
+</body>
+</html>

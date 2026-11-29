@@ -1,0 +1,179 @@
+<header class="s-head">
+  <p class="label">Download</p>
+  <h1>Get Shinobu</h1>
+  <p class="s-lead">An early build for people who are comfortable with a little setup. zauth reviewed its code in November 2026: <a href="review.html">the report, and what is still open</a>.</p>
+  <div class="s-acts"><a class="p-b p-chip" href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">The code on GitLab</a></div>
+  <!-- The device switch: download.js shows it, picks the visitor's device and shows one device at a time.
+       Without JavaScript all four devices follow one another below. -->
+  <div class="p-chips s-tabs" id="tabs" hidden>
+    <button class="p-b p-chip" type="button" data-tab="android">Android</button>
+    <button class="p-b p-chip" type="button" data-tab="windows">Windows</button>
+    <button class="p-b p-chip" type="button" data-tab="mac">Mac</button>
+    <button class="p-b p-chip" type="button" data-tab="iphone">iPhone</button>
+  </div>
+</header>
+
+<section class="s-sec s-panel" id="android" aria-labelledby="h-android">
+  <p class="label">Android · early access test build</p>
+  <h2 id="h-android">Shinobu for Android</h2>
+  <div class="s-acts"><a class="p-b p-sheen p-noband" href="downloads/shinobu-0.4.3.apk" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M3 14h10"/></svg><span>Download Android APK</span></a></div>
+  <p class="label s-fine">Early access test build · Has the fixes from <a href="review.html">zauth's review</a></p>
+  <p>Version 0.4.3, 50 MB. For phones on Android 8 or newer that have Google Play Services. It is signed like versions 0.4, 0.4.1 and 0.4.2, so Android should take it as an update of any of them. Remove versions older than 0.4 first.</p>
+  <ol class="s-steps">
+    <li>Open this page on your Android phone and tap the button.</li>
+    <li>Open the downloaded file. If Android asks, allow your browser to install unknown apps.</li>
+    <li>Tap Install, then open Shinobu.</li>
+  </ol>
+  <p>This is a test build, not a Google Play release, and it will not update by itself. Shinobu is not on Google Play yet. When its closed test opens there, installing this file will not count as taking part: testers have to join through Google Play.</p>
+  <p class="s-sum">SHA256 32ea2f8c5e91d3bce2bdd90f84d664bba5e0310c5f49e8081fe839aab0fb83b6</p>
+  <h3 class="s-h3">Build it yourself</h3>
+  <p>The whole app is on GitLab, and you can put it on your own phone. Let an AI assistant do the work, or follow the steps by hand.</p>
+  <details class="s-fold"><summary>With an AI assistant</summary>
+    <div class="s-fold-in">
+      <p>Paste this into Claude Code, Codex, Cursor or any assistant that can run commands on your computer. Connect your phone by USB first.</p>
+      <div class="s-prompt">
+        <button class="p-b p-chip" type="button" data-copy="p-ai-android">Copy</button>
+        <pre class="s-code" id="p-ai-android">Build Shinobu for Android and install it on my phone.
+
+1. Clone https://gitlab.com/shinobu-group/shinobu and read the Build section of its README.
+2. Check that I have the Android SDK (platform 35) and JDK 17 or newer. If something is missing, tell me what, and ask before you install it.
+3. Create local.properties with the path to my Android SDK, then run ./gradlew assembleDebug
+4. My phone is connected by USB with USB debugging on. Install the app with: adb install -r app/build/outputs/apk/debug/app-debug.apk
+5. Tell me when it is on the phone and how to create my first group.
+
+Ask before you change any system setting, and don't change the app's code.</pre>
+      </div>
+      <p class="s-note">For phones on Android 8 or newer that have Google Play Services.</p>
+    </div>
+  </details>
+  <details class="s-fold"><summary>By hand</summary>
+    <div class="s-fold-in">
+      <ol class="s-steps">
+        <li>Install Android Studio, or the Android SDK with platform 35 and JDK 17 or newer.</li>
+        <li>Get the code.
+          <pre class="s-code">git clone https://gitlab.com/shinobu-group/shinobu.git
+cd shinobu</pre></li>
+        <li>Create a file called local.properties that says where your Android SDK is.
+          <pre class="s-code">sdk.dir=/path/to/your/Android/sdk</pre></li>
+        <li>Build the app.
+          <pre class="s-code">./gradlew assembleDebug</pre></li>
+        <li>Turn on USB debugging on the phone, connect it, and install.
+          <pre class="s-code">adb install -r app/build/outputs/apk/debug/app-debug.apk</pre></li>
+      </ol>
+      <p class="s-note">Needs Android 8 or newer with Google Play Services. Remove older Shinobu versions first.</p>
+    </div>
+  </details>
+</section>
+
+<section class="s-sec s-panel" id="windows" aria-labelledby="h-windows">
+  <p class="label">Windows · early access test build</p>
+  <h2 id="h-windows">Shinobu for Windows</h2>
+  <div class="s-acts"><a class="p-b p-sheen p-noband" href="downloads/shinobu-0.4.16-windows.msi" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M3 14h10"/></svg><span>Download for Windows</span></a></div>
+  <p class="label s-fine">Early access test build · Has the fixes from <a href="review.html">zauth's review</a></p>
+  <p>Version 0.4.16, 157 MB. For Windows 10 and Windows 11.</p>
+  <ol class="s-steps">
+    <li>Download the file on your PC and open it.</li>
+    <li>Windows shows a blue warning, because the installer is not signed. Click “More info”, then “Run anyway”.</li>
+    <li>Follow the installer. It needs no administrator password. If you have the earlier test build, install this one over it.</li>
+    <li>If Windows asks, allow Shinobu on private networks. Without that it can't find phones.</li>
+  </ol>
+  <p>On the PC it was built on, the engine and both AI engines of an earlier build started, with no model loaded. Nobody has yet reported linking a phone. No AI model has been loaded on Windows yet, and nothing has run on a real graphics card. Tell us what breaks.</p>
+  <p>It has an offline AI on the Ask page. You choose one of five models in the app and download it once, from 1.3 GB to 16.8 GB; each says how much memory it needs, from 4 GB to 32 GB. After that it works with no internet. They are uncensored versions of the open models Qwen 3.5 and Gemma 4, made by other people: they answer anything and they can be wrong, also about medicine doses.</p>
+  <details class="s-fold"><summary>What this build has, and what it lacks</summary>
+    <div class="s-fold-in">
+      <p>It has groups and chats with the phones over the same Wi-Fi network. Not in this build: Bluetooth and the map. It can't record or play voice notes.</p>
+      <p>It also uses the internet relays, through Tor, unless you turn that off. Nobody has tried that in this build yet.</p>
+      <p>It has a “Think first” switch in the Ask page's menu. With it on, the AI reasons before it answers, which takes longer. And on a PC with a suitable graphics card, the app asks once whether the card should do the AI's work. If the card can't be used, it goes back to the processor by itself.</p>
+    </div>
+  </details>
+  <p class="s-sum">SHA256 58657536f7697e82269d2b110411cdb7b00fc854167a4bc9a0841c483c7b5e01</p>
+</section>
+
+<section class="s-sec s-panel" id="mac" aria-labelledby="h-mac">
+  <p class="label">Mac · early access test build</p>
+  <h2 id="h-mac">Shinobu for Mac</h2>
+  <div class="s-acts"><a class="p-b p-sheen p-noband" href="downloads/shinobu-1.4.16-mac.dmg" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M3 14h10"/></svg><span>Download for Mac</span></a></div>
+  <p class="label s-fine">Early access test build · Has the fixes from <a href="review.html">zauth's review</a></p>
+  <p>Build 16, 153 MB. Only for Macs with Apple Silicon (M1 or later), not Intel. It has only run on macOS 26.</p>
+  <ol class="s-steps">
+    <li>Download the file on your Mac and open it.</li>
+    <li>Drag Shinobu to Applications, then open it there.</li>
+    <li>The Mac refuses the first time and says “Shinobu” Not Opened, because the app is not signed with Apple and Apple has not checked it. Click “Done”. The highlighted button is “Move to Trash”: don't click it and don't press Return.</li>
+    <li>Open System Settings, click Privacy &amp; Security, and scroll down to Security. Beside the line about Shinobu, click “Open Anyway”. The button is only there for about an hour after the Mac refused: if it is gone, open Shinobu again and come back.</li>
+    <li>The Mac asks once more. Click “Open Anyway” and type your Mac's password. From then on Shinobu opens like any other app.</li>
+    <li>If the Mac asks, allow Shinobu to find devices on your local network. Without that it can't find phones.</li>
+  </ol>
+  <p>The engine and the AI engine of this build have started from the opened disk image on one Mac. The steps above were done once with an earlier build, by one person on one Mac with macOS 26, and that app opened. Nobody has yet reported linking a phone. Tell us what breaks.</p>
+  <p>It has groups and chats with the phones over the same Wi-Fi network, and the offline AI with five uncensored models and “Think first”. The models can be wrong, also about medicine doses. The AI uses the Mac's graphics chip by itself. It also uses the internet relays, through Tor, unless you turn that off. Nobody has tried that in this build yet. It can't record or play voice notes. On the Mac it shows as version 1.4.16.</p>
+  <p class="s-sum">SHA256 a678a83177b5a380c5ba90d120d3f1b058dacff6cf4526a7fab5e6b057936139</p>
+</section>
+
+<section class="s-sec s-panel" id="iphone" aria-labelledby="h-iphone">
+  <p class="label">iPhone · early test build</p>
+  <h2 id="h-iphone">Shinobu for iPhone</h2>
+  <p>An early test build, through Apple's TestFlight, for wallets that hold the <a href="coin.html">Shinobu coin</a>. Paste your wallet's address and we check whether it holds any. The App Store version is on its way.</p>
+
+  <!-- The door to the test build. test-build.js shows it, sends the pasted address to test-build.php on this site
+       and, for an address that holds the coin, puts the invite link it gets back into the button below.
+       The link is in no file of this site: never write it here or into any other file of the site. -->
+  <div class="t-door" id="t-door" hidden>
+    <label class="label" for="t-address">Your Solana wallet address</label>
+    <input class="t-field" id="t-address" type="text" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Paste the address">
+    <div class="s-acts"><button class="p-b p-sheen p-noband" id="t-check" type="button"><span>Check and unlock</span></button></div>
+    <p class="t-say" id="t-say" role="status" aria-live="polite"></p>
+  </div>
+  <div class="t-open" id="t-open" hidden>
+    <p class="label t-pass" role="status">This address holds the coin</p>
+    <div class="s-acts"><a class="p-b p-sheen" id="t-link" target="_blank" rel="noopener noreferrer"><span>Open TestFlight</span></a></div>
+    <button class="p-b p-chip t-copy" id="t-copy" type="button">Copy the link</button>
+    <p class="s-sum" id="t-shown" hidden></p>
+    <p class="s-note">If nothing opens, copy the link and open it in Safari on your iPhone.</p>
+  </div>
+  <noscript><p class="s-note">Unlocking the test build needs JavaScript.</p></noscript>
+  <p class="s-note">The test build can break. Apple limits the number of testers, so please keep the link to yourself.</p>
+  <details class="s-fold"><summary>How the check works</summary>
+    <div class="s-fold-in">
+      <ul>
+        <li><h3>Any amount counts</h3><p>The address has to hold more than zero of the coin.</p></li>
+        <li><h3>Only the address</h3><p>You paste it. Nothing connects to your wallet and nothing is signed.</p></li>
+        <li><h3>Checked, then forgotten</h3><p>shinobu.app receives the address and asks a public Solana node whether it holds the coin. The node sees shinobu.app's address and the wallet address. For a minute shinobu.app keeps a scrambled fingerprint of the address with the answer, so that nobody can overload the check. After that it keeps nothing.</p></li>
+        <li><h3>Not kept in the page</h3><p>The link is gone when you reload or close the page. Check again to see it.</p></li>
+      </ul>
+    </div>
+  </details>
+  <h3 class="s-h3">Build it yourself</h3>
+  <p>The whole app is on GitLab, and you can put it on your own phone. Let an AI assistant do the work, or follow the steps by hand.</p>
+  <details class="s-fold" open><summary>With an AI assistant</summary>
+    <div class="s-fold-in">
+      <p>Paste this into Claude Code, Codex, Cursor or any assistant that can run commands on your Mac. You need Xcode and an Apple ID.</p>
+      <div class="s-prompt">
+        <button class="p-b p-chip" type="button" data-copy="p-ai-iphone">Copy</button>
+        <pre class="s-code" id="p-ai-iphone">Help me put Shinobu on my iPhone. I am on a Mac with Xcode.
+
+1. Clone https://gitlab.com/shinobu-group/shinobu and read the Build section of its README.
+2. Run ios/Vendor/fetch-llama.sh once.
+3. Open ios/Blackout.xcodeproj in Xcode and walk me through it step by step: choose my Team under Signing &amp; Capabilities, pick my iPhone, press Run.
+4. If Xcode says the bundle identifier is not available, change it to one of my own and try again.
+5. If the iPhone refuses to open the app, tell me where to trust the developer in Settings.
+
+Ask before you install anything, and don't change the app's code.</pre>
+      </div>
+      <p class="s-note">Needs a Mac with Xcode 27 or newer and an iPhone on iOS 26 or newer. With a free Apple ID the app has to be reinstalled every 7 days.</p>
+    </div>
+  </details>
+  <details class="s-fold"><summary>By hand</summary>
+    <div class="s-fold-in">
+      <ol class="s-steps">
+        <li>You need a Mac with Xcode 27 or newer and an iPhone on iOS 26 or newer.</li>
+        <li>Get the code and the AI engine it uses.
+          <pre class="s-code">git clone https://gitlab.com/shinobu-group/shinobu.git
+cd shinobu
+ios/Vendor/fetch-llama.sh</pre></li>
+        <li>Open ios/Blackout.xcodeproj. Xcode downloads the packages it needs, including Tor (141 MB).</li>
+        <li>Under Signing &amp; Capabilities, pick your Team. A free Apple ID works, but the app then has to be reinstalled every 7 days.</li>
+        <li>Select your iPhone and press Run.</li>
+      </ol>
+      <p class="s-note">If Xcode says the bundle identifier is not available, change it to one of your own.</p>
+    </div>
+  </details>
+</section>

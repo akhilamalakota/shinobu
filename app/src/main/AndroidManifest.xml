@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/> <!-- restart the mesh after the phone restarts -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/> <!-- "Lock Shinobu", only if it is turned on -->
+    <uses-permission android:name="android.permission.VIBRATE"/> <!-- help alerts while the app is open -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/> <!-- voice notes: only from the press of the mic button until the note is sent or cancelled (held, or locked hands-free), asked for at the first hold; never in the background -->
+    <!-- Nothing goes into a backup or a phone-to-phone transfer: group codes and messages stay on this phone. -->
+    <!-- usesCleartextTraffic="false": nothing leaves the app unencrypted over HTTP or WebSocket. Debug builds allow it to 127.0.0.1 only, for the mock relay (src/debug). -->
+    <!-- android:name: Startup runs first at every start, to finish an "Erase everything" that was begun (Erase.kt). -->
+    <application android:name=".Startup" android:usesCleartextTraffic="false" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/no_backup" android:label="Shinobu" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar" android:largeHeap="true">
+        <uses-native-library android:name="libOpenCL.so" android:required="false"/>
+        <!-- The QR scanner (Join) comes with the app from Google Play, so it works offline later. -->
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui"/>
+        <!-- configChanges: rotating the phone or changing the theme keeps sheets, drafts and forms (Compose redraws). -->
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+            <!-- Web invites: https://shinobu.app/join#name=…&code=… (App Links, once shinobu.app serves assetlinks.json) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https"/><data android:scheme="http"/>
+                <data android:host="shinobu.app"/><data android:host="www.shinobu.app"/>
+                <data android:pathPrefix="/join"/>
+            </intent-filter>
+            <!-- Group invites: shinobu://join?name=…&code=… (same links as the iPhone app) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="shinobu" android:host="join"/>
+            </intent-filter>
+        </activity>
+        <!-- App shortcuts, tiles and notifications (Quick.kt) come through here: not exported, so no other app can start it. -->
+        <activity-alias android:name=".QuickActions" android:targetActivity=".MainActivity" android:exported="false"/>
+        <service android:name=".MeshService" android:exported="false" android:foregroundServiceType="connectedDevice"/>
+        <receiver android:name=".AnswerReceiver" android:exported="false"/>
+        <receiver android:name=".QuietAlarmReceiver" android:exported="false"/> <!-- check-in clocks' backup alarm: inexact, no exact-alarm permission -->
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+        </receiver>
+        <service android:name=".SafeTile" android:exported="true" android:label="@string/tile_safe" android:icon="@drawable/ic_verified_user"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+        </service>
+        <service android:name=".HelpTile" android:exported="true" android:label="@string/tile_help" android:icon="@drawable/ic_sos"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+        </service>
+        <!-- Serves this app's APK read-only so it can be shared offline (ApkShare.kt). -->
+        <provider android:name=".ApkProvider" android:authorities="it.shinobu.mesh.apk" android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>

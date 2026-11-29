@@ -1,0 +1,4 @@
+# Notes taken down from the coin page without the moderator's wallet. Their wallets can't leave another.
+# One per line: the tag the page shows under the note, eight characters, without the #.
+# Lines that start with # are ignored. The file ships with the site: a change here goes live with the next deploy.
+# The usual way is quicker: a moderator hides a note on the coin page by signing with their wallet.

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The home page. Its menu and footer, between the shell marks, are written by site-src/make-pages.py; the rest
+     is written by hand. -->
+<!-- connect-src 'none': scripts on this page can't send anything anywhere, so what visitors type in the demo stays in the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Shinobu: messages without internet</title>
+<meta name="description" content="Shinobu is a free messaging app for blackouts and disasters. Phones pass messages to each other with no internet and no account. Try the demo.">
+<link rel="icon" href="favicon-dark.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script src="anchors.js?v=19"></script>
+<link rel="stylesheet" href="base.css?v=19">
+<link rel="stylesheet" href="shell.css?v=19">
+<link rel="stylesheet" href="pieces.css?v=19">
+<link rel="stylesheet" href="demo.css?v=19">
+<link rel="stylesheet" href="simple.css?v=19">
+<script src="simple.js?v=19" defer></script>
+<script src="demo.js?v=19" defer></script>
+<script src="field.js?v=19" defer></script>
+</head>
+<body class="simple">
+<a class="skip" href="#main">Skip to content</a>
+<!-- icons:start -->
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-arrow-counter-clockwise-bold" viewBox="0 0 256 256"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></symbol>
+<symbol id="i-arrow-down-bold" viewBox="0 0 256 256"><path d="M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z"/></symbol>
+<symbol id="i-arrow-up-bold" viewBox="0 0 256 256"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol>
+<symbol id="i-arrow-up-right-bold" viewBox="0 0 256 256"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></symbol>
+<symbol id="i-bluetooth-bold" viewBox="0 0 256 256"><path d="M199.2,166.4,148,128l51.2-38.4a12,12,0,0,0,0-19.2l-64-48A12,12,0,0,0,116,32v72L71.2,70.4A12,12,0,0,0,56.8,89.6L108,128,56.8,166.4a12,12,0,1,0,14.4,19.2L116,152v72a12,12,0,0,0,19.2,9.6l64-48a12,12,0,0,0,0-19.2ZM140,56l32,24-32,24Zm0,144V152l32,24Z"/></symbol>
+<symbol id="i-broadcast-bold" viewBox="0 0 256 256"><path d="M128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Zm77.39,12.7A83.94,83.94,0,0,1,190.61,184a12,12,0,0,1-17.89-16,59.92,59.92,0,0,0,0-80,12,12,0,0,1,17.89-16,84.07,84.07,0,0,1,14.78,88.7ZM83.28,168a12,12,0,0,1-17.89,16,83.94,83.94,0,0,1,0-112A12,12,0,0,1,83.28,88a59.92,59.92,0,0,0,0,80ZM252,128a123.63,123.63,0,0,1-35.43,86.78A12,12,0,1,1,199.43,198a99.88,99.88,0,0,0,0-140,12,12,0,0,1,17.14-16.8A123.63,123.63,0,0,1,252,128ZM56.57,198a12,12,0,0,1-17.14,16.8,123.89,123.89,0,0,1,0-173.56A12,12,0,0,1,56.57,58a99.88,99.88,0,0,0,0,140Z"/></symbol>
+<symbol id="i-caret-down-bold" viewBox="0 0 256 256"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></symbol>
+<symbol id="i-caret-right-bold" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol>
+<symbol id="i-chat-circle-dots-fill" viewBox="0 0 256 256"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z"/></symbol>
+<symbol id="i-chats-fill" viewBox="0 0 256 256"><path d="M232,96a16,16,0,0,0-16-16H184V48a16,16,0,0,0-16-16H40A16,16,0,0,0,24,48V176a8,8,0,0,0,13,6.22L72,154V184a16,16,0,0,0,16,16h93.59L219,230.22a8,8,0,0,0,5,1.78,8,8,0,0,0,8-8Zm-42.55,89.78a8,8,0,0,0-5-1.78H88V152h80a16,16,0,0,0,16-16V96h32V207.25Z"/></symbol>
+<symbol id="i-check-bold" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
+<symbol id="i-check-circle-fill" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-clock-bold" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z"/></symbol>
+<symbol id="i-drop-fill" viewBox="0 0 256 256"><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75Zm9.85,105.59a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></symbol>
+<symbol id="i-envelope-simple-bold" viewBox="0 0 256 256"><path d="M224,44H32A12,12,0,0,0,20,56V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A12,12,0,0,0,224,44ZM193.15,68,128,127.72,62.85,68ZM44,188V83.28l75.89,69.57a12,12,0,0,0,16.22,0L212,83.28V188Z"/></symbol>
+<symbol id="i-export-bold" viewBox="0 0 256 256"><path d="M220,112v96a20,20,0,0,1-20,20H56a20,20,0,0,1-20-20V112A20,20,0,0,1,56,92H76a12,12,0,0,1,0,24H60v88H196V116H180a12,12,0,0,1,0-24h20A20,20,0,0,1,220,112ZM96.49,72.49,116,53v83a12,12,0,0,0,24,0V53l19.51,19.52a12,12,0,1,0,17-17l-40-40a12,12,0,0,0-17,0l-40,40a12,12,0,1,0,17,17Z"/></symbol>
+<symbol id="i-first-aid-kit-fill" viewBox="0 0 256 256"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56Zm-64,88H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16Zm8-88H96V48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Z"/></symbol>
+<symbol id="i-gear-fill" viewBox="0 0 256 256"><path d="M216,130.16q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.6,107.6,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.29,107.29,0,0,0-26.25-10.86,8,8,0,0,0-7.06,1.48L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.6,107.6,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></symbol>
+<symbol id="i-globe-bold" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,187a113.4,113.4,0,0,1-20.39-35h40.82a116.94,116.94,0,0,1-10,20.77A108.61,108.61,0,0,1,128,207Zm-26.49-59a135.42,135.42,0,0,1,0-40h53a135.42,135.42,0,0,1,0,40ZM44,128a83.49,83.49,0,0,1,2.43-20H77.25a160.63,160.63,0,0,0,0,40H46.43A83.49,83.49,0,0,1,44,128Zm84-79a113.4,113.4,0,0,1,20.39,35H107.59a116.94,116.94,0,0,1,10-20.77A108.61,108.61,0,0,1,128,49Zm50.73,59h30.82a83.52,83.52,0,0,1,0,40H178.75a160.63,160.63,0,0,0,0-40Zm20.77-24H173.71a140.82,140.82,0,0,0-15.5-34.36A84.51,84.51,0,0,1,199.52,84ZM97.79,49.64A140.82,140.82,0,0,0,82.29,84H56.48A84.51,84.51,0,0,1,97.79,49.64ZM56.48,172H82.29a140.82,140.82,0,0,0,15.5,34.36A84.51,84.51,0,0,1,56.48,172Zm101.73,34.36A140.82,140.82,0,0,0,173.71,172h25.81A84.51,84.51,0,0,1,158.21,206.36Z"/></symbol>
+<symbol id="i-house-fill" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol>
+<symbol id="i-lightning-fill" viewBox="0 0 256 256"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></symbol>
+<symbol id="i-map-trifold-bold" viewBox="0 0 256 256"><path d="M231.38,46.54a12,12,0,0,0-10.29-2.18L161.4,59.28l-60-30a12,12,0,0,0-8.28-.91l-64,16A12,12,0,0,0,20,56V200a12,12,0,0,0,14.91,11.64L94.6,196.72l60,30a12,12,0,0,0,8.28.91l64-16A12,12,0,0,0,236,200V56A12,12,0,0,0,231.38,46.54ZM108,59.42l40,20V196.58l-40-20Zm-64,6,40-10V174.63l-40,10ZM212,190.63l-40,10V81.37l40-10Z"/></symbol>
+<symbol id="i-megaphone-fill" viewBox="0 0 256 256"><path d="M200,72H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48,48,0,0,0,200,72ZM179,207.89l0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></symbol>
+<symbol id="i-plus-bold" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol>
+<symbol id="i-qr-code-bold" viewBox="0 0 256 256"><path d="M100,36H56A20,20,0,0,0,36,56v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,100,36ZM96,96H60V60H96Zm4,40H56a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,100,136Zm-4,60H60V160H96ZM200,36H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,200,36Zm-4,60H160V60h36Zm-60,76V148a12,12,0,0,1,24,0v24a12,12,0,0,1-24,0Zm84-8a12,12,0,0,1-12,12H196v32a12,12,0,0,1-12,12H148a12,12,0,0,1,0-24h24V148a12,12,0,0,1,24,0v4h12A12,12,0,0,1,220,164Z"/></symbol>
+<symbol id="i-shield-check-fill" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-sys-app-store" viewBox="0 0 256 256"><path d="M88 164L146 60M62 208L72 190M114 64L194 206M44 164H140M200 164H214" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round"/></symbol>
+<symbol id="i-sys-arrow" viewBox="0 0 256 256"><path d="M128 34L206 212L128 172L50 212Z" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/></symbol>
+<symbol id="i-sys-battery-0" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="2" y="2" width="1.5" height="9" rx="2.2"/><path d="M25 4.5C26.2 4.9 26.5 5.8 26.5 6.5C26.5 7.2 26.2 8.1 25 8.5Z" fill-opacity="0.5"/></symbol>
+<symbol id="i-sys-battery-100" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="2" y="2" width="20" height="9" rx="2.2"/><path d="M25 4.5C26.2 4.9 26.5 5.8 26.5 6.5C26.5 7.2 26.2 8.1 25 8.5Z" fill-opacity="0.5"/></symbol>
+<symbol id="i-sys-battery-25" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="2" y="2" width="5" height="9" rx="2.2"/><path d="M25 4.5C26.2 4.9 26.5 5.8 26.5 6.5C26.5 7.2 26.2 8.1 25 8.5Z" fill-opacity="0.5"/></symbol>
+<symbol id="i-sys-battery-50" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="2" y="2" width="10" height="9" rx="2.2"/><path d="M25 4.5C26.2 4.9 26.5 5.8 26.5 6.5C26.5 7.2 26.2 8.1 25 8.5Z" fill-opacity="0.5"/></symbol>
+<symbol id="i-sys-battery-75" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="2" y="2" width="15" height="9" rx="2.2"/><path d="M25 4.5C26.2 4.9 26.5 5.8 26.5 6.5C26.5 7.2 26.2 8.1 25 8.5Z" fill-opacity="0.5"/></symbol>
+<symbol id="i-sys-google-play" viewBox="0 0 256 256"><polygon points="74.3,64.0 125.5,128.0 74.3,192.0" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><polygon points="80.2,56.6 151.1,96.0 131.4,120.6" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><polygon points="80.2,199.4 131.4,135.4 151.1,160.0" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><polygon points="140.5,128.0 160.1,103.4 204.5,128.0 160.1,152.6" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/></symbol>
+<symbol id="i-sys-pin" viewBox="0 0 256 256"><ellipse cx="128" cy="206" rx="82" ry="28" fill="none" stroke="currentColor" stroke-width="18"/><rect x="118" y="112" width="20" height="96" rx="10"/><circle cx="128" cy="74" r="54"/></symbol>
+<symbol id="i-sys-product-hunt" viewBox="0 0 31 31"><path fill-rule="evenodd" d="M31 15.5C31 24.06 24.06 31 15.5 31S0 24.06 0 15.5 6.94 0 15.5 0 31 6.94 31 15.5ZM17.43 15.96H13.09V11.31H17.43C18.7 11.31 19.73 12.35 19.73 13.63S18.7 15.96 17.43 15.96ZM17.43 8.21H10.03V23.71H13.09V19.06H17.43C20.39 19.06 22.79 16.63 22.79 13.63S20.39 8.21 17.43 8.21Z"/></symbol>
+<symbol id="i-sys-signal" viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></symbol>
+<symbol id="i-sys-sparkles" viewBox="0 0 256 256"><path d="M104 52Q123.2 128.8 200 148Q123.2 167.2 104 244Q84.8 167.2 8 148Q84.8 128.8 104 52Z"/><path d="M198 14Q207.2 50.8 244 60Q207.2 69.2 198 106Q188.8 69.2 152 60Q188.8 50.8 198 14Z"/><path d="M210 168Q216.4 193.6 242 200Q216.4 206.4 210 232Q203.6 206.4 178 200Q203.6 193.6 210 168Z"/></symbol>
+<symbol id="i-sys-wifi" viewBox="0 0 16 12"><path d="M0.01 3.31A11.3 11.3 0 0 1 15.99 3.31L14.505 4.795A9.2 9.2 0 0 0 1.495 4.795Z"/><path d="M2.697 5.997A7.5 7.5 0 0 1 13.303 5.997L11.818 7.482A5.4 5.4 0 0 0 4.182 7.482Z"/><path d="M8 11.3L5.596 8.896A3.4 3.4 0 0 1 10.404 8.896Z"/></symbol>
+<symbol id="i-users-fill" viewBox="0 0 256 256"><path d="M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z"/></symbol>
+<symbol id="i-wifi-high-bold" viewBox="0 0 256 256"><path d="M144,204a16,16,0,1,1-16-16A16,16,0,0,1,144,204ZM239.61,83.91a176,176,0,0,0-223.22,0,12,12,0,1,0,15.23,18.55,152,152,0,0,1,192.76,0,12,12,0,1,0,15.23-18.55Zm-32.16,35.73a128,128,0,0,0-158.9,0,12,12,0,0,0,14.9,18.81,104,104,0,0,1,129.1,0,12,12,0,0,0,14.9-18.81ZM175.07,155.3a80.05,80.05,0,0,0-94.14,0,12,12,0,0,0,14.14,19.4,56,56,0,0,1,65.86,0,12,12,0,1,0,14.14-19.4Z"/></symbol>
+</svg>
+<!-- icons:end -->
+
+<!-- shell:menu -->
+<header class="s-nav">
+  <div class="s-bar">
+    <a class="s-brand" href="./" aria-current="page"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+    <nav class="s-links" aria-label="Pages">
+      <a href="travels.html">How it travels</a>
+      <a href="questions.html">Questions</a>
+      <a href="outages.html">Outages</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="coin.html">Coin</a>
+      <a href="review.html">Review</a>
+      <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a>
+    </nav>
+    <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+    <!-- On a phone: one button that opens all the pages. It needs no script: the browser opens and closes the sheet
+         (the popover attribute), also on a tap beside it or the Esc key. The sheet's first row repeats the bar, so
+         the bar seems to unroll into the list. Where a browser can't do that, the row of chips above shows instead. -->
+    <button class="p-b p-chip s-menu-btn" type="button" popovertarget="s-menu" aria-label="Menu: all pages"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="s-menu" id="s-menu" popover>
+      <div class="s-menu-top">
+        <a class="s-brand" href="./" aria-current="page"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+        <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+        <button class="p-b p-chip s-menu-btn s-menu-x" type="button" popovertarget="s-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+      <nav class="s-menu-list" aria-label="Pages"><a href="travels.html">How it travels</a><a href="questions.html">Questions</a><a href="outages.html">Outages</a><a href="roadmap.html">Roadmap</a><a href="coin.html">Coin</a><a href="review.html">Review</a><a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a></nav>
+    </div>
+  </div>
+</header>
+<!-- /shell:menu -->
+
+<main id="main">
+  <section class="s-open" aria-labelledby="s-title">
+    <h1 class="sr-only" id="s-title">Shinobu: messages without internet</h1>
+    <div class="s-thread">
+      <div class="s-turn"><p class="s-say">No signal. No internet.</p></div>
+      <div class="s-turn"><p class="s-say">Phones pass messages to each other. Every phone nearby carries yours a little further.</p></div>
+      <div class="s-turn"><p class="s-say">Free. No account. No servers of ours.</p></div>
+      <div class="s-under">
+        <a class="p-b p-sheen s-get" id="get" href="download.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M3 14h10"/></svg><span id="get-text">Get Shinobu</span></a>
+        <p class="s-fine label"><span><span id="fine-a">Early access test builds</span><span class="s-fine-dot" id="fine-dot" hidden> · </span><span class="s-fine-b" id="fine-b" hidden></span></span></p>
+        <!-- The outside review, where the line about having no outside audit stood: one button of the main
+             button's glass that says only "Reviewed by" and zauth's mark, and opens their report. The mark is
+             zauth's own, standing on the same line as the words. The page with the findings is "Review" in the menu. -->
+        <a class="p-b s-zauth" href="zauth-report-2026-11-23.pdf" target="_blank" rel="noopener" aria-label="Reviewed by zauth. Opens the report, a PDF."><span class="s-zauth-in"><span>Reviewed by</span><img src="zauth-wordmark.svg?v=19" width="64" height="20" alt="zauth"></span></a>
+        <div class="p-chips s-also" role="group" aria-label="Other devices">
+          <a class="p-b p-chip" href="download.html#android" data-os="android" data-fine="50 MB · Android 8 or newer">Android</a>
+          <a class="p-b p-chip" href="download.html#windows" data-os="windows" data-fine="157 MB · Windows 10 and 11">Windows</a>
+          <a class="p-b p-chip" href="download.html#mac" data-os="mac" data-fine="153 MB · Apple Silicon">Mac</a>
+          <a class="p-b p-chip" href="download.html#iphone" data-os="iphone">iPhone</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Piece 09, the ribbon: only people, places and lines that the demo below also shows. Decoration, so hidden from screen readers.
+       Not shown at phone width (the owner's choice): there the two small phones follow the opening directly. -->
+  <div class="s-band">
+    <div class="p-ribbon" id="ribbon" aria-hidden="true">
+      <div class="p-track p-r1">
+        <div class="p-pill"><span class="p-av">M</span><span class="p-tx"><b>Marco</b><i><span class="p-dot p-safe"></span>Safe</i></span></div>
+        <div class="p-pill"><span class="p-av"><svg class="ic" aria-hidden="true"><use href="#i-drop-fill"></use></svg></span><span class="p-tx"><b>Water</b><i><span class="p-dot"></span>250 m northeast</i></span></div>
+        <div class="p-pill"><span class="p-av"><svg class="ic" aria-hidden="true"><use href="#i-users-fill"></use></svg></span><span class="p-tx"><b>Family</b><i><span class="p-dot"></span>2 phones in range</i></span></div>
+        <div class="p-pill"><span class="p-av">A</span><span class="p-tx"><b>Anna</b><i><span class="p-dot"></span>Is everyone safe?</i></span></div>
+        <div class="p-pill"><span class="p-av"><svg class="ic" aria-hidden="true"><use href="#i-house-fill"></use></svg></span><span class="p-tx"><b>Shelter</b><i><span class="p-dot"></span>Parish hall, 900 m south</i></span></div>
+        <div class="p-pill"><span class="p-av">Y</span><span class="p-tx"><b>You</b><i><span class="p-dot p-safe"></span>I'm safe</i></span></div>
+      </div>
+      <div class="p-track p-r2">
+        <div class="p-pill"><span class="p-av"><svg class="ic" aria-hidden="true"><use href="#i-bluetooth-bold"></use></svg></span><span class="p-tx"><b>Phones in range</b><i><span class="p-dot"></span>Over Bluetooth</i></span></div>
+        <div class="p-pill"><span class="p-av"><svg class="ic" aria-hidden="true"><use href="#i-lightning-fill"></use></svg></span><span class="p-tx"><b>Charging</b><i><span class="p-dot"></span>Library, ground floor</i></span></div>
+        <div class="p-pill"><span class="p-av">E</span><span class="p-tx"><b>Elena</b><i><span class="p-dot"></span>Is the pharmacy open?</i></span></div>
+        <div class="p-pill"><span class="p-av"><svg class="ic" aria-hidden="true"><use href="#i-first-aid-kit-fill"></use></svg></span><span class="p-tx"><b>Medical</b><i><span class="p-dot"></span>Pharmacy, Corso Italia</i></span></div>
+        <div class="p-pill"><span class="p-av">M</span><span class="p-tx"><b>Marco</b><i><span class="p-dot"></span>Phones charged</i></span></div>
+        <div class="p-pill"><span class="p-av">A</span><span class="p-tx"><b>Anna</b><i><span class="p-dot"></span>Storm warning for tonight</i></span></div>
+      </div>
+    </div>
+    <p class="label s-band-note">The people and places above and below are made up, as in the demo</p>
+  </div>
+
+  <!-- Piece 21, the Pair, and piece 14, the decode line, as one block: one hop, then the sentence about it.
+       The two phones are decoration with made up people (hidden from screen readers); their words are the demo's own. -->
+  <div class="s-hop">
+    <div class="p-pair" id="pair" aria-hidden="true">
+      <div class="p-pairwrap">
+        <div class="p-dev p-left">
+          <div class="p-dev-b"></div><div class="p-dev-s"></div>
+          <div class="p-dev-l"><p class="p-dstat p-z1">No service</p><p class="p-db p-me p-z2">I&#39;m safe</p><p class="p-dmeta p-z1 p-okm">Delivered</p></div>
+          <span class="p-dev-g"></span><span class="p-who">You</span>
+        </div>
+        <div class="p-fly"><svg viewBox="0 0 176 64"><path d="M4 56 Q88 -16 172 56" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1" stroke-dasharray="2 5"/></svg><span class="p-fx"><i class="p-fy"></i></span></div>
+        <div class="p-dev p-right">
+          <div class="p-dev-b"></div><div class="p-dev-s"></div>
+          <div class="p-dev-l"><p class="p-dstat p-z1">No service</p><p class="p-db p-z2 p-rxb">I&#39;m safe</p></div>
+          <span class="p-dev-g"></span><span class="p-who">Anna</span>
+        </div>
+      </div>
+    </div>
+    <p class="label s-band-note s-narrow">Made up people, as in the demo</p>
+    <!-- Its words scramble on screen, so the real sentence is in aria-label for screen readers. -->
+    <p class="s-decode-row"><button class="p-decode" id="decode" type="button" data-text="Even phones that can't read it help carry it." aria-label="Even phones that can't read it help carry it.">Even phones that can't read it help carry it.</button></p>
+  </div>
+
+  <section class="s-demo" id="demo" aria-labelledby="demo-title">
+    <div class="s-col">
+      <h2 class="label" id="demo-title">Try the demo</h2>
+      <!-- Piece 13. demo.js still owns the switch (#net) and its status line (#net-text); simple.js copies its state to data-on. -->
+      <div class="p-cut" id="cut" data-on="true">
+        <span class="label" id="net-label">Mobile network and internet</span>
+        <div class="p-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <button class="p-toggle" id="net" type="button" role="switch" aria-checked="true" aria-labelledby="net-label"><span></span></button>
+        <p class="p-cutline" id="net-text" role="status" aria-live="polite">The network is on. Messages also travel through internet relays.</p>
+        <div class="p-hops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <!-- Piece 19, Depth: the same demo phone, in a body with thickness. simple.js adds the edge and turns it. -->
+      <div class="p-dz" id="depth">
+      <span class="p-floor" aria-hidden="true"></span>
+      <div class="phone-slot" id="phone">
+      <div class="phone" id="dp-phone" role="group" aria-label="Shinobu on a simulated iPhone">
+      <span class="hw hw-action" aria-hidden="true"></span><span class="hw hw-up" aria-hidden="true"></span><span class="hw hw-down" aria-hidden="true"></span><span class="hw hw-power" aria-hidden="true"></span>
+      <div class="phone-screen">
+      <div class="sb" aria-hidden="true"><span id="sb-time"></span><span class="island"></span><span class="sb-icons" id="sb-icons"></span></div>
+      <div class="app" id="app" aria-label="Shinobu">
+      <noscript><p class="no-js">The demo needs JavaScript. It runs only in this page and sends nothing anywhere.</p></noscript>
+      </div>
+      <button class="banner" id="banner" type="button" aria-label="Notification" hidden></button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="sheet-wrap" id="sheet" hidden></div>
+      <div class="tabbar" id="tabbar" role="tablist" aria-label="Shinobu tabs"></div>
+      <span class="home-ind" aria-hidden="true"></span>
+      <span class="glass" aria-hidden="true"></span>
+      </div>
+      </div>
+      <p class="sr-only" id="dp-live" aria-live="polite"></p>
+      <span class="p-glare" aria-hidden="true"></span>
+      </div>
+      </div>
+      <div class="s-demo-foot caption-5">
+        <button class="p-b p-chip" id="restart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-counter-clockwise-bold"></use></svg>Start over</button>
+        <p>A simulation with made up people and scripted answers. Nothing you type leaves this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Piece 15, the device cards. Every fact on a card is from the install section of the current page. -->
+  <section class="s-getblock" id="get-shinobu" aria-labelledby="getblock-title">
+    <h2 class="label" id="getblock-title">Get Shinobu</h2>
+    <div class="s-cards">
+      <div class="p-spot">
+        <p class="label">Android · early access test build</p>
+        <h3 class="p-spot-t">Shinobu for Android</h3>
+        <p class="p-spot-s">Version 0.4.3 · 50 MB · Android 8 or newer with Google Play Services</p>
+        <a class="p-b p-chip" href="download.html#android" aria-label="Get Shinobu for Android">Get it</a>
+      </div>
+      <div class="p-spot">
+        <p class="label">Windows · early access test build</p>
+        <h3 class="p-spot-t">Shinobu for Windows</h3>
+        <p class="p-spot-s">Version 0.4.16 · 157 MB · Windows 10 and Windows 11</p>
+        <a class="p-b p-chip" href="download.html#windows" aria-label="Get Shinobu for Windows">Get it</a>
+      </div>
+      <div class="p-spot">
+        <p class="label">Mac · early access test build</p>
+        <h3 class="p-spot-t">Shinobu for Mac</h3>
+        <p class="p-spot-s">Build 16 · 153 MB · Apple Silicon, not Intel</p>
+        <a class="p-b p-chip" href="download.html#mac" aria-label="Get Shinobu for Mac">Get it</a>
+      </div>
+      <div class="p-spot">
+        <p class="label">iPhone · early test build</p>
+        <h3 class="p-spot-t">Shinobu for iPhone</h3>
+        <p class="p-spot-s">Through Apple's TestFlight · For wallets that hold the Shinobu coin</p>
+        <a class="p-b p-chip" href="download.html#iphone" aria-label="Get Shinobu for iPhone">Get it</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- shell:footer -->
+<footer class="s-end" id="end">
+  <div class="s-col">
+    <p class="s-legal label"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:support@shinobu.app">support@shinobu.app</a></p>
+    <p class="s-legal-note label">This site uses no cookies, no trackers and no outside fonts or scripts.</p>
+  </div>
+</footer>
+<!-- /shell:footer -->
+
+<!-- Piece 10, the island: shown by simple.js once the main button has scrolled away, never over the demo's controls. -->
+<div class="p-island" id="island" inert>
+  <img src="favicon-dark.png" width="18" height="18" alt="">
+  <span class="p-st">Free, for Android, Windows and Mac</span>
+  <a class="p-b p-press p-mini" href="download.html">Get it</a>
+</div>
+</body>
+</html>

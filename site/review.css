@@ -1,0 +1,27 @@
+/* The outside review page (review.html): zauth's mark in the title, the report's counts, and the list of findings
+   with where each one stands. Every class here starts with "r-". The mark is zauth's own, traced from the cover of
+   their report and shown in one colour (zauth-wordmark.svg): its size is set here, nothing else about it. In the
+   title it stands on the same line as the words: its lowest dots sit where the letters sit.
+   The dots in front of a state are white on purpose. Green on this site means "safe", and no row here says that. */
+.r-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-75) var(--sp-100); }
+.r-mark { display: block; flex: none; width: 96px; height: 30px; }
+
+/* The report's own counts, as on its cover */
+.r-counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-75); margin: 0; padding: 0; list-style: none; }
+.r-counts li { display: flex; flex-direction: column; align-items: center; gap: var(--sp-50); padding: var(--sp-200) var(--sp-25) var(--sp-100); border-radius: var(--r-2xl); background: var(--s1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+.r-counts b { font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--fg); }
+.r-counts li:nth-child(-n+2) b { color: var(--decor); }
+.r-counts .label { font-size: 11px; color: var(--faint); }
+
+/* One finding: its number and grade, where it stands, what it was, what was done */
+.r-list { display: flex; flex-direction: column; gap: var(--sp-75); margin: 0; padding: 0; list-style: none; }
+.r-row { display: flex; flex-direction: column; gap: var(--sp-75); padding: var(--sp-200) var(--sp-300); border-radius: var(--r-2xl); background: var(--s1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+.r-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-200); }
+.r-meta > span:first-child { flex: none; color: var(--faint); }
+.r-state { display: inline-flex; align-items: center; gap: var(--sp-75); color: var(--soft); text-align: right; }
+.r-state::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: var(--r-full); box-shadow: inset 0 0 0 1.5px var(--soft); }
+.r-done::before { background: var(--soft); }
+.r-part::before { background: linear-gradient(90deg, var(--soft) 50%, transparent 50%); }
+.r-what { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--fg); }
+.s-sec .r-note { font-size: 14px; line-height: 20px; color: var(--dim); }
+@media (max-width: 479px) { .r-row { padding: var(--sp-200); } }

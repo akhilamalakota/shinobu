@@ -1,0 +1,57 @@
+<!-- This page follows the same rule as every other page of the site: the small label, the title, the lead, one narrow
+     column, the rows and labels the coin page uses. Nothing here has a size or a look of its own. One green dot on
+     the whole page: the one beside "Live now". -->
+<header class="s-head">
+  <p class="label">Roadmap</p>
+  <h1 id="title">Messages that wait, and hop when they can.</h1>
+  <p class="s-lead">Space agencies use the same idea to talk to spacecraft. Shinobu does it between phones.</p>
+  <p class="label">Plans, not promises · No dates</p>
+</header>
+
+<!-- Each line under "Live now" was checked against the released builds (Android 0.4.3, Windows 0.4.16, Mac build 16)
+     before it went on the page. A line goes there only when a build people can download has it. Under "Being built"
+     stands only what is really being worked on today. -->
+<section class="s-sec rm-sec" id="now" aria-label="Where it stands today">
+  <h2 class="label c-group c-live" id="now-title">Live now</h2>
+  <ul class="c-road" aria-labelledby="now-title">
+    <li><b>Messages with no internet, phone to phone</b></li>
+    <li><b>Messages through relays when there is internet</b></li>
+    <li><b><a href="download.html">Apps for Android, Windows and Mac</a></b></li>
+    <li><b><a href="download.html#iphone">iPhone test build</a></b></li>
+    <li><b>“I'm safe” and “I need help”</b></li>
+    <li><b>Places and offline map</b></li>
+    <li><b>Assistant that runs on the phone</b></li>
+    <li><b>Voice notes, replies and reactions, disappearing messages</b></li>
+    <li><b>“If I go quiet” clock and high-risk mode</b></li>
+    <li><b><a href="outages.html">Outages map</a></b></li>
+    <li><b><a href="review.html">Outside review of the code by zauth</a></b></li>
+  </ul>
+
+  <h2 class="label c-group c-build" id="build-title">Being built</h2>
+  <ul class="c-road" aria-labelledby="build-title">
+    <li><b>The iPhone build with the review's fixes</b><span>The iPhone test build is older and has none of them yet.</span></li>
+    <li><b>App Store and Google Play versions</b><span>Coming. Neither is out yet.</span></li>
+    <li><b>A shared public chat with bitchat</b><span>Started in the iPhone code. In no build yet.</span></li>
+  </ul>
+</section>
+
+<!-- The eras: make-pages.py writes them from its list, with their numbers.
+     (No mark in curly brackets may stand in a comment here: the script would fill it in there as well.) -->
+{ERAS}
+
+{LOCKED}
+
+<section class="s-sec rm-sec" id="hood" aria-labelledby="hood-title">
+  <h2 class="label c-group c-next" id="hood-title">Under the hood</h2>
+  <ul class="c-road">
+    <li><b>Signed Mac and Windows builds</b><span>So they open without a warning.</span></li>
+    <li><b>More relays</b><span>Beyond the six public relays the phones use today.</span></li>
+    <li><b>Bluetooth and the map on the desktop</b><span>The desktop apps have neither yet.</span></li>
+    <li><b>An audit of the cryptography</b><span>The outside review did not cover it.</span></li>
+  </ul>
+</section>
+
+<section class="s-sec">
+  <div class="s-acts"><a class="p-b p-sheen" href="download.html">Download</a><a class="p-b p-chip" href="coin.html">The coin</a></div>
+  <p class="s-note">The coin opens extras. It is not a share of anything.</p>
+</section>

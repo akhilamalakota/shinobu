@@ -1,0 +1,59 @@
+/* The outages page, new style: a globe of dots on plain black, the list under it in the page's one column. The
+   shell, the folds and the capsules come from shell.css and pieces.css. Red is the only color here and it means an
+   outage; green marks a fresh copy. The class names are the ones outages.js writes. */
+.status { display: flex; align-items: center; gap: var(--sp-75); min-height: 16px; }
+.status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: var(--r-full); background: var(--decor); transition: background-color 300ms var(--ease); }
+.status.live::before { background: var(--safe); }
+.status.down::before { background: var(--help); }
+
+/* The globe */
+.world { display: flex; flex-direction: column; gap: var(--sp-200); }
+.stage { position: relative; }
+#globe { display: block; width: 100%; aspect-ratio: 1 / 1; touch-action: pan-y; cursor: grab; }
+#globe.drag { cursor: grabbing; }
+#globe.flat { cursor: default; }
+@media (min-width: 768px) { #globe { aspect-ratio: 4 / 3; } }
+.readout {
+  position: absolute; left: 0; top: 0; max-width: 100%; margin: 0; padding: var(--sp-75) var(--sp-100); border-radius: 999px;
+  background: rgba(36, 36, 36, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); font-family: var(--mono); font-size: 12px; line-height: 16px; text-transform: uppercase;
+}
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-200); }
+.seg.p-chips { justify-content: flex-start; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-75) var(--sp-200); margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: var(--sp-75); }
+.k { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--help); }
+.k2 { opacity: 0.7; }
+.k1 { opacity: 0.45; }
+
+/* The list: each row a place, how many events, how strong */
+.rows { display: flex; flex-direction: column; gap: var(--sp-50); margin: 0; padding: 0; list-style: none; }
+.rows li { color: var(--dim); }
+.row {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-100); width: 100%; min-height: 52px;
+  padding: var(--sp-75) var(--sp-200); border: 0; border-radius: var(--r-2xl); background: var(--s1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  color: var(--fg); text-align: left; cursor: pointer; transition: transform 160ms var(--p-ease), background-color 300ms var(--ease);
+}
+.row:hover { background: var(--s2); }
+.row:active { transform: scale(0.98); }
+.row:focus-visible { border-radius: var(--r-2xl); }
+.row[aria-pressed="true"] { background: var(--s3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
+.rk { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--faint); }
+.nm { font-size: 16px; line-height: 24px; font-weight: 500; overflow-wrap: anywhere; }
+.sub { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--faint); }
+.meta { display: inline-flex; align-items: center; gap: var(--sp-100); font-family: var(--mono); font-size: 12px; line-height: 16px; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.lv { display: inline-flex; gap: var(--sp-25); }
+.lv span { width: 6px; height: 6px; border-radius: var(--r-full); background: var(--s4); }
+.lv3 span, .lv2 span:nth-child(-n+2), .lv1 span:first-child { background: var(--help); }
+/* While the list loads: rows shaped like the real ones */
+.rows .sk { display: flex; align-items: center; min-height: 52px; padding: var(--sp-75) var(--sp-200); border-radius: var(--r-2xl); background: var(--s1); }
+.rows .sk span { width: 64%; height: 16px; border-radius: 4px; background: var(--s3); animation: sk 1200ms var(--ease) infinite alternate; }
+.rows .sk:nth-child(even) span { width: 44%; }
+@keyframes sk { from { opacity: 0.4; } to { opacity: 1; } }
+.problem { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-200); padding: var(--sp-300); border-radius: var(--r-2xl); background: var(--s1); }
+.problem p { color: var(--dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rows .sk span { animation: none; }
+  .row { transition: none; }
+  .row:active { transform: none; }
+}

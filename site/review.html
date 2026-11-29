@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Outside review of Shinobu by zauth</title>
+<meta name="description" content="zauth looked for weaknesses in Shinobu's code in November 2026: the report, its 13 findings, and where each one stands.">
+<link rel="canonical" href="https://shinobu.app/review.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shinobu.app/review.html">
+<meta property="og:title" content="Outside review of Shinobu by zauth">
+<meta property="og:description" content="zauth looked for weaknesses in Shinobu's code in November 2026: the report, its 13 findings, and where each one stands.">
+<meta property="og:image" content="https://shinobu.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-dark.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=19">
+<link rel="stylesheet" href="shell.css?v=19">
+<link rel="stylesheet" href="pieces.css?v=19">
+<link rel="stylesheet" href="review.css?v=19">
+</head>
+<body class="simple">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="s-nav">
+  <div class="s-bar">
+    <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+    <nav class="s-links" aria-label="Pages">
+      <a href="travels.html">How it travels</a>
+      <a href="questions.html">Questions</a>
+      <a href="outages.html">Outages</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="coin.html">Coin</a>
+      <a href="review.html" aria-current="page">Review</a>
+      <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a>
+    </nav>
+    <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+    <!-- On a phone: one button that opens all the pages. It needs no script: the browser opens and closes the sheet
+         (the popover attribute), also on a tap beside it or the Esc key. The sheet's first row repeats the bar, so
+         the bar seems to unroll into the list. Where a browser can't do that, the row of chips above shows instead. -->
+    <button class="p-b p-chip s-menu-btn" type="button" popovertarget="s-menu" aria-label="Menu: all pages"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="s-menu" id="s-menu" popover>
+      <div class="s-menu-top">
+        <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+        <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+        <button class="p-b p-chip s-menu-btn s-menu-x" type="button" popovertarget="s-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+      <nav class="s-menu-list" aria-label="Pages"><a href="travels.html">How it travels</a><a href="questions.html">Questions</a><a href="outages.html">Outages</a><a href="roadmap.html">Roadmap</a><a href="coin.html">Coin</a><a href="review.html" aria-current="page">Review</a><a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="s-page">
+<header class="s-head">
+  <p class="label">Outside review</p>
+  <h1 id="title" class="r-title"><span>Reviewed by</span> <img class="r-mark" src="zauth-wordmark.svg?v=19" width="96" height="30" alt="zauth"></h1>
+  <p class="s-lead">zauth looked for weaknesses in Shinobu's code in November 2026. Their report lists 13 findings:
+    none critical, none high, 1 medium, 8 low and 4 notes. Here is the report, and where each finding stands.</p>
+</header>
+
+<section class="s-sec" aria-labelledby="h-report">
+  <h2 class="sr-only" id="h-report">The report</h2>
+  <p class="label">Vulnerability Assessment Report · November 23, 2026 · Whitebox scan</p>
+  <ul class="r-counts" aria-label="Findings by severity">
+    <li><b>0</b><span class="label">Critical</span></li>
+    <li><b>0</b><span class="label">High</span></li>
+    <li><b>1</b><span class="label">Medium</span></li>
+    <li><b>8</b><span class="label">Low</span></li>
+    <li><b>4</b><span class="label">Info</span></li>
+  </ul>
+  <div class="s-acts"><a class="p-b p-sheen" href="zauth-report-2026-11-23.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5.2h3.5"/></svg><span>Open the report</span></a></div>
+  <p class="label s-fine">PDF · 19 pages · 0.6 MB</p>
+  <p class="s-note">This is zauth's own file, unchanged.</p>
+  <p class="s-sum">SHA256 f7a3d2f149821cdb72dc86142aceb242c06a0a630e1147966b79849f41753ff7</p>
+</section>
+
+<section class="s-sec" aria-labelledby="h-what">
+  <h2 id="h-what">What it is, and what it is not</h2>
+  <ul class="s-list">
+    <li>zauth read the source code as it was on November 23, 2026, before the fixes below. The report describes its method: a scanner traces untrusted input through the code, an AI model sorts real weaknesses from noise, and requests to this website confirm what can be confirmed there.</li>
+    <li>It is not a statement that Shinobu is safe.</li>
+    <li>It is not an audit of the cryptography or of the message format.</li>
+    <li>Neither the review nor our fixes were tried on real phones.</li>
+  </ul>
+</section>
+
+<section class="s-sec" aria-labelledby="h-each">
+  <h2 id="h-each">Where each finding stands</h2>
+  <p>Fixed means changed in <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">the public code</a> and in the builds on the <a href="download.html">download page</a>: Android 0.4.3, Windows 0.4.16 and Mac build 16. The iPhone test build is older and has none of these fixes yet. The two findings about this website are fixed on the website itself.</p>
+  <ol class="r-list">
+    <li class="r-row">
+      <p class="label r-meta"><span>01 · Medium</span><span class="r-state r-part">Fixed in part</span></p>
+      <h3 class="r-what">A group name that looks like another one, and a join question that hid the code and the admins, could talk someone into the wrong group.</h3>
+      <p class="r-note">Names from a link are cleaned, a lookalike name gets a warning, and the join question shows the code and how many admins the link names. Still open: display names on Everyone are free to choose, and the list of lookalike letters is not complete.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>02 · Info</span><span class="r-state r-done">Fixed</span></p>
+      <h3 class="r-what">The join question could be put on screen at any moment and never showed the admins.</h3>
+      <p class="r-note">It shows them now, and opening the same link again changes nothing. A link for another group can still take the question's place.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>03 · Info</span><span class="r-state r-done">Fixed</span></p>
+      <h3 class="r-what">Group names from invite links were shown as written, hidden characters included.</h3>
+      <p class="r-note">They are cleaned before they are shown or saved, on this website's join page too.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>04 · Low</span><span class="r-state r-part">Fixed in part</span></p>
+      <h3 class="r-what">The holder check on this website could be kept busy by wallets that hold nothing.</h3>
+      <p class="r-note">Many requests about one wallet now cost one lookup, and a busy answer says when to come back. Still open: every new empty wallet still uses one of the ten lookups a minute.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>05 · Low</span><span class="r-state r-open">Open</span></p>
+      <h3 class="r-what">The public code was behind the live website.</h3>
+      <p class="r-note">The website's newest files are not in the public code yet.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>06 · Low</span><span class="r-state r-done">Fixed</span></p>
+      <h3 class="r-what">The Wi-Fi board on Android closed a connection without a word when it was full.</h3>
+      <p class="r-note">It now answers that it is busy and when to try again. Still open: two visitors who hold their connections open can keep others waiting for up to 30 seconds.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>07 · Low</span><span class="r-state r-done">Fixed</span></p>
+      <h3 class="r-what">The Wi-Fi board read every request in a wasteful way.</h3>
+      <p class="r-note">It reads a request in one pass now.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>08 · Low</span><span class="r-state r-done">Fixed</span></p>
+      <h3 class="r-what">The Wi-Fi board made its list of messages again for every visitor, with no limit.</h3>
+      <p class="r-note">The list is made at most once in 2 seconds for all visitors together.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>09 · Low</span><span class="r-state r-done">Fixed</span></p>
+      <h3 class="r-what">A malformed post to the Wi-Fi board ended the connection with nothing sent.</h3>
+      <p class="r-note">It gets an error message now.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>10 · Low</span><span class="r-state r-part">In the code, in no build yet</span></p>
+      <h3 class="r-what">On iPhone, the direct link between phones accepted every invitation and never let one go.</h3>
+      <p class="r-note">It was rebuilt: at most 8 links, and a silent one gives way first. Tried on two simulated iPhones only. The iPhone test build does not have it yet.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>11 · Low</span><span class="r-state r-part">Fixed in part</span></p>
+      <h3 class="r-what">Anyone on the same Wi-Fi can post to Everyone through a phone's Wi-Fi board, and a block did not stop it.</h3>
+      <p class="r-note">A block now covers a phone and its board. Posting through a board is what a board is for: its page and the app now say that such a post goes out signed by that phone.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>12 · Info</span><span class="r-state r-done">Fixed</span></p>
+      <h3 class="r-what">A block did not cover posts that came through a Wi-Fi board.</h3>
+      <p class="r-note">It does now.</p>
+    </li>
+    <li class="r-row">
+      <p class="label r-meta"><span>13 · Info</span><span class="r-state r-open">Written down</span></p>
+      <h3 class="r-what">A relay learns more than the blurred date suggests: when a packet arrives and how many hops it has left.</h3>
+      <p class="r-note">The format's description and the code's README now say what a relay sees. Nothing in the apps changed.</p>
+    </li>
+  </ol>
+</section>
+</main>
+
+<footer class="s-end" id="end">
+  <div class="s-col">
+    <p class="s-legal label"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:support@shinobu.app">support@shinobu.app</a></p>
+    <p class="s-legal-note label">This site uses no cookies, no trackers and no outside fonts or scripts.</p>
+  </div>
+</footer>
+</body>
+</html>

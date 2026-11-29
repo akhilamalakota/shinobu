@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Questions about Shinobu</title>
+<meta name="description" content="Short answers about Shinobu: how it works with no internet, who can read your messages, what it costs.">
+<link rel="canonical" href="https://shinobu.app/questions.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shinobu.app/questions.html">
+<meta property="og:title" content="Questions about Shinobu">
+<meta property="og:description" content="Short answers about Shinobu: how it works with no internet, who can read your messages, what it costs.">
+<meta property="og:image" content="https://shinobu.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-dark.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=19">
+<link rel="stylesheet" href="shell.css?v=19">
+<link rel="stylesheet" href="pieces.css?v=19">
+</head>
+<body class="simple">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="s-nav">
+  <div class="s-bar">
+    <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+    <nav class="s-links" aria-label="Pages">
+      <a href="travels.html">How it travels</a>
+      <a href="questions.html" aria-current="page">Questions</a>
+      <a href="outages.html">Outages</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="coin.html">Coin</a>
+      <a href="review.html">Review</a>
+      <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a>
+    </nav>
+    <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+    <!-- On a phone: one button that opens all the pages. It needs no script: the browser opens and closes the sheet
+         (the popover attribute), also on a tap beside it or the Esc key. The sheet's first row repeats the bar, so
+         the bar seems to unroll into the list. Where a browser can't do that, the row of chips above shows instead. -->
+    <button class="p-b p-chip s-menu-btn" type="button" popovertarget="s-menu" aria-label="Menu: all pages"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="s-menu" id="s-menu" popover>
+      <div class="s-menu-top">
+        <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+        <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+        <button class="p-b p-chip s-menu-btn s-menu-x" type="button" popovertarget="s-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+      <nav class="s-menu-list" aria-label="Pages"><a href="travels.html">How it travels</a><a href="questions.html" aria-current="page">Questions</a><a href="outages.html">Outages</a><a href="roadmap.html">Roadmap</a><a href="coin.html">Coin</a><a href="review.html">Review</a><a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="s-page">
+<header class="s-head">
+  <p class="label">Questions</p>
+  <h1>Questions</h1>
+</header>
+
+<div class="s-folds">
+  <details class="s-fold"><summary>Does it really work with no internet?</summary>
+    <div class="s-fold-in"><p>Yes. Phones with Shinobu link directly over Bluetooth and Wi-Fi and pass messages along from one phone to the next. With a LoRa radio paired, short messages reach other radios kilometers away.</p></div>
+  </details>
+  <details class="s-fold"><summary>How far and how fast do messages travel?</summary>
+    <div class="s-fold-in"><p>As far as there are phones to carry them. A message waits on each phone and moves on when another Shinobu phone comes in range, so it can take seconds or hours. Phones keep passing a message on for 7 days.</p></div>
+  </details>
+  <details class="s-fold"><summary>Who can read my messages?</summary>
+    <div class="s-fold-in"><p>Only the people in your group. Other phones carry your messages but can't open them. Messages you send to Everyone are public: anyone with Shinobu can read them.</p></div>
+  </details>
+  <details class="s-fold"><summary>Has Shinobu had a security audit?</summary>
+    <div class="s-fold-in"><p>zauth reviewed the code in November 2026 and found 13 weaknesses, none critical or high. <a href="review.html">The report, and where each finding stands</a>, are public. Nobody has audited the cryptography or the message format yet. The code and the message format are public so that anyone can check them.</p></div>
+  </details>
+  <details class="s-fold"><summary>What do you know about me?</summary>
+    <div class="s-fold-in"><p>Nothing. We run no servers and receive no data. There are no ads, no analytics and no tracking. Your name and group codes stay on your phone.</p></div>
+  </details>
+  <details class="s-fold"><summary>Does it share where I am?</summary>
+    <div class="s-fold-in"><p>Only if you turn that on, and only with your group, or with everyone for a place you choose to share.</p></div>
+  </details>
+  <details class="s-fold"><summary>Do I need an account or a phone number?</summary>
+    <div class="s-fold-in"><p>No. You pick a name and create or join a group, and that is all.</p></div>
+  </details>
+  <details class="s-fold"><summary>What happens when there is internet?</summary>
+    <div class="s-fold-in"><p>Phones that have internet also pass messages through public relays, so they reach people far away. They connect through Tor unless you turn that off. Nothing goes through servers of ours, because we have none.</p></div>
+  </details>
+  <details class="s-fold"><summary>Does it work between iPhone and Android?</summary>
+    <div class="s-fold-in"><p>Yes. The two apps use the same message format and talk to each other.</p></div>
+  </details>
+  <details class="s-fold"><summary>What does it cost?</summary>
+    <div class="s-fold-in"><p>Nothing. Shinobu is free and has no ads.</p></div>
+  </details>
+  <details class="s-fold"><summary>What is the coin for?</summary>
+    <div class="s-fold-in"><p>It opens the holders' area on this site, which today holds the dark room. The app is free and needs no coin. The <a href="coin.html">coin page</a> has its address and the rest.</p></div>
+  </details>
+  <details class="s-fold"><summary>Is the phone on the home page the real app?</summary>
+    <div class="s-fold-in"><p>It is a simulation that runs in your browser, with made up people and scripted answers. Nothing you type is sent anywhere.</p></div>
+  </details>
+  <details class="s-fold"><summary>When can I download it?</summary>
+    <div class="s-fold-in"><p>On Android, Windows and Mac you can download an early test build today, from the download page. You can also build the app from GitLab, for Android or iPhone, with the steps there. The App Store and Google Play versions are coming soon.</p></div>
+  </details>
+</div>
+
+<div class="s-acts">
+  <a class="p-b p-sheen" href="download.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M3 14h10"/></svg><span>Get Shinobu</span></a>
+  <a class="p-b p-chip" href="./#demo">Try the demo</a>
+</div>
+</main>
+
+<footer class="s-end" id="end">
+  <div class="s-col">
+    <p class="s-legal label"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:support@shinobu.app">support@shinobu.app</a></p>
+    <p class="s-legal-note label">This site uses no cookies, no trackers and no outside fonts or scripts.</p>
+  </div>
+</footer>
+</body>
+</html>

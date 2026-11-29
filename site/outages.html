@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'self': this page reads outages.json from this site and can reach no other address. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Internet outages around the world | Shinobu</title>
+<meta name="description" content="A globe of the countries where internet connectivity dropped in the last 24 hours, from IODA measurements, renewed every hour.">
+<link rel="canonical" href="https://shinobu.app/outages.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shinobu.app/outages.html">
+<meta property="og:title" content="Internet outages around the world | Shinobu">
+<meta property="og:description" content="A globe of the countries where internet connectivity dropped in the last 24 hours, from IODA measurements, renewed every hour.">
+<meta property="og:image" content="https://shinobu.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-dark.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=19">
+<link rel="stylesheet" href="shell.css?v=19">
+<link rel="stylesheet" href="pieces.css?v=19">
+<link rel="stylesheet" href="outages.css?v=19">
+<script src="outage-map.js?v=19" defer></script>
+<script src="globe.js?v=19" defer></script>
+<script src="outages.js?v=19" defer></script>
+<script src="field.js?v=19" defer></script>
+</head>
+<body class="simple">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="s-nav">
+  <div class="s-bar">
+    <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+    <nav class="s-links" aria-label="Pages">
+      <a href="travels.html">How it travels</a>
+      <a href="questions.html">Questions</a>
+      <a href="outages.html" aria-current="page">Outages</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="coin.html">Coin</a>
+      <a href="review.html">Review</a>
+      <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a>
+    </nav>
+    <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+    <!-- On a phone: one button that opens all the pages. It needs no script: the browser opens and closes the sheet
+         (the popover attribute), also on a tap beside it or the Esc key. The sheet's first row repeats the bar, so
+         the bar seems to unroll into the list. Where a browser can't do that, the row of chips above shows instead. -->
+    <button class="p-b p-chip s-menu-btn" type="button" popovertarget="s-menu" aria-label="Menu: all pages"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="s-menu" id="s-menu" popover>
+      <div class="s-menu-top">
+        <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+        <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+        <button class="p-b p-chip s-menu-btn s-menu-x" type="button" popovertarget="s-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+      <nav class="s-menu-list" aria-label="Pages"><a href="travels.html">How it travels</a><a href="questions.html">Questions</a><a href="outages.html" aria-current="page">Outages</a><a href="roadmap.html">Roadmap</a><a href="coin.html">Coin</a><a href="review.html">Review</a><a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="s-page">
+<header class="s-head">
+  <p class="label">Internet outages · last 24 hours</p>
+  <h1 id="title">Where the internet went dark</h1>
+  <p class="s-lead">Each red country had a drop in connectivity picked up by IODA, a measurement project at Georgia
+  Tech. Detection is automatic, so a signal is not always a shutdown.</p>
+  <p class="label status" id="status" role="status" aria-live="polite">Loading the latest copy</p>
+</header>
+
+<section class="s-wide world" aria-label="Globe of outages">
+  <div class="stage">
+    <canvas id="globe" role="img" aria-label="A globe of dots. Countries with outages are red. The list after it has the same information."></canvas>
+    <p class="readout" id="readout" aria-live="polite" hidden></p>
+  </div>
+  <div class="bar">
+    <div class="seg p-chips" role="group" aria-label="View">
+      <button type="button" class="seg-b p-b p-chip" data-view="globe" aria-pressed="true">Globe</button>
+      <button type="button" class="seg-b p-b p-chip" data-view="map" aria-pressed="false">Map</button>
+    </div>
+    <ul class="legend label" aria-label="Signal strength">
+      <li><span class="k k3"></span>Strong</li>
+      <li><span class="k k2"></span>Medium</li>
+      <li><span class="k k1"></span>Weak</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s-sec side" aria-labelledby="list-title">
+  <h2 id="list-title">Strongest signals</h2>
+  <ol class="rows" id="rows" aria-labelledby="list-title">
+    <li class="sk" aria-hidden="true"><span></span></li>
+    <li class="sk" aria-hidden="true"><span></span></li>
+    <li class="sk" aria-hidden="true"><span></span></li>
+    <li class="sk" aria-hidden="true"><span></span></li>
+    <li class="sk" aria-hidden="true"><span></span></li>
+    <li class="sk" aria-hidden="true"><span></span></li>
+  </ol>
+  <div class="s-acts"><button type="button" class="p-b p-chip" id="more" hidden>Show all</button></div>
+  <div class="problem" id="problem" hidden>
+    <p>The outage list did not load. The globe shows the land only.</p>
+    <button type="button" class="p-b p-chip" id="retry">Try again</button>
+  </div>
+  <noscript><p class="s-note">The globe and the list need JavaScript. This page reads one file from shinobu.app and
+  contacts nobody else.</p></noscript>
+</section>
+
+<section class="s-sec" aria-labelledby="pitch-title">
+  <h2 id="pitch-title">When it reaches you</h2>
+  <p>Shinobu keeps messages moving from phone to phone over Bluetooth and Wi-Fi when the network is gone. It is
+  free and needs no account.</p>
+  <div class="s-acts"><a class="p-b p-sheen" href="./#demo">Try the demo</a></div>
+</section>
+
+<section class="s-sec" aria-labelledby="read-title">
+  <details class="s-fold"><summary id="read-title">How to read this</summary>
+    <div class="s-fold-in">
+      <ul>
+        <li>The data comes from IODA, Internet Outage Detection and Analysis, at the Georgia Institute of Technology.
+        It watches internet routing, probes networks and follows traffic levels, country by country.</li>
+        <li>A signal says the measurements dropped. It does not say why.</li>
+        <li>Strong, medium and weak come from IODA's outage score for the last 24 hours: 10,000 or more, 1,000 or more,
+        and below 1,000.</li>
+        <li>Some places in the list are too small to draw at this scale. They are marked.</li>
+        <li>This site keeps its own copy and renews it every hour. Opening this page contacts shinobu.app and nobody
+        else.</li>
+        <li>Power cuts are not shown. This map covers internet connectivity only.</li>
+      </ul>
+    </div>
+  </details>
+  <p class="s-note">Outage data © Georgia Tech Research Corporation, from
+  <a href="https://ioda.inetintel.cc.gatech.edu/" rel="noopener noreferrer">IODA</a>. Country outlines from Natural
+  Earth.</p>
+</section>
+</main>
+
+<footer class="s-end" id="end">
+  <div class="s-col">
+    <p class="s-legal label"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:support@shinobu.app">support@shinobu.app</a></p>
+    <p class="s-legal-note label">This site uses no cookies, no trackers and no outside fonts or scripts.</p>
+  </div>
+</footer>
+</body>
+</html>

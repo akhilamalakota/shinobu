@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': this page's one script draws the background and can't send anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Shinobu roadmap</title>
+<meta name="description" content="What works in Shinobu today, what is being built, and what is planned after it, era by era. Plans, not promises, with no dates.">
+<link rel="canonical" href="https://shinobu.app/roadmap.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shinobu.app/roadmap.html">
+<meta property="og:title" content="Shinobu roadmap">
+<meta property="og:description" content="What works in Shinobu today, what is being built, and what is planned after it, era by era. Plans, not promises, with no dates.">
+<meta property="og:image" content="https://shinobu.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-dark.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=19">
+<link rel="stylesheet" href="shell.css?v=19">
+<link rel="stylesheet" href="pieces.css?v=19">
+<link rel="stylesheet" href="coin.css?v=19">
+<link rel="stylesheet" href="roadmap.css?v=19">
+<script src="field.js?v=19" defer></script>
+</head>
+<body class="simple">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="s-nav">
+  <div class="s-bar">
+    <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+    <nav class="s-links" aria-label="Pages">
+      <a href="travels.html">How it travels</a>
+      <a href="questions.html">Questions</a>
+      <a href="outages.html">Outages</a>
+      <a href="roadmap.html" aria-current="page">Roadmap</a>
+      <a href="coin.html">Coin</a>
+      <a href="review.html">Review</a>
+      <a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a>
+    </nav>
+    <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+    <!-- On a phone: one button that opens all the pages. It needs no script: the browser opens and closes the sheet
+         (the popover attribute), also on a tap beside it or the Esc key. The sheet's first row repeats the bar, so
+         the bar seems to unroll into the list. Where a browser can't do that, the row of chips above shows instead. -->
+    <button class="p-b p-chip s-menu-btn" type="button" popovertarget="s-menu" aria-label="Menu: all pages"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="s-menu" id="s-menu" popover>
+      <div class="s-menu-top">
+        <a class="s-brand" href="./"><img src="favicon-dark.png" width="20" height="20" alt=""><span class="dots">Shinobu</span></a>
+        <a class="p-b p-press p-mini s-dl" href="download.html">Download</a>
+        <button class="p-b p-chip s-menu-btn s-menu-x" type="button" popovertarget="s-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="s-burger" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+      <nav class="s-menu-list" aria-label="Pages"><a href="travels.html">How it travels</a><a href="questions.html">Questions</a><a href="outages.html">Outages</a><a href="roadmap.html" aria-current="page">Roadmap</a><a href="coin.html">Coin</a><a href="review.html">Review</a><a href="https://gitlab.com/shinobu-group/shinobu" rel="noopener">Code</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="s-page">
+<!-- This page follows the same rule as every other page of the site: the small label, the title, the lead, one narrow
+     column, the rows and labels the coin page uses. Nothing here has a size or a look of its own. One green dot on
+     the whole page: the one beside "Live now". -->
+<header class="s-head">
+  <p class="label">Roadmap</p>
+  <h1 id="title">Messages that wait, and hop when they can.</h1>
+  <p class="s-lead">Space agencies use the same idea to talk to spacecraft. Shinobu does it between phones.</p>
+  <p class="label">Plans, not promises · No dates</p>
+</header>
+
+<!-- Each line under "Live now" was checked against the released builds (Android 0.4.3, Windows 0.4.16, Mac build 16)
+     before it went on the page. A line goes there only when a build people can download has it. Under "Being built"
+     stands only what is really being worked on today. -->
+<section class="s-sec rm-sec" id="now" aria-label="Where it stands today">
+  <h2 class="label c-group c-live" id="now-title">Live now</h2>
+  <ul class="c-road" aria-labelledby="now-title">
+    <li><b>Messages with no internet, phone to phone</b></li>
+    <li><b>Messages through relays when there is internet</b></li>
+    <li><b><a href="download.html">Apps for Android, Windows and Mac</a></b></li>
+    <li><b><a href="download.html#iphone">iPhone test build</a></b></li>
+    <li><b>“I'm safe” and “I need help”</b></li>
+    <li><b>Places and offline map</b></li>
+    <li><b>Assistant that runs on the phone</b></li>
+    <li><b>Voice notes, replies and reactions, disappearing messages</b></li>
+    <li><b>“If I go quiet” clock and high-risk mode</b></li>
+    <li><b><a href="outages.html">Outages map</a></b></li>
+    <li><b><a href="review.html">Outside review of the code by zauth</a></b></li>
+  </ul>
+
+  <h2 class="label c-group c-build" id="build-title">Being built</h2>
+  <ul class="c-road" aria-labelledby="build-title">
+    <li><b>The iPhone build with the review's fixes</b><span>The iPhone test build is older and has none of them yet.</span></li>
+    <li><b>App Store and Google Play versions</b><span>Coming. Neither is out yet.</span></li>
+    <li><b>A shared public chat with bitchat</b><span>Started in the iPhone code. In no build yet.</span></li>
+  </ul>
+</section>
+
+<!-- The eras: make-pages.py writes them from its list, with their numbers.
+     (No mark in curly brackets may stand in a comment here: the script would fill it in there as well.) -->
+<section class="s-sec rm-sec" id="era-1" aria-labelledby="era-1-title">
+  <p class="label c-group c-next">Era 1 · Next</p>
+  <h2 id="era-1-title">One app, every mesh</h2>
+  <p>Shinobu talks to the other off grid networks, not only its own.</p>
+  <ul class="s-list"><li>Meshtastic and MeshCore radios beside it</li><li>One app that reaches every off grid network</li><li>Optional Solana payments beside the chat, through Helius's Solana Privacy Rings</li><li>Messaging stays separate: no wallet needed to talk</li></ul>
+  <p class="s-note">bitchat, Meshtastic and MeshCore are other people's projects. Shinobu is separate from them.</p>
+  <p class="s-note">Solana Privacy Rings is Helius's project, and nothing is agreed with them. Payments are an idea, not an offer: nothing is built, and Shinobu has no wallet. Today a Ring hides amounts and assets. Wallet addresses stay visible.</p>
+</section>
+
+<section class="s-sec rm-sec" id="era-2" aria-labelledby="era-2-title">
+  <p class="label c-group c-next">Era 2 · Later</p>
+  <h2 id="era-2-title">A network nobody owns</h2>
+  <p>Rooftops carry the network, so it works even when few phones are near.</p>
+  <ul class="s-list"><li>A small solar box that covers a neighbourhood</li><li>Ten cities, then a hundred, on a live map</li><li>Holders adopt a box and name it</li></ul>
+</section>
+
+<section class="s-sec rm-sec" id="era-3" aria-labelledby="era-3-title">
+  <p class="label c-group c-next">Era 3 · Later</p>
+  <h2 id="era-3-title">One bar is enough</h2>
+  <p>One connection, shared with everyone around it.</p>
+  <ul class="s-list"><li>One phone with a satellite connection lights up the street</li><li>Boxes on buses, taxis and delivery bikes carry messages across a city</li></ul>
+</section>
+
+<section class="s-sec rm-sec" id="era-4" aria-labelledby="era-4-title">
+  <p class="label c-group c-next">Era 4 · Later</p>
+  <h2 id="era-4-title">Above the clouds</h2>
+  <p>A country goes dark. Its check-ins still get out.</p>
+  <ul class="s-list"><li>A small satellite that picks up messages and drops them where there is internet</li></ul>
+</section>
+
+<section class="s-sec rm-sec" id="era-5" aria-labelledby="era-5-title">
+  <p class="label c-group c-next">Era 5 · Later</p>
+  <h2 id="era-5-title">The off grid internet</h2>
+  <p>More than messages.</p>
+  <ul class="s-list"><li>News, maps and small apps that travel phone to phone</li><li>A kit for other developers, so any app keeps working with no internet</li></ul>
+</section>
+
+<section class="s-sec rm-sec" id="era-6" aria-labelledby="era-6-title">
+  <p class="label c-group c-next">Era 6 · Being explored</p>
+  <h2 id="era-6-title">Its own economy</h2>
+  <ul class="s-list"><li>The coin moves with no internet, carried by the mesh</li><li>People who run rooftop boxes are paid by the network</li></ul>
+  <p class="s-note">None of this exists. It is an idea, not an offer.</p>
+</section>
+
+<section class="s-sec rm-sec" id="era-7" aria-labelledby="era-7-title">
+  <p class="label c-group c-next">Era 7 · Later</p>
+  <h2 id="era-7-title">The default</h2>
+  <ul class="s-list"><li>“I need help” reaches emergency services straight from the mesh</li><li>Phones that ship with it switched on</li><li>And the far end of the same idea: a network with no towers that tolerates delay is the kind being planned for Mars</li></ul>
+</section>
+
+<!-- Eras that are not written yet. They hold nothing: the owner writes them later, one at a time.
+     make-pages.py writes these rows from its list ROADMAP_LOCKED. -->
+<section class="s-sec rm-sec" aria-label="Eras that are not written yet">
+  <ul class="c-road">
+    <li id="era-8"><b><span class="sr-only">Era 8, not written yet</span><span class="rm-bars" aria-hidden="true"><i class="rm-w6"></i><i class="rm-w4"></i></span></b><span>Still being written.</span><i class="label" aria-hidden="true">Era 8</i></li>
+    <li id="era-9"><b><span class="sr-only">Era 9, not written yet</span><span class="rm-bars" aria-hidden="true"><i class="rm-w4"></i><i class="rm-w7"></i></span></b><span>Still being written.</span><i class="label" aria-hidden="true">Era 9</i></li>
+    <li id="era-10"><b><span class="sr-only">Era 10, not written yet</span><span class="rm-bars" aria-hidden="true"><i class="rm-w7"></i></span></b><span>Still being written.</span><i class="label" aria-hidden="true">Era 10</i></li>
+  </ul>
+</section>
+
+<section class="s-sec rm-sec" id="hood" aria-labelledby="hood-title">
+  <h2 class="label c-group c-next" id="hood-title">Under the hood</h2>
+  <ul class="c-road">
+    <li><b>Signed Mac and Windows builds</b><span>So they open without a warning.</span></li>
+    <li><b>More relays</b><span>Beyond the six public relays the phones use today.</span></li>
+    <li><b>Bluetooth and the map on the desktop</b><span>The desktop apps have neither yet.</span></li>
+    <li><b>An audit of the cryptography</b><span>The outside review did not cover it.</span></li>
+  </ul>
+</section>
+
+<section class="s-sec">
+  <div class="s-acts"><a class="p-b p-sheen" href="download.html">Download</a><a class="p-b p-chip" href="coin.html">The coin</a></div>
+  <p class="s-note">The coin opens extras. It is not a share of anything.</p>
+</section>
+</main>
+
+<footer class="s-end" id="end">
+  <div class="s-col">
+    <p class="s-legal label"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:support@shinobu.app">support@shinobu.app</a></p>
+    <p class="s-legal-note label">This site uses no cookies, no trackers and no outside fonts or scripts.</p>
+  </div>
+</footer>
+</body>
+</html>

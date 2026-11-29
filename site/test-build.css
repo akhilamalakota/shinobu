@@ -1,0 +1,27 @@
+/* The door to the iPhone test build, in the iPhone part of the download page: a field of dark glass for a wallet
+   address, the button that checks it, and what shows for an address that holds the coin. The field is the coin
+   page's note field (coin.css), with the address in the code face. The button, the folds and the notes come from
+   pieces.css and shell.css. Green is the only color here and it means "passed". Every class here starts with "t-". */
+.t-door, .t-open { display: flex; flex-direction: column; gap: var(--sp-100); }
+.t-door[hidden], .t-open[hidden] { display: none; }
+.t-field {
+  width: 100%; height: 52px; padding: 0 var(--sp-200); border: 0; border-radius: var(--r-2xl); background: var(--s1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 2px 6px rgba(0, 0, 0, 0.5);
+  color: var(--fg); font: 400 16px/24px var(--mono); transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.t-field::placeholder { color: var(--faint); font-family: "Geist", system-ui, sans-serif; }
+.t-field:hover { background: var(--s2); }
+.t-field:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: var(--r-2xl); }
+.t-door .p-sheen:disabled { opacity: 0.6; cursor: default; filter: none; }
+/* The line that says what is going on, and what went wrong */
+.t-say { min-height: 20px; font-size: 14px; line-height: 20px; color: var(--soft); }
+.t-say.bad { color: var(--help); }
+/* The line that appears when the address holds the coin */
+.t-pass { display: flex; align-items: center; gap: var(--sp-75); color: var(--soft); }
+.t-pass::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: var(--r-full); background: var(--safe); }
+/* "Copy the link": a quiet text button under the main one */
+.t-copy { align-self: flex-start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-field { transition: none; }
+}

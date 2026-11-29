@@ -1,0 +1,79 @@
+<header class="s-head">
+  <p class="label">Holders only · early test</p>
+  <h1 id="title">The dark room</h1>
+  <p class="s-lead">An assistant with no filter that runs in your own browser. Nothing you type leaves this page. It
+    is for adults, it can be wrong, and what you do with its answers is on you.</p>
+  <div class="s-acts"><a class="p-b p-chip" href="coin.html">About the coin</a></div>
+</header>
+
+<section class="room" aria-label="Steps and assistant">
+    <ol class="gate" id="gate">
+      <li id="g-wallet" data-on="now">
+        <div class="gate-top"><h2>Connect your wallet</h2><svg class="gate-tick" aria-hidden="true"><use href="#i-check-bold"></use></svg></div>
+        <div class="gate-body">
+          <p>The page asks your Solana wallet for its address. It can't move anything.</p>
+          <div class="s-acts"><button class="p-b p-sheen" id="b-connect" type="button">Connect wallet</button></div>
+          <p class="say" id="say-wallet" role="status" aria-live="polite"></p>
+        </div>
+      </li>
+      <li id="g-proof" data-on="wait">
+        <div class="gate-top"><h2>Prove you hold the coin</h2><svg class="gate-tick" aria-hidden="true"><use href="#i-check-bold"></use></svg></div>
+        <!-- The coin's contract address, copied by script from the old home page's chip. holder.php checks this coin. -->
+        <button class="p-b p-chip s-ca" type="button" data-ca="7pZ5HMPTFQsLP6D8Zg6VfgjbKRycitG3H4Dq7cmBpump" aria-label="Copy the contract address 7pZ5HMPTFQsLP6D8Zg6VfgjbKRycitG3H4Dq7cmBpump"><span class="label">CA</span><span class="s-ca-full">7pZ5HMPTFQsLP6D8Zg6VfgjbKRycitG3H4Dq7cmBpump</span><span class="s-ca-short" aria-hidden="true">7pZ5HM…cmBpump</span><span class="label" data-copy-word>Copy</span></button>
+        <div class="gate-body" hidden>
+          <p>Your wallet signs a short message. It is not a transaction and costs nothing. shinobu.app checks the
+          signature and whether the wallet holds any of the coin, then forgets it.</p>
+          <div class="s-acts"><button class="p-b p-sheen" id="b-sign" type="button">Sign the message</button></div>
+          <p class="say" id="say-proof" role="status" aria-live="polite"></p>
+        </div>
+      </li>
+      <li id="g-model" data-on="wait">
+        <div class="gate-top"><h2>Download the model</h2><svg class="gate-tick" aria-hidden="true"><use href="#i-check-bold"></use></svg></div>
+        <div class="gate-body" hidden>
+          <p>The model comes straight from Hugging Face and stays in this browser, so the next visit starts at once.</p>
+          <div class="pick" id="pick">
+            <button type="button" data-model="large"><b>Download the model</b><span class="why">Qwen 3.5 2B. Best on a computer; many phones can't hold it.</span><span class="sz">1.27 GB</span></button>
+          </div>
+          <div class="bar" id="bar" hidden><span></span></div>
+          <p class="say" id="say-model" role="status" aria-live="polite"></p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="room-phone">
+      <div class="phone-slot" id="dr-slot">
+        <div class="phone" role="group" aria-label="The Shinobu assistant on a simulated iPhone">
+          <span class="hw hw-action" aria-hidden="true"></span><span class="hw hw-up" aria-hidden="true"></span><span class="hw hw-down" aria-hidden="true"></span><span class="hw hw-power" aria-hidden="true"></span>
+          <div class="phone-screen">
+            <div class="sb" aria-hidden="true"><span id="dr-time">9:41</span><span class="island"></span><span class="sb-icons"><svg class="ic ic-sys-signal"><use href="#i-sys-signal"></use></svg><svg class="ic ic-sys-wifi"><use href="#i-sys-wifi"></use></svg><svg class="ic ic-sys-battery-75"><use href="#i-sys-battery-75"></use></svg></span></div>
+            <div class="app">
+              <div class="dr-lock" id="dr-lock"><b>Holders only</b><span>Finish the steps to open the assistant.</span></div>
+              <div class="scr ask" id="dr-ask" hidden>
+                <div class="ask-top"><div><h2 class="p-title">Ask</h2><p class="p-sub">Runs in this browser, with no filter. It can be wrong: double-check anything important.</p></div>
+                  <button class="round" id="dr-new" type="button" aria-label="New conversation" disabled><svg class="ic" aria-hidden="true"><use href="#i-arrow-counter-clockwise-bold"></use></svg></button></div>
+                <div class="msgs" id="dr-msgs" aria-live="polite"></div>
+                <div class="composer"><input id="dr-draft" type="text" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label="Ask a question" placeholder="Ask a question"><button class="send" id="dr-send" type="button" aria-label="Send"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-bold"></use></svg></button></div>
+              </div>
+            </div>
+            <span class="home-ind" aria-hidden="true"></span>
+            <span class="glass" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<section class="s-sec tells" aria-labelledby="tells-title">
+  <h2 id="tells-title">What this page contacts</h2>
+    <ul class="s-list">
+      <li>shinobu.app, for the holder check. It receives your wallet address and the signed message, asks a public
+      Solana node whether the wallet holds the coin, and keeps nothing beyond a minute. For that minute it keeps a
+      scrambled fingerprint of the wallet with the answer, so that nobody can overload the check.</li>
+      <li>Hugging Face, for the model file. It sees your internet address, like any site you download from.</li>
+      <li>Nobody else. Your questions and the answers stay in this browser: the model runs on your own device.</li>
+    </ul>
+  <p class="s-note">The lock is a soft one. The model is public on Hugging Face, and this page only saves holders the
+    work of setting it up. The engine is wllama (MIT), the model is a version of Qwen 3.5 2B (Apache 2.0) published by
+    HauhauCS. It gets medicine doses wrong: check any dose on the package.</p>
+  <noscript><p class="s-note">This page needs JavaScript: the assistant is a program that runs in your browser.</p></noscript>
+</section>
