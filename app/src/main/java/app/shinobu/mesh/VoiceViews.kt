@@ -69,7 +69,7 @@ fun VoiceNoteRow(m: Message, onWhite: Boolean, preview: Boolean, hold: () -> Uni
     val frames = m.voice ?: return
     val count = remember(m.id) { Voice.split(frames)?.size ?: 0 }
     val secs = Voice.seconds(count)
-    val ink = if (onWhite) Color.Black else Theme.text
+    val ink = if (onWhite) Color(0xFF1A1A18) else Theme.text
     if (!VoiceAudio.canPlay) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 11.dp).semantics(mergeDescendants = true) { contentDescription = Voice.spoken(secs) + ". Play it on a phone" }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -87,7 +87,7 @@ fun VoiceNoteRow(m: Message, onWhite: Boolean, preview: Boolean, hold: () -> Uni
     var drag by remember(m.id) { mutableStateOf<Float?>(null) } // where a finger on the bars is, until it lets go
     val at = drag ?: VoiceAudio.position(m.id)
     val live = !preview && !failed
-    val fill = if (onWhite) Color.Black.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.13f)
+    val fill = if (onWhite) Color(0xFF1A1A18).copy(alpha = 0.10f) else Color(0xFFF3ECDC).copy(alpha = 0.13f)
     // The row is 48 dp tall for touch (the bars, the speed chip) and drawn as before: 2 dp above and below it instead of 9,
     // so the bubble keeps its height (design review L2).
     Column(Modifier.padding(start = 10.dp, end = 12.dp, top = 2.dp, bottom = 2.dp)) {
@@ -166,7 +166,7 @@ private fun SpeedChip(ink: Color, fill: Color, enabled: Boolean) {
 /** Under a message whose text says it is a voice note but that has none this phone can play (an ignored field). */
 @Composable
 fun CantPlayNote(onWhite: Boolean) =
-    Txt("Can't play this voice note.", 13, color = (if (onWhite) Color.Black else Theme.text).copy(alpha = 0.6f), modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp))
+    Txt("Can't play this voice note.", 13, color = (if (onWhite) Color(0xFF1A1A18) else Theme.text).copy(alpha = 0.6f), modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp))
 
 /**
  * The composer's line while recording (board `.rec`): a red dot, the time so far and "Slide away to cancel"; once locked,
@@ -258,7 +258,7 @@ private fun HoldMic(v: VoiceComposer) {
         if (rec.on) LockPill(lift, Modifier.align(Alignment.TopCenter).above(10.dp))
         Box(Modifier.size(52.dp).scale(grow).background(if (rec.on) Theme.help else Theme.tile, CircleShape).litEdge(CircleShape),
             contentAlignment = Alignment.Center) {
-            Ic(R.drawable.ic_mic, if (rec.on) Color.White else Theme.text, 22.dp)
+            Ic(R.drawable.ic_mic, if (rec.on) Color(0xFFF3ECDC) else Theme.text, 22.dp)
         }
     }
 }
@@ -289,7 +289,7 @@ private fun LockedSend(v: VoiceComposer) {
     Box(Modifier.sizeIn(minWidth = 52.dp, minHeight = 52.dp).tap(Press(buzz = Buzz.Confirm)) { v.end(true) }.semantics { contentDescription = label },
         contentAlignment = Alignment.Center) {
         Box(Modifier.size(52.dp).scale(1.22f).background(Theme.help, CircleShape).litEdge(CircleShape), contentAlignment = Alignment.Center) {
-            Ic(R.drawable.ic_arrow_upward, Color.White, 22.dp)
+            Ic(R.drawable.ic_arrow_upward, Color(0xFFF3ECDC), 22.dp)
         }
     }
 }

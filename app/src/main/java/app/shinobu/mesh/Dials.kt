@@ -100,13 +100,13 @@ fun LinkDials(s: AppState, connections: () -> Unit) {
 private fun DialButton(@DrawableRes icon: Int, name: String, d: Dial, does: String, modifier: Modifier, tap: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val fill by animateColorAsState(if (d.on) Color(0xFFFAFAFA) else Theme.tile, Motion.fade(250), label = "dial")
-    val ink by animateColorAsState(if (d.on) Color(0xFF111111) else Theme.faint, Motion.fade(250), label = "dialIcon")
+    val ink by animateColorAsState(if (d.on) Color(0xFF1A1A18) else Theme.faint, Motion.fade(250), label = "dialIcon")
     Column(modifier.tapArea(source, label = does, onClick = tap)
         .clearAndSetSemantics { contentDescription = "$name, ${d.word}"; role = Role.Button }.padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.size(48.dp)
-                .then(if (d.on) Modifier.glow(Color.White, 0.28f, 0.dp, 9.dp) else Modifier)
+                .then(if (d.on) Modifier.glow(Color(0xFFF3ECDC), 0.28f, 0.dp, 9.dp) else Modifier)
                 .pressed(source, Press(down = 0.86f, bouncy = true, buzz = Buzz.None, lift = 0.06f))
                 .background(fill, CircleShape).litEdge(CircleShape, if (d.on) 0.6f else 0.10f), contentAlignment = Alignment.Center) {
                 Ic(icon, ink, 22.dp)

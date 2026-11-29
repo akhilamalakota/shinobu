@@ -117,7 +117,7 @@ enum class BgDensity(val label: String, val cell: Float) { Fine("Fine", 8f), Med
  * much of the readable maximum this colour may reach. Green stays very faint: green means safe.
  */
 enum class BgPalette(val label: String, val lo: Color, val hi: Color, val share: Float) {
-    Grey("Grey", Color(0xFF2A2A2A), Color(0xFF9C9C9C), 1f),
+    Grey("Grey", Color(0xFF8E0C16), Color(0xFFC1121F), 1f),
     Navy("Navy", Color(0xFF101B36), Color(0xFF566FAE), 1f),
     Green("Green", Color(0xFF0F1914), Color(0xFF58836D), 0.5f),
 }
@@ -637,13 +637,13 @@ internal fun DrawScope.drawTexture(img: ImageBitmap, s: BgStyle, parts: List<BgP
                 val r = far * ripple; val w = 70.dp.toPx(); val outer = max(r + w, 1f)
                 val l = AsciiBackground.lit(s, RippleGreen, 2.6f)
                 lit(img, l, min(1f - ripple, l.cap) * p.share, Rect(center, outer), p) {
-                    Brush.radialGradient(0f to Color.Transparent, ((r - w) / outer).coerceIn(0f, 1f) to Color.Transparent, (r / outer).coerceIn(0f, 1f) to Color.White,
+                    Brush.radialGradient(0f to Color.Transparent, ((r - w) / outer).coerceIn(0f, 1f) to Color.Transparent, (r / outer).coerceIn(0f, 1f) to Color(0xFFF3ECDC),
                         1f to Color.Transparent, center = center, radius = outer)
                 }
             }
             if (pointer != null) {
-                val l = AsciiBackground.lit(s, Color.White, 1.8f); val r = 160.dp.toPx()
-                lit(img, l, l.cap * p.share, Rect(pointer, r), p) { Brush.radialGradient(0f to Color.White, 1f to Color.Transparent, center = pointer, radius = r) }
+                val l = AsciiBackground.lit(s, Color(0xFFF3ECDC), 1.8f); val r = 160.dp.toPx()
+                lit(img, l, l.cap * p.share, Rect(pointer, r), p) { Brush.radialGradient(0f to Color(0xFFF3ECDC), 1f to Color.Transparent, center = pointer, radius = r) }
             }
         }
     }
@@ -767,7 +767,7 @@ private fun BgPreview(s: BgStyle) {
             Txt("My group", 17, FontWeight.Black, maxLines = 1)
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Box(Modifier.background(Theme.card, RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 9.dp)) { Txt("Meet at the bridge at 6.", 14, maxLines = 1) }
-                Box(Modifier.align(Alignment.End).background(Theme.text, RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 9.dp)) { Txt("On my way", 14, color = Color(0xFF111111), maxLines = 1) }
+                Box(Modifier.align(Alignment.End).background(Theme.text, RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 9.dp)) { Txt("On my way", 14, color = Color(0xFF1A1A18), maxLines = 1) }
             }
         }
     }
@@ -785,7 +785,7 @@ private fun <T> BgChoice(title: String, options: List<T>, chosen: T, label: (T) 
         Row(Modifier.fillMaxWidth().background(Theme.tile, CircleShape).padding(horizontal = 4.dp).drawBehind {
             val gap = 4.dp.toPx(); val w = (size.width - gap * (options.size - 1)) / options.size
             val x = at * (w + gap); val inset = 4.dp.toPx(); val h = size.height - 2 * inset
-            drawRoundRect(Color.Black.copy(alpha = 0.35f), Offset(x, inset + 1.dp.toPx()), Size(w, h), CornerRadius(h / 2)) // its small shadow
+            drawRoundRect(Color(0xFF1A1A18).copy(alpha = 0.35f), Offset(x, inset + 1.dp.toPx()), Size(w, h), CornerRadius(h / 2)) // its small shadow
             drawRoundRect(Color(0xFFFAFAFA), Offset(x, inset), Size(w, h), CornerRadius(h / 2))
         }.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             options.forEachIndexed { j, o ->
@@ -794,7 +794,7 @@ private fun <T> BgChoice(title: String, options: List<T>, chosen: T, label: (T) 
                     .selectable(on, interactionSource = null, indication = Press(down = 0.96f, dim = 0f, lift = 0.04f, buzz = Buzz.None), enabled = enabled, role = Role.RadioButton) {
                         if (!on) { Buzz.play(Buzz.Tick); set(o) }
                     }, contentAlignment = Alignment.Center) {
-                    Txt(label(o), 14, FontWeight.SemiBold, if (on) Color(0xFF111111) else Theme.dim, maxLines = 1)
+                    Txt(label(o), 14, FontWeight.SemiBold, if (on) Color(0xFF1A1A18) else Theme.dim, maxLines = 1)
                 }
             }
         }
@@ -810,7 +810,7 @@ private fun BgStrength(s: BgStyle, enabled: Boolean, change: (Int) -> Unit, done
             Txt("${s.strength}%", 14, FontWeight.SemiBold, Theme.dim)
         }
         Slider(s.strength.toFloat(), { change(it.roundToInt()) }, Modifier.fillMaxWidth(), enabled = enabled, valueRange = AsciiBackground.MIN_STRENGTH.toFloat()..100f, onValueChangeFinished = done,
-            colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = Color.White, inactiveTrackColor = Theme.tile,
+            colors = SliderDefaults.colors(thumbColor = Color(0xFFF3ECDC), activeTrackColor = Color(0xFFF3ECDC), inactiveTrackColor = Theme.tile,
                 disabledThumbColor = Theme.dim, disabledActiveTrackColor = Theme.dim, disabledInactiveTrackColor = Theme.tile))
         Txt("Text stays readable at every strength.", 13, color = Theme.dim)
     }

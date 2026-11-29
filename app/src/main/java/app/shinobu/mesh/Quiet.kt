@@ -109,9 +109,9 @@ private fun quietSafe(ctx: android.content.Context, s: AppState, g: SavedGroup) 
 @Composable
 private fun QuietChip(text: String, on: Boolean, modifier: Modifier, tap: () -> Unit) {
     Box(modifier.heightIn(min = 44.dp).tap(Press(down = 0.94f, shape = CircleShape, bouncy = true, lift = 0.05f, buzz = Buzz.Tick), role = androidx.compose.ui.semantics.Role.RadioButton, onClick = tap)
-        .semantics { selected = on }.background(if (on) Color.White else Theme.tile, CircleShape).litEdge(CircleShape, if (on) 0.6f else 0.10f),
+        .semantics { selected = on }.background(if (on) Color(0xFFF3ECDC) else Theme.tile, CircleShape).litEdge(CircleShape, if (on) 0.6f else 0.10f),
         contentAlignment = Alignment.Center) {
-        Txt(text, 15, FontWeight.SemiBold, if (on) Color.Black else Theme.text, maxLines = 1)
+        Txt(text, 15, FontWeight.SemiBold, if (on) Color(0xFF1A1A18) else Theme.text, maxLines = 1)
     }
 }
 
@@ -149,7 +149,7 @@ private fun QuietRing(lit: Int) {
     Canvas(Modifier.size(220.dp)) {
         val w = 3.5.dp.toPx(); val h = 10.dp.toPx(); val r = 99.dp.toPx()
         for (i in 0 until 60) rotate(i * 6f, center) {
-            drawRoundRect(if (i < shown) Color.White else Color(0xFF2B2B2B), Offset(center.x - w / 2, center.y - r - h / 2), Size(w, h), CornerRadius(w / 2))
+            drawRoundRect(if (i < shown) Color(0xFFF3ECDC) else Color(0xFFC9BDA6), Offset(center.x - w / 2, center.y - r - h / 2), Size(w, h), CornerRadius(w / 2))
         }
     }
 }

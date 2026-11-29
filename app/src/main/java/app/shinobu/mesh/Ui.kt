@@ -105,15 +105,18 @@ import androidx.compose.ui.unit.sp
  * green = safe or connected, red = help. The logo's outline is the one signature shape.
  */
 object Theme {
-    val bg = Color.Black
-    val card = Color(0xFF131313)
-    val tile = Color(0xFF212121)
-    val line = Color(0xFF2B2B2B)
-    val text = Color.White
-    val dim = Color(0xFF949494)
-    val faint = Color(0xFF888888) // at least 4.5:1 on black, cards and tiles: it still carries information
-    val safe = Color(0xFFFF4D8D)
-    val help = Color(0xFFFF3B5C)
+    val bg = Color(0xFFF3ECDC)
+    val card = Color(0xFFEBE3D3)
+    val tile = Color(0xFFDED2BC)
+    val line = Color(0xFFC9BDA6)
+    val text = Color(0xFF0A0A0A)
+    val dim = Color(0xFF4A463F)
+    val faint = Color(0xFF6B665E) // readable on warm surfaces
+    val accent = Color(0xFFC1121F)
+    val accentHi = Color(0xFFE5232F)
+    val accentDeep = Color(0xFF8E0C16)
+    val safe = Color(0xFF2E6B4F)
+    val help = Color(0xFFC1121F)
 }
 
 /** The logo's silhouette: cut top-left corner, round right side, near-square bottom-left. */
@@ -193,7 +196,7 @@ class AiSwitch(val label: String, val on: Boolean, val flip: () -> Unit)
  * the button keeps its gradient and lit edge and has no glow ([PrimaryButton]); on the black page it glows.
  */
 val LocalOnCharcoal = staticCompositionLocalOf { false }
-@Composable private fun OnCharcoal(content: @Composable () -> Unit) = CompositionLocalProvider(LocalOnCharcoal provides true, content = content)
+@Composable private fun OnCharcoal(content: @Composable () -> Unit) = CompositionLocalProvider(LocalOnCharcoal provides false, content = content)
 
 /** A soft charcoal card, no border. */
 @Composable fun Card(modifier: Modifier = Modifier, padding: Dp = 20.dp, content: @Composable ColumnScope.() -> Unit) = OnCharcoal {
@@ -266,15 +269,15 @@ class Press(
                 val g = glow.value; val sh = shade.value
                 if (g > 0f || sh > 0f) {
                     val o = p.shape.createOutline(size, layoutDirection, this)
-                    if (g > 0f && p.lift > 0f) drawOutline(o, Color.White, alpha = p.lift * g)
-                    if (sh > 0f && p.dim > 0f) drawOutline(o, Color.Black, alpha = p.dim * sh)
-                    if (sh > 0f && p.light > 0f) drawOutline(o, Color.White, alpha = p.light * sh)
+                    if (g > 0f && p.lift > 0f) drawOutline(o, Color(0xFFF3ECDC), alpha = p.lift * g * 0.5f)
+                    if (sh > 0f && p.dim > 0f) drawOutline(o, Color(0xFF0A0A0A), alpha = p.dim * sh)
+                    if (sh > 0f && p.light > 0f) drawOutline(o, Color(0xFFF3ECDC), alpha = p.light * sh * 0.5f)
                 }
                 // Only after a keyboard moved here (a click also focuses): a 2 dp ring, 2 dp away, the board's :focus-visible.
                 if (focused && Here.keys) {
                     val gap = 3.dp.toPx()
                     inset(-gap, -gap, -gap, -gap) {
-                        drawOutline(p.shape.createOutline(size, layoutDirection, this), Color.White, style = Stroke(2.dp.toPx()))
+                        drawOutline(p.shape.createOutline(size, layoutDirection, this), Theme.accent.copy(alpha = 0.35f), style = Stroke(2.dp.toPx()))
                     }
                 }
             }
@@ -300,7 +303,7 @@ fun Modifier.pressed(source: MutableInteractionSource, press: Press): Modifier =
 /** A 1 dp edge of light along the top of [shape], gone by mid-height. Not an outline: it is how glass catches light. */
 fun Modifier.litEdge(shape: Shape, alpha: Float = 0.10f) = drawWithCache {
     val o = shape.createOutline(size, layoutDirection, this)
-    val light = Brush.verticalGradient(0f to Color.White.copy(alpha = alpha), 0.5f to Color.Transparent, endY = size.height)
+    val light = Brush.verticalGradient(0f to Color(0xFFF3ECDC).copy(alpha = alpha), 0.5f to Color.Transparent, endY = size.height)
     val w = 1.dp.toPx()
     onDrawWithContent { drawContent(); drawOutline(o, light, style = Stroke(w)) }
 }
@@ -321,20 +324,20 @@ fun Modifier.glow(color: Color, alpha: Float = 0.22f, drop: Dp = 8.dp, inset: Dp
 
 /** A disabled thing is still there but far back: the page's black laid over all of it. No layer, so nothing is cut off. */
 fun Modifier.dimmed(off: Boolean, shape: Shape) = if (!off) this else drawWithContent {
-    drawContent(); drawOutline(shape.createOutline(size, layoutDirection, this), Color.Black, alpha = 0.65f)
+    drawContent(); drawOutline(shape.createOutline(size, layoutDirection, this), Color(0xFF0A0A0A), alpha = 0.65f)
 }
 
-private val WhiteFill = Brush.verticalGradient(listOf(Color.White, Color(0xFFE5E5E5)))
-private val Glass = Color.White.copy(alpha = 0.09f)
-private val Ink = Color(0xFF111111)
+private val AccentFill = Brush.verticalGradient(listOf(Theme.accentHi, Theme.accent))
+private val Glass = Theme.tile.copy(alpha = 0.65f)
+private val OnAccent = Color(0xFFF3ECDC)
 
 /** The one main action on a screen: full-width white capsule, black text. Its white glow only on the black page ([LocalOnCharcoal]). */
 @Composable fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, @DrawableRes icon: Int? = null, onClick: () -> Unit) =
-    CapsuleButton(text, modifier, enabled, icon, WhiteFill, Ink, if (LocalOnCharcoal.current) null else Color.White, 0.22f, 8.dp, 0.6f, onClick)
+    CapsuleButton(text, modifier, enabled, icon, AccentFill, OnAccent, Theme.accent, 0.22f, 8.dp, 0.35f, onClick)
 
 /** An urgent main action ("Send “I need help”"): full-width red capsule, white text. */
 @Composable fun DangerButton(text: String, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, onClick: () -> Unit) =
-    CapsuleButton(text, modifier, true, icon, SolidColor(Theme.help), Color.White, Theme.help, 0.3f, 0.dp, 0.25f, onClick)
+    CapsuleButton(text, modifier, true, icon, SolidColor(Theme.help), Color(0xFFF3ECDC), Theme.help, 0.28f, 0.dp, 0.25f, onClick)
 
 /** A second full-width action: a glass capsule, white text. */
 @Composable fun SecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, @DrawableRes icon: Int? = null, color: Color = Theme.text, onClick: () -> Unit) =
@@ -363,9 +366,9 @@ private val Ink = Color(0xFF111111)
     val source = remember { MutableInteractionSource() }
     Box(Modifier.heightIn(min = 48.dp).tapArea(source, enabled, onClick = onClick), contentAlignment = Alignment.Center) {
         Box(Modifier.heightIn(min = 36.dp).pressed(source, Press(down = 0.95f, buzz = Buzz.Tap, lift = 0.05f))
-            .background(if (primary) WhiteFill else SolidColor(Glass), CircleShape).litEdge(CircleShape, if (primary) 0.6f else 0.10f)
+            .background(if (primary) AccentFill else SolidColor(Theme.card), CircleShape).litEdge(CircleShape, if (primary) 0.35f else 0.10f)
             .dimmed(!enabled, CircleShape).padding(horizontal = 14.dp),
-            contentAlignment = Alignment.Center) { Txt(text, 15, FontWeight.SemiBold, if (primary) Ink else Theme.text, maxLines = 1) }
+            contentAlignment = Alignment.Center) { Txt(text, 15, FontWeight.SemiBold, if (primary) OnAccent else Theme.text, maxLines = 1) }
     }
 }
 
@@ -468,7 +471,7 @@ fun Modifier.safeRing(moment: SafeMoment, shape: Shape, grow: Float) = drawBehin
         Box(Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).tapArea(source, onClick = onClick).semantics { contentDescription = desc }, // TalkBack reads it
             contentAlignment = Alignment.Center) {
             Box(Modifier.size(size).pressed(source, Press(down = 0.90f, bouncy = true, buzz = Buzz.Tap, lift = 0.06f))
-                .background(bg, CircleShape).litEdge(CircleShape, if (bg == Color.White) 0.6f else 0.10f),
+                .background(bg, CircleShape).litEdge(CircleShape, if (bg == Theme.accent) 0.35f else 0.10f),
                 contentAlignment = Alignment.Center) { Ic(id, tint, size * 0.45f) }
         }
     }
@@ -480,8 +483,8 @@ fun Modifier.safeRing(moment: SafeMoment, shape: Shape, grow: Float) = drawBehin
     Row(Modifier.fillMaxWidth().background(Theme.tile, CircleShape).padding(4.dp).drawBehind {
         val gap = 4.dp.toPx(); val w = (size.width - gap) / 2
         val x = at * (w + gap)
-        drawRoundRect(Color.Black.copy(alpha = 0.35f), Offset(x, 1.dp.toPx()), Size(w, size.height), CornerRadius(size.height / 2)) // its small shadow
-        drawRoundRect(Color(0xFFFAFAFA), Offset(x, 0f), Size(w, size.height), CornerRadius(size.height / 2))
+        drawRoundRect(Color(0xFF0A0A0A).copy(alpha = 0.35f), Offset(x, 1.dp.toPx()), Size(w, size.height), CornerRadius(size.height / 2)) // its small shadow
+        drawRoundRect(Theme.accent, Offset(x, 0f), Size(w, size.height), CornerRadius(size.height / 2))
     }, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         for ((title, r) in listOf(left to false, right to true)) {
             val on = isRight == r
@@ -489,7 +492,7 @@ fun Modifier.safeRing(moment: SafeMoment, shape: Shape, grow: Float) = drawBehin
                 .selectable(on, interactionSource = null, indication = Press(down = 0.96f, dim = 0f, lift = 0.04f, buzz = Buzz.None), role = Role.Tab) {
                     if (!on) { Buzz.play(Buzz.Tick); set(r) }
                 }, contentAlignment = Alignment.Center) {
-                Txt(title, 15, FontWeight.SemiBold, if (on) Ink else Theme.dim, maxLines = 1)
+                Txt(title, 15, FontWeight.SemiBold, if (on) Color(0xFFF3ECDC) else Theme.dim, maxLines = 1)
             }
         }
     }
@@ -498,12 +501,12 @@ fun Modifier.safeRing(moment: SafeMoment, shape: Shape, grow: Float) = drawBehin
 /** The on/off part of a row: the board's switch, a white thumb that slides over a grey or green track. The row around it is what is tapped. */
 @Composable fun Toggle(on: Boolean, modifier: Modifier = Modifier) {
     val x by animateFloatAsState(if (on) 1f else 0f, Motion.slide(), label = "thumb")
-    val track by animateColorAsState(if (on) Theme.safe else Color(0xFF3A3A3C), Motion.fade(250), label = "track")
+    val track by animateColorAsState(if (on) Theme.safe else Color(0xFFC7B899), Motion.fade(250), label = "track")
     Canvas(modifier.size(44.dp, 26.dp)) {
         drawRoundRect(track, cornerRadius = CornerRadius(size.height / 2))
         val r = 11.dp.toPx(); val c = Offset(2.dp.toPx() + r + 18.dp.toPx() * x, size.height / 2)
-        drawCircle(Color.Black.copy(alpha = 0.25f), r + 0.5.dp.toPx(), c + Offset(0f, 1.dp.toPx())) // the thumb's small shadow
-        drawCircle(Color.White, r, c)
+        drawCircle(Color(0xFF0A0A0A).copy(alpha = 0.25f), r + 0.5.dp.toPx(), c + Offset(0f, 1.dp.toPx())) // the thumb's small shadow
+        drawCircle(Color(0xFFF3ECDC), r, c)
     }
 }
 
@@ -544,12 +547,12 @@ fun Modifier.safeRing(moment: SafeMoment, shape: Shape, grow: Float) = drawBehin
                 val f = fill.value
                 if (f > 0f) {
                     val clip = Path().apply { addOutline(CircleShape.createOutline(size, layoutDirection, this@drawWithContent)) }
-                    clipPath(clip) { drawRect(Color.Black.copy(alpha = 0.34f), size = Size(size.width * f, size.height)) }
+                    clipPath(clip) { drawRect(Color(0xFF0A0A0A).copy(alpha = 0.34f), size = Size(size.width * f, size.height)) }
                 }
                 drawContent()
             },
         contentAlignment = Alignment.Center) {
-        Txt(text, 17, FontWeight.SemiBold, Color.White, maxLines = 1)
+        Txt(text, 17, FontWeight.SemiBold, Color(0xFFF3ECDC), maxLines = 1)
     }
 }
 
@@ -604,13 +607,13 @@ const val HOLD_CALM_MS = 400L
 }
 
 /** What sheets are made of: a little lighter than the black page, with a lit top edge (the board's .sheet). */
-val SheetColor = Color(0xFF171718)
+val SheetColor = Color(0xFFEBE3D3)
 private val SheetShape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
 
 /** The grab handle at the top of a sheet. */
 @Composable private fun Grab(top: Dp = 8.dp, bottom: Dp = 12.dp) =
     Box(Modifier.fillMaxWidth().padding(top = top, bottom = bottom), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(36.dp, 5.dp).background(Color(0xFF3A3A3C), CircleShape))
+        Box(Modifier.size(36.dp, 5.dp).background(Color(0xFFC7B899), CircleShape))
     }
 
 /** A panel in the middle of a wide window: it comes in with a short scale and fade (none in calm mode). */
@@ -632,7 +635,7 @@ private val SheetShape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
                           content: @Composable ColumnScope.() -> Unit) {
     if (Here.wide) { WidePage(title, onClose, onBack, scrollKey, content); return }
     ModalBottomSheet(onClose, modifier = Modifier.litEdge(SheetShape), sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = SheetColor, contentColor = Theme.text, scrimColor = Color.Black.copy(alpha = 0.55f), dragHandle = null,
+        containerColor = SheetColor, contentColor = Theme.text, scrimColor = Color(0xFF0A0A0A).copy(alpha = 0.35f), dragHandle = null,
         shape = SheetShape) { OnCharcoal {
         Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp)) {
             Grab(bottom = 6.dp) // below the status bar: a full-height sheet reaches the top of the screen
@@ -682,7 +685,7 @@ private val SheetShape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
         return
     }
     ModalBottomSheet(onClose, modifier = Modifier.litEdge(SheetShape), sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = SheetColor, contentColor = Theme.text, scrimColor = Color.Black.copy(alpha = 0.55f), shape = SheetShape,
+        containerColor = SheetColor, contentColor = Theme.text, scrimColor = Color(0xFF0A0A0A).copy(alpha = 0.35f), shape = SheetShape,
         dragHandle = { Grab(top = 8.dp, bottom = 14.dp) }) {
         OnCharcoal {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 20.dp),

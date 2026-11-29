@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
         DebugTools.debugIntent(this, intent) // debug builds only; does nothing in release
         prefs.edit().remove("stopped").apply() // opening Shinobu starts it again after "Stop Shinobu"
         state = AppState(this).also { s -> b?.let(s::restore) }

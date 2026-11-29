@@ -249,8 +249,8 @@ fun ChatTab(s: AppState, g: SavedGroup, messages: List<Message>, phones: Int, op
                 onEnter = if (Here.wide) send else null) // at a computer's keyboard, Enter sends
             // An empty box in a group: the send button is the mic (hold to record). Never on Everyone, never where it can't record.
             if (recording || (!everyone && VoiceAudio.canRecord && draft.isBlank())) MicButton(voice)
-            else RoundIcon(R.drawable.ic_arrow_upward, 52.dp, tint = if (draft.isBlank()) Theme.dim else Color.Black,
-                bg = if (draft.isBlank()) Theme.tile else Color.White, desc = "Send", onClick = send)
+            else RoundIcon(R.drawable.ic_arrow_upward, 52.dp, tint = if (draft.isBlank()) Theme.dim else Color(0xFF1A1A18),
+                bg = if (draft.isBlank()) Theme.tile else Color(0xFFF3ECDC), desc = "Send", onClick = send)
         }
     }
 }
@@ -475,8 +475,8 @@ private fun MessageRow(m: Message, firstOfRun: Boolean, delivery: Delivery?, myN
                     else if (!me && ask.isFor(myName) && answered != null)
                         Txt("You answered: ${if (answered == CheckIn.HELP) "I need help" else "I'm safe"}", 15, color = Theme.dim)
                     else if (!me && ask.isFor(myName)) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        CapsuleChoice("I'm safe", Theme.safe, Color.Black, Modifier.weight(1f)) { answer(CheckIn.SAFE) }
-                        CapsuleChoice("I need help", Theme.help, Color.White, Modifier.weight(1f)) { answer(CheckIn.HELP) }
+                        CapsuleChoice("I'm safe", Theme.safe, Color(0xFF1A1A18), Modifier.weight(1f)) { answer(CheckIn.SAFE) }
+                        CapsuleChoice("I need help", Theme.help, Color(0xFFF3ECDC), Modifier.weight(1f)) { answer(CheckIn.HELP) }
                     }
                 }
                 if (!preview) { Chips(x); if (me) Status(delivery, null, x.journey) }
@@ -496,8 +496,8 @@ private fun MessageRow(m: Message, firstOfRun: Boolean, delivery: Delivery?, myN
             }
             else -> {
                 if (!me && (firstOfRun || preview)) Txt(m.name, 14, FontWeight.SemiBold, Theme.dim, Modifier.padding(start = 14.dp, bottom = 4.dp))
-                val bubble = if (me) Color.White else Theme.tile
-                val fg = if (me) Color.Black else Theme.text
+                val bubble = if (me) Color(0xFFF3ECDC) else Theme.tile
+                val fg = if (me) Color(0xFF1A1A18) else Theme.text
                 Column(Modifier.widthIn(max = 300.dp).clip(RoundedCornerShape(22.dp)).background(bubble)) {
                     x.quote?.let { q -> QuoteView(q, Modifier.padding(start = 16.dp, end = 16.dp, top = 11.dp), onWhite = me, tap = if (preview) null else ({ q.row?.let(x.jump) }), hold = if (preview) null else openMenu) }
                     m.photo?.let { jpeg ->
@@ -716,8 +716,8 @@ fun PlacesTab(s: AppState, messages: List<Message>, open: (Sheet) -> Unit) {
         .selectable(on, interactionSource = null, indication = Press(down = 0.94f, buzz = Buzz.Tap), role = Role.Tab, onClick = tap)
         .background(if (on) Color(0xFFFAFAFA) else Theme.tile, CircleShape).litEdge(CircleShape, if (on) 0.6f else 0.10f)
         .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (icon != null) { Ic(icon, if (on) Color.Black else Theme.text, 18.dp); Spacer(Modifier.width(6.dp)) }
-        Txt(label, 16, FontWeight.SemiBold, if (on) Color.Black else Theme.text)
+        if (icon != null) { Ic(icon, if (on) Color(0xFF1A1A18) else Theme.text, 18.dp); Spacer(Modifier.width(6.dp)) }
+        Txt(label, 16, FontWeight.SemiBold, if (on) Color(0xFF1A1A18) else Theme.text)
     }
 
 @Composable
@@ -742,8 +742,8 @@ fun AddPlaceSheet(close: () -> Unit) {
                             .selectable(on, interactionSource = null, indication = Press(down = 0.97f, shape = RoundedCornerShape(20.dp), dim = 0.1f, buzz = Buzz.Tap), role = Role.RadioButton) { kind = k }
                             .background(if (on) Color(0xFFFAFAFA) else Theme.card, RoundedCornerShape(20.dp))
                             .padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Ic(kindIcon(k), if (on) Color.Black else Theme.text, 24.dp); Spacer(Modifier.width(10.dp))
-                            Txt(k.word, 17, FontWeight.SemiBold, if (on) Color.Black else Theme.text)
+                            Ic(kindIcon(k), if (on) Color(0xFF1A1A18) else Theme.text, 24.dp); Spacer(Modifier.width(10.dp))
+                            Txt(k.word, 17, FontWeight.SemiBold, if (on) Color(0xFF1A1A18) else Theme.text)
                         }
                     }
                 }
@@ -787,10 +787,10 @@ fun PeopleTab(s: AppState, a: MainActivity, g: SavedGroup, messages: List<Messag
         }
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             var safeSent by remember { mutableIntStateOf(0) }
-            BigCheckIn("I'm safe", R.drawable.ic_verified_user, Theme.safe, Color.Black, Modifier.weight(1f), rememberSafeMoment(safeSent)) {
+            BigCheckIn("I'm safe", R.drawable.ic_verified_user, Theme.safe, Color(0xFF1A1A18), Modifier.weight(1f), rememberSafeMoment(safeSent)) {
                 if (sendSafe(a, s)) safeSent++
             }
-            BigCheckIn("I need help", R.drawable.ic_sos, Theme.help, Color.White, Modifier.weight(1f)) { s.helpGroup = null; s.askHelp = true }
+            BigCheckIn("I need help", R.drawable.ic_sos, Theme.help, Color(0xFFF3ECDC), Modifier.weight(1f)) { s.helpGroup = null; s.askHelp = true }
         }
         mine?.let { m -> Txt("Your last check-in: ${if (CheckIn.of(m.text) == CheckIn.HELP) "need help" else "safe"}, ${ago(m.ts)}.", 15, color = Theme.dim) }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1021,9 +1021,9 @@ fun AskTab(g: SavedGroup, messages: List<Message>) {
                     val t = turns[i]; val me = t.role == "user"
                     Box(Modifier.fillMaxWidth(), contentAlignment = if (me) Alignment.CenterEnd else Alignment.CenterStart) {
                         Text(if (t.text == "…") AnnotatedString("Thinking…") else if (me) AnnotatedString(t.text) else markdown(t.text),
-                            Modifier.widthIn(max = if (Here.wide) 560.dp else 320.dp).clip(RoundedCornerShape(22.dp)).background(if (me) Color.White else Theme.tile)
+                            Modifier.widthIn(max = if (Here.wide) 560.dp else 320.dp).clip(RoundedCornerShape(22.dp)).background(if (me) Color(0xFFF3ECDC) else Theme.tile)
                                 .padding(horizontal = 16.dp, vertical = 11.dp),
-                            color = when { me -> Color.Black; t.isError -> Theme.help; t.text == "…" -> Theme.dim; else -> Theme.text },
+                            color = when { me -> Color(0xFF1A1A18); t.isError -> Theme.help; t.text == "…" -> Theme.dim; else -> Theme.text },
                             fontSize = 16.sp, lineHeight = 23.sp)
                     }
                 }
@@ -1032,8 +1032,8 @@ fun AskTab(g: SavedGroup, messages: List<Message>) {
                 TextBox(draft, { draft = it.take(1000) }, "Ask anything", singleLine = false, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
                     modifier = Modifier.weight(1f), shape = RoundedCornerShape(26.dp), onEnter = if (Here.wide) ({ send(draft) }) else null) // at a computer's keyboard, Enter asks
                 if (LocalAi.busy) RoundIcon(R.drawable.ic_close, 52.dp, desc = "Stop") { LocalAi.stop() }
-                else RoundIcon(R.drawable.ic_arrow_upward, 52.dp, tint = if (draft.isBlank()) Theme.dim else Color.Black,
-                    bg = if (draft.isBlank()) Theme.tile else Color.White, desc = "Ask") { send(draft) }
+                else RoundIcon(R.drawable.ic_arrow_upward, 52.dp, tint = if (draft.isBlank()) Theme.dim else Color(0xFF1A1A18),
+                    bg = if (draft.isBlank()) Theme.tile else Color(0xFFF3ECDC), desc = "Ask") { send(draft) }
             }
         }
     }

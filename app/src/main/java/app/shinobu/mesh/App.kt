@@ -63,7 +63,7 @@ fun ShinobuApp(s: AppState, a: MainActivity) {
     // The photo picker is asked for here, above the lock screen: the chat isn't drawn while the app is locked (in
     // high-risk mode it locks whenever it is left, the picker included), and a photo coming back to it would be lost.
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> photoChosen(a, uri) { s.sheet = it } }
-    MaterialTheme(colorScheme = darkColorScheme(background = Theme.bg, surface = Theme.bg, primary = Theme.text, onPrimary = Color.Black)) {
+    MaterialTheme(colorScheme = darkColorScheme(background = Theme.bg, surface = Theme.bg, primary = Theme.text, onPrimary = Color(0xFF1A1A18))) {
         CompositionLocalProvider(LocalPhotoPicker provides { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
         Box(Modifier.fillMaxSize().background(Theme.bg)) {
             Wipe.erased?.let { lines -> EmptyScreen(lines) { Wipe.emptySeen() } } // "Shinobu is empty on this phone" (or what is left), once, after "Erase everything"
@@ -433,7 +433,7 @@ private fun AlertBanner(al: Notifier.Alert, s: AppState, a: MainActivity, modifi
     val color = if (al.urgent && !al.ask) Theme.help else Theme.text
     val shape = RoundedCornerShape(24.dp)
     Column(modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp).fillMaxWidth()
-        .glow(Color.Black, 0.5f, 12.dp, 0.dp) // it floats over the screen
+        .glow(Color(0xFF1A1A18), 0.5f, 12.dp, 0.dp) // it floats over the screen
         .tap(Press(down = 0.98f, shape = shape, dim = 0f, light = 0.05f, buzz = Buzz.None)) { openChat() }
         .background(Theme.tile, shape).litEdge(shape, 0.13f)
         .then(if (al.urgent) Modifier.border(1.dp, color.copy(alpha = 0.6f), shape) else Modifier) // red only for help
@@ -448,8 +448,8 @@ private fun AlertBanner(al: Notifier.Alert, s: AppState, a: MainActivity, modifi
             RoundIcon(R.drawable.ic_close, 34.dp, desc = "Close") { s.banner = null }
         }
         if (al.ask) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            CapsuleChoice("I'm safe", Theme.safe, Color.Black, Modifier.weight(1f)) { s.banner = null; checkIn(a, s, CheckIn.SAFE, group = al.group) }
-            CapsuleChoice("I need help", Theme.help, Color.White, Modifier.weight(1f)) { s.banner = null; s.helpGroup = al.group; s.askHelp = true }
+            CapsuleChoice("I'm safe", Theme.safe, Color(0xFF1A1A18), Modifier.weight(1f)) { s.banner = null; checkIn(a, s, CheckIn.SAFE, group = al.group) }
+            CapsuleChoice("I need help", Theme.help, Color(0xFFF3ECDC), Modifier.weight(1f)) { s.banner = null; s.helpGroup = al.group; s.askHelp = true }
         }
     }
 }
@@ -486,12 +486,12 @@ private fun TabBar(tabs: List<Pair<String, Int>>, selected: Int, unread: Int, mo
                     .semantics { contentDescription = if (badge > 0) "$label, $badge new" else label },
                     contentAlignment = Alignment.Center) {
                     Box {
-                        Ic(icon, lerp(Theme.dim, Color.White, t), (24 + 3 * t).dp)
+                        Ic(icon, lerp(Theme.dim, Color(0xFFF3ECDC), t), (24 + 3 * t).dp)
                         // The count of new messages: a small white dot with the number on the icon's corner.
                         if (badge > 0) Text(if (badge > 99) "99+" else "$badge", Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-6).dp)
-                            .clearAndSetSemantics {}.background(Color.White, CircleShape)
+                            .clearAndSetSemantics {}.background(Color(0xFFF3ECDC), CircleShape)
                             .defaultMinSize(minWidth = 16.dp).padding(horizontal = 4.dp),
-                            color = Color.Black, fontSize = 10.sp, lineHeight = 16.sp,
+                            color = Color(0xFF1A1A18), fontSize = 10.sp, lineHeight = 16.sp,
                             fontWeight = FontWeight.Bold, maxLines = 1, textAlign = TextAlign.Center)
                     }
                 }
@@ -500,8 +500,8 @@ private fun TabBar(tabs: List<Pair<String, Int>>, selected: Int, unread: Int, mo
     }
 }
 
-private val TabBarInk = Color(0xFF0A0A0A)
-private val TabBarLine = Color(0xFF262626)
+private val TabBarInk = Color(0xFFEBE3D3)
+private val TabBarLine = Color(0xFFC9BDA6)
 
 /** False (after telling the user) while the message store is still opening, so nothing is silently lost. */
 fun meshReady(c: android.content.Context): Boolean {
@@ -709,7 +709,7 @@ private fun InviteSheet(g: SavedGroup, a: MainActivity, close: () -> Unit) {
     SheetPage("Invite", close) {
         Txt("Invite to ${g.name}", 20, FontWeight.Bold)
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            if (pins != null) Image(qr, "Invite QR code", Modifier.size(260.dp).clip(RoundedCornerShape(24.dp)).background(Color.White).padding(14.dp))
+            if (pins != null) Image(qr, "Invite QR code", Modifier.size(260.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFFF3ECDC)).padding(14.dp))
         }
         Txt("Your friend points their phone camera at this code, or scans it in Shinobu.", 15, color = Theme.dim)
         pins?.let { Txt(InviteFacts.sent(it), 14, color = Theme.dim) }

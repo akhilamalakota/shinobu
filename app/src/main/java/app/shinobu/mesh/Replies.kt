@@ -79,7 +79,7 @@ fun quoteOf(m: Message, shown: Map<String, Message>, held: Map<String, Message>,
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun QuoteView(q: QuoteLine, modifier: Modifier = Modifier, onWhite: Boolean = false, tap: (() -> Unit)? = null, hold: (() -> Unit)? = null) {
-    val ink = if (onWhite) Color.Black else Theme.text
+    val ink = if (onWhite) Color(0xFF1A1A18) else Theme.text
     val said = q.name?.let { "Reply to $it: ${q.text}" } ?: "Reply to: ${q.text}"
     val canTap = tap != null && q.row != null
     Row(modifier.height(IntrinsicSize.Min)
@@ -234,7 +234,7 @@ fun HoldOverlay(mine: Boolean, react: ((String) -> Unit)?, items: List<HoldItem>
         val shown = remember { Animatable(if (Motion.calm) 1f else 0f) }
         LaunchedEffect(Unit) { shown.animateTo(1f, Motion.fade(200)) }
         Box(Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxSize().graphicsLayer { alpha = shown.value }.background(Color.Black.copy(alpha = 0.74f))
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = shown.value }.background(Color(0xFF1A1A18).copy(alpha = 0.74f))
                 .clickable(interactionSource = null, indication = null, onClickLabel = "Close the menu", onClick = close)
                 .semantics { contentDescription = "Close the menu" })
             // On a phone the whole width; in a wide window a column in the middle, so the held message isn't at the window's edge.
@@ -273,7 +273,7 @@ private fun HoldMenu(items: List<HoldItem>) {
     val shape = RoundedCornerShape(18.dp)
     Column(Modifier.width(236.dp).clip(shape).background(Color(0xF7222224)).litEdge(shape)) {
         items.forEachIndexed { i, it ->
-            if (i > 0) Box(Modifier.fillMaxWidth().height(if (it.danger) 6.dp else 1.dp).background(if (it.danger) Color.Black.copy(alpha = 0.4f) else Theme.line))
+            if (i > 0) Box(Modifier.fillMaxWidth().height(if (it.danger) 6.dp else 1.dp).background(if (it.danger) Color(0xFF1A1A18).copy(alpha = 0.4f) else Theme.line))
             val ink = if (it.danger) Theme.help else Theme.text
             Row(Modifier.fillMaxWidth().tap(Press(down = 1f, shape = RoundedCornerShape(0.dp), dim = 0f, lift = 0.05f, light = 0.07f, buzz = Buzz.None), onClick = it.act)
                 .padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -324,7 +324,7 @@ private fun StepRow(ctx: android.content.Context, step: Journey.Step, last: Bool
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).semantics(mergeDescendants = true) {}) {
         Column(Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(24.dp).background(if (reached) Theme.safe else Theme.tile, CircleShape), contentAlignment = Alignment.Center) {
-                Ic(icon, if (reached) Color.Black else Theme.text, 14.dp)
+                Ic(icon, if (reached) Color(0xFF1A1A18) else Theme.text, 14.dp)
             }
             if (!last) Box(Modifier.padding(top = 3.dp).width(2.dp).weight(1f).background(Theme.line, CircleShape))
         }

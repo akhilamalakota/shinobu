@@ -66,8 +66,8 @@ fun ToggleTile(label: String, on: Boolean, modifier: Modifier = Modifier, tap: (
             Buzz.play(if (it) Buzz.On else Buzz.Off); tap()
         }
         .background(if (on) Color(0xFFFAFAFA) else Theme.card, RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (on) { Ic(R.drawable.ic_check_circle, Color.Black, 20.dp); Spacer(Modifier.width(8.dp)) }
-        Txt(label, 16, FontWeight.SemiBold, if (on) Color.Black else Theme.text, maxLines = 1)
+        if (on) { Ic(R.drawable.ic_check_circle, Color(0xFF1A1A18), 20.dp); Spacer(Modifier.width(8.dp)) }
+        Txt(label, 16, FontWeight.SemiBold, if (on) Color(0xFF1A1A18) else Theme.text, maxLines = 1)
     }
 
 /**
@@ -113,8 +113,8 @@ fun PracticeSheet(a: MainActivity, close: () -> Unit) {
                 val press = remember(shape) { Press(down = 0.96f, shape = shape, dim = 0.18f) }
                 Column(Modifier.fillMaxWidth().height(150.dp).tap(press) { step = 1 }.background(Theme.help, shape)
                     .padding(20.dp), verticalArrangement = Arrangement.Bottom) {
-                    Ic(R.drawable.ic_sos, Color.White, 48.dp); Spacer(Modifier.height(8.dp))
-                    Txt("I need help", 22, FontWeight.Black, Color.White)
+                    Ic(R.drawable.ic_sos, Color(0xFFF3ECDC), 48.dp); Spacer(Modifier.height(8.dp))
+                    Txt("I need help", 22, FontWeight.Black, Color(0xFFF3ECDC))
                 }
             }
             1 -> {
@@ -124,7 +124,7 @@ fun PracticeSheet(a: MainActivity, close: () -> Unit) {
                     Txt("It goes out now and hops from phone to phone to your group. Next you can say what you need.", 15, color = Theme.dim)
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         GhostButton("Cancel") { step = 0 }
-                        CapsuleChoice("Send", Theme.help, Color.White, Modifier.weight(1f)) { step = 2 }
+                        CapsuleChoice("Send", Theme.help, Color(0xFFF3ECDC), Modifier.weight(1f)) { step = 2 }
                     }
                 }
             }
@@ -333,7 +333,7 @@ fun CheckSheet(s: AppState, a: MainActivity, messages: List<Message>, id: String
             }
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (mine != null) Image(remember(mine) { qrBitmap(PersonCode.encode(mine)).asImageBitmap() }, "Your person code in ${s.group?.name ?: "this group"}, for $name to scan",
-                    Modifier.size(240.dp).clip(RoundedCornerShape(24.dp)).background(Color.White).padding(14.dp))
+                    Modifier.size(240.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFFF3ECDC)).padding(14.dp))
                 else Txt("Working out your code…", 15, color = Theme.dim)
             }
             if (Here.scan) {

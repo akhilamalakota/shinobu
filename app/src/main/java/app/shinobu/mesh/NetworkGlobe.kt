@@ -92,14 +92,14 @@ fun NetworkGlobe(relays: Int, throughTor: Boolean?, torStuck: Boolean = false, m
                 val n = (36 * cos(lat)).toInt().coerceAtLeast(6)
                 for (k in 0 until n) {
                     place(lat, k * 2f * PI.toFloat() / n); val near = p[2]
-                    drawCircle(Color.White.copy(alpha = 0.06f + 0.34f * near * near), radius = (0.7f + 1.4f * near).dp.toPx(), center = Offset(p[0], p[1]))
+                    drawCircle(Color(0xFFF3ECDC).copy(alpha = 0.06f + 0.34f * near * near), radius = (0.7f + 1.4f * near).dp.toPx(), center = Offset(p[0], p[1]))
                 }
             }
             // The relays linked now: white points.
             for (i in 0 until shown) {
                 val (lat, lon) = Relays[i]
                 place(lat, lon); val near = p[2]
-                drawCircle(Color.White.copy(alpha = 0.25f + 0.75f * near), radius = (2f + 2.5f * near).dp.toPx(), center = Offset(p[0], p[1]))
+                drawCircle(Color(0xFFF3ECDC).copy(alpha = 0.25f + 0.75f * near), radius = (2f + 2.5f * near).dp.toPx(), center = Offset(p[0], p[1]))
             }
             // The three Tor steps and the arc through them: each lights up in turn; at rest all three show alike.
             if (tor) {

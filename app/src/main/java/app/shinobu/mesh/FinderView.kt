@@ -130,7 +130,7 @@ fun FinderBody(shown: FinderWords.Shown, asker: FinderAsker, debug: String? = nu
 @Composable
 fun FinderRing(shown: FinderWords.Shown) {
     val lit by animateFloatAsState(shown.ticks.toFloat(), Motion.fade(450), label = "ticks")
-    val tint by animateColorAsState(if (shown.here) Theme.safe else Color.White, Motion.fade(300), label = "tint")
+    val tint by animateColorAsState(if (shown.here) Theme.safe else Color(0xFFF3ECDC), Motion.fade(300), label = "tint")
     Box(Modifier.size(272.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize().clearAndSetSemantics {}) {
             val r = size.minDimension / 2
@@ -146,7 +146,7 @@ fun FinderRing(shown: FinderWords.Shown) {
             }
             BandRings.forEachIndexed { i, f ->
                 val on = shown.level > i
-                drawCircle(if (on) tint.copy(alpha = if (shown.here) 0.55f else 0.30f) else Color.White.copy(alpha = 0.06f), r * f, style = Stroke(1.5.dp.toPx()))
+                drawCircle(if (on) tint.copy(alpha = if (shown.here) 0.55f else 0.30f) else Color(0xFFF3ECDC).copy(alpha = 0.06f), r * f, style = Stroke(1.5.dp.toPx()))
             }
         }
         Column(Modifier.widthIn(max = 170.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
@@ -158,7 +158,7 @@ fun FinderRing(shown: FinderWords.Shown) {
     }
 }
 
-private val Unlit = Color(0xFF2B2B2B)
+private val Unlit = Color(0xFFC9BDA6)
 /** The band rings' radii, as parts of the ring's, inside the ticks and outside the words: the outer one lights at Far, the inner one at Very close. */
 private val BandRings = listOf(0.765f, 0.715f, 0.665f)
 

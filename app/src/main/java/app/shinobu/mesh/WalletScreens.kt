@@ -214,7 +214,7 @@ private fun rememberQr(address: String, wanted: Boolean): ImageBitmap? {
 private fun AddressFace(address: String, shape: androidx.compose.ui.graphics.Shape, qr: ImageBitmap?) {
     Column(Modifier.fillMaxSize().background(Theme.card, shape).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
-        val square = Modifier.weight(1f, fill = false).aspectRatio(1f).clip(RoundedCornerShape(18.dp)).background(Color.White).padding(10.dp)
+        val square = Modifier.weight(1f, fill = false).aspectRatio(1f).clip(RoundedCornerShape(18.dp)).background(Color(0xFFF3ECDC)).padding(10.dp)
         if (qr != null) androidx.compose.foundation.Image(qr, "QR code of this wallet's address", square, filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
         else Box(square)
         Txt("Scan to pay this wallet", 15, FontWeight.SemiBold)
