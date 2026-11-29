@@ -47,7 +47,7 @@ import kotlin.math.roundToInt
 
 /**
  * What this device is and can do, for the words and rows the screens show. This is a phone's answer: everything. The
- * desktop app gives its own (desktop/src/main/kotlin/it/blackout/desktop/standin/Phone.kt), so the same screens say
+ * desktop app gives its own (desktop/src/main/kotlin/app/shinobu/desktop/standin/Phone.kt), so the same screens say
  * "this computer" there and leave out what a computer can't do yet.
  */
 object Here {

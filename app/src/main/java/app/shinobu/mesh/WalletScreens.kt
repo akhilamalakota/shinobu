@@ -610,7 +610,7 @@ fun WalletIntro(create: () -> Unit, restore: () -> Unit) {
     Card {
         WalletFact(R.drawable.ic_visibility_off, "Hidden", "How much you pay or get privately, and which coin.")
         WalletFact(R.drawable.ic_public, "Public", "Who pays whom, and when. Moving money in or out of the private balance is public, amount included.")
-        WalletFact(R.drawable.ic_shield, "Through Tor", "The wallet always goes through Tor, on its own circuits. It needs the internet: it doesn't work in a blackout.")
+        WalletFact(R.drawable.ic_shield, "Through Tor", "The wallet always goes through Tor, on its own circuits. It needs the internet: it doesn't work in an outage.")
         WalletFact(R.drawable.ic_key, "Your 12 words", "They are the only way back to this money. Shinobu can't recover them for you.")
     }
     when (Payments.chain) {

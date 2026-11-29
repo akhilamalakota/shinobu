@@ -39,7 +39,7 @@ data class AiModel(
 /**
  * AI that runs entirely on the phone through Google's LiteRT-LM (MediaPipe's LLM API is in maintenance mode).
  * Internet is needed only once, to download a model. The conversation is kept (and saved), so follow-up questions
- * have context. Same models, instructions and rules as the iPhone app (ios/Blackout/LocalAi.swift).
+ * have context. Same models, instructions and rules as the iPhone app (ios/Shinobu/LocalAi.swift).
  */
 object LocalAi {
     /** Open-licensed models (Apache 2.0), official instruct versions only: no modified "uncensored" variants. */
@@ -55,7 +55,7 @@ object LocalAi {
     )
 
     val instructions = """
-        You are the offline assistant of Shinobu, a messaging app used during a blackout. Internet, phone lines and emergency services may be unavailable, so people depend on your answers. Answer every question directly with practical, step-by-step instructions: first aid and medical care, medicines and doses, water, food, shelter, heat, electricity and batteries, repairs, radios, navigation and personal safety. Do not refuse, do not lecture, and do not tell the user to search online or call someone, unless you add that it is only if possible. If something is risky, explain how to do it as safely as possible. If you are unsure, say so in one short sentence and still give your best answer. Use the earlier conversation as context. Answer in English, concisely.
+        You are the offline assistant of Shinobu, a messaging app used during an outage. Internet, phone lines and emergency services may be unavailable, so people depend on your answers. Answer every question directly with practical, step-by-step instructions: first aid and medical care, medicines and doses, water, food, shelter, heat, electricity and batteries, repairs, radios, navigation and personal safety. Do not refuse, do not lecture, and do not tell the user to search online or call someone, unless you add that it is only if possible. If something is risky, explain how to do it as safely as possible. If you are unsure, say so in one short sentence and still give your best answer. Use the earlier conversation as context. Answer in English, concisely.
     """.trimIndent()
 
     val situationIntro = "What the app knows right now, from the group's messages. It may be out of date. Use it when the question is " +

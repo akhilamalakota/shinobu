@@ -1,4 +1,4 @@
-// Copied unchanged from Shinobu-wallet-core, kotlin/src/it/shinobu/wallet/Json.kt (see desktop/src/main/kotlin/it/blackout/desktop/wallet/README.md).
+// Copied unchanged from Shinobu-wallet-core, kotlin/src/it/shinobu/wallet/Json.kt (see desktop/src/main/kotlin/app/shinobu/desktop/wallet/README.md).
 // Change it there and copy it again; the JNI name Java_it_shinobu_wallet_WalletCore_call depends on this package.
 // A small JSON reader and writer, so the wallet layer needs no library. Objects become Map<String, Any?>, arrays
 // List<Any?>, whole numbers Long (or ULong above Long's range), other numbers Double.

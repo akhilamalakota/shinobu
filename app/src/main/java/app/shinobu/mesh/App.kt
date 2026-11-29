@@ -821,7 +821,7 @@ private fun SettingsSheet(s: AppState, a: MainActivity, all: List<Message>, invi
             "payments" -> PaymentsPage(s, a, close)
             else -> {
                 if (connections) {
-                    Txt(if (Here.internet) "The ways your messages travel. All but Internet keep working in a blackout." else "The ways your messages travel. They keep working in a blackout.", 15, color = Theme.dim)
+                    Txt(if (Here.internet) "The ways your messages travel. All but Internet keep working in an outage." else "The ways your messages travel. They keep working in an outage.", 15, color = Theme.dim)
                     if (s.permissionsMissing) NearbyPermissionCard(a)
                 } else {
                     EverydayRows(s, a, { over = "risk" }) { page = it }

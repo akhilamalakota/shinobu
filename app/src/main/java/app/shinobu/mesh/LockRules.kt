@@ -1,7 +1,7 @@
 package app.shinobu.mesh
 
 // Rules of "Lock Shinobu" and of the one-tap answers, kept apart from the screens so unit tests run: plain Kotlin,
-// no Android dependencies. The iPhone app follows the same ones (BlackoutCore, LockRules.swift).
+// no Android dependencies. The iPhone app follows the same ones (ShinobuCore, LockRules.swift).
 
 /** An "I'm safe" from the app shortcut while Shinobu is locked: it waits for the unlock, but not for long. */
 object WaitingSafe {

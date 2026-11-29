@@ -381,7 +381,7 @@ fun OfflineMapCard(me: Spot?, center: Spot? = null) {
     Card {
         when (val s = OfflineMap.state) {
             OfflineMap.State.None -> {
-                Txt("Save this map for the blackout", 18, FontWeight.Bold)
+                Txt("Save this map for the outage", 18, FontWeight.Bold)
                 Txt("Downloads the streets about 10 km $where (up to 50 MB) while you still have internet. Then the map works with none." +
                     if (me == null) " Zoom the map in on your area first." else "", 15, color = Theme.dim)
                 PrimaryButton(if (around == null) "Zoom in on your area" else "Download map", enabled = around != null, icon = R.drawable.ic_download) { around?.let { OfflineMap.download(ctx, it) } }

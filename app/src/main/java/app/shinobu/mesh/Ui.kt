@@ -100,7 +100,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Shinobu's look, the same as the iPhone (ios/Blackout/Theme.swift): white on pure black (black pixels are off on
+ * Shinobu's look, the same as the iPhone (ios/Shinobu/Theme.swift): white on pure black (black pixels are off on
  * OLED screens, which saves battery), soft charcoal cards, white capsule buttons. Color only means something:
  * green = safe or connected, red = help. The logo's outline is the one signature shape.
  */

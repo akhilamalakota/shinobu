@@ -6,7 +6,7 @@ import javax.crypto.spec.SecretKeySpec
 /**
  * scrypt (RFC 7914), the memory-hard step that turns a group code into the group key (spec/FORMAT.md,
  * "Encryption"). Memory-hard means each guess of a code costs an attacker 32 MiB and real time, not just CPU.
- * The same code as ios/BlackoutCore/Sources/Scrypt/Scrypt.swift.
+ * The same code as ios/ShinobuCore/Sources/Scrypt/Scrypt.swift.
  */
 object Scrypt {
     /** One derivation at a time, so at most one 32 MiB table is alive. */

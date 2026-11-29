@@ -16,7 +16,7 @@ class ScryptTest {
 
     @Test fun groupKeyTiming() {
         val t = System.nanoTime()
-        Scrypt.derive("blackout-test-1".toByteArray(), "shinobu-group-v2".toByteArray(), 32768, 8, 1, 32)
+        Scrypt.derive("shinobu-test-1".toByteArray(), "shinobu-group-v2".toByteArray(), 32768, 8, 1, 32)
         println("scrypt N=32768 r=8 p=1: ${(System.nanoTime() - t) / 1_000_000} ms")
     }
 }

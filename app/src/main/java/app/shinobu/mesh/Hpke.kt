@@ -10,7 +10,7 @@ import javax.crypto.spec.SecretKeySpec
 
 /**
  * HPKE (RFC 9180), base mode, single shot, with DHKEM(P-256, HKDF-SHA256), HKDF-SHA256 and AES-256-GCM: seals a group
- * secret for one member's encryption key (spec/DESIGN-v0.6-groups.md). The same as ios/BlackoutCore/Hpke.swift, which
+ * secret for one member's encryption key (spec/DESIGN-v0.6-groups.md). The same as ios/ShinobuCore/Hpke.swift, which
  * the iPhone tests check against Apple's own HPKE; both apps check the shared vector (kind: hpke).
  */
 object Hpke {

@@ -1,4 +1,4 @@
-// Copied unchanged from Shinobu-wallet-core, kotlin/src/it/shinobu/wallet/WalletCore.kt (see desktop/src/main/kotlin/it/blackout/desktop/wallet/README.md).
+// Copied unchanged from Shinobu-wallet-core, kotlin/src/it/shinobu/wallet/WalletCore.kt (see desktop/src/main/kotlin/app/shinobu/desktop/wallet/README.md).
 // Change it there and copy it again; the JNI name Java_it_shinobu_wallet_WalletCore_call depends on this package.
 // Shinobu wallet core, Kotlin layer (Android and the desktop app). A thin, typed wrapper over the core's one door:
 // no logic of its own, no keys of its own. Every call blocks while the core works or talks to the network: call
