@@ -19,7 +19,7 @@ import java.io.File
  */
 object ApkShare {
     private const val MIME = "application/vnd.android.package-archive"
-    val URI: Uri = Uri.parse("content://it.shinobu.mesh.apk/Shinobu.apk")
+    val URI: Uri = Uri.parse("content://app.shinobu.mesh.apk/Shinobu.apk")
 
     fun share(a: Activity) {
         if (a.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) { // it has test hooks any app could use

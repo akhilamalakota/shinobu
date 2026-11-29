@@ -3,7 +3,7 @@ android {
     namespace = "app.shinobu.mesh"
     compileSdk = 36
     defaultConfig {
-        applicationId = "it.shinobu.mesh"
+        applicationId = "app.shinobu.mesh"
         minSdk = 26; targetSdk = 36; versionCode = 7; versionName = "0.4.3"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }

@@ -345,7 +345,7 @@ class GroupCrypto private constructor(private val keyBytes: ByteArray, mailbox: 
         private fun DataInputStream.getBytes(): ByteArray = ByteArray(readUnsignedShort()).also { readFully(it) }
 
         /** Code of the Public channel: everyone knows it, so anyone can read and post (spec/FORMAT.md). */
-        const val PUBLIC_CODE = "blackout-public"
+        const val PUBLIC_CODE = "shinobu-public"
     }
 }
 

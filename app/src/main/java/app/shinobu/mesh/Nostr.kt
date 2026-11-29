@@ -10,7 +10,7 @@ import java.util.Base64
  * tests run; [NostrLink] does the WebSockets. Each phone signs with a throwaway key made at every start.
  */
 object Nostr {
-    const val KIND = 31971  // Shinobu's regular (stored) kind on Nostr relays, separate from DarkProof
+    const val KIND = 31971  // Shinobu's regular (stored) kind on Nostr relays
     const val TAG_PREFIX = "sh1-"
     const val KEEP_S = 7 * 24 * 3600L    // relays may delete events after 7 days (NIP-40 expiration)
 
