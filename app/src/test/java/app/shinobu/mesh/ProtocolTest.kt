@@ -3,7 +3,7 @@ package app.shinobu.mesh
 import org.junit.Assert.*
 import org.junit.Test
 
-// The same values as the iPhone's tests (ios/BlackoutCore/Tests), so both apps agree byte for byte.
+// The same values as the iPhone's tests (ios/ShinobuCore/Tests), so both apps agree byte for byte.
 class ProtocolTest {
     private fun hex(b: ByteArray) = b.joinToString("") { "%02x".format(it) }
     private val duomo = Spot(45.46420, 9.19000, 12)

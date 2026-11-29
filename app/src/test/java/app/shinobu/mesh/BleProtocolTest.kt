@@ -6,7 +6,7 @@ import org.junit.Test
 class BleProtocolTest {
 
     @Test fun serviceUuidIsTheSpecConstant() {
-        // spec/FORMAT.md: one service UUID for every Blackout device, whatever its group
+        // spec/FORMAT.md: one service UUID for every Shinobu device, whatever its group
         assertEquals("bec33cd5-a64e-4e1a-b8c1-868db67d0df3", BleProtocol.SERVICE.toString())
     }
 

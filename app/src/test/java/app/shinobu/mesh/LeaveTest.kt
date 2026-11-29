@@ -316,7 +316,7 @@ class LeaveTest {
             for (bad in LeaveWords.NEVER) assertFalse(s, bad in l)
             assertFalse(s, "was told" in l); assertFalse(s, "removed " in l)
         }
-        // Word for word the iPhone's (ios/BlackoutCore/Sources/BlackoutCore/Notices.swift, LeaveWords).
+        // Word for word the iPhone's (ios/ShinobuCore/Sources/ShinobuCore/Notices.swift, LeaveWords).
         assertEquals("Leave My group?", LeaveWords.sheetTitle(g))
         assertEquals("This phone forgets the group, its messages and its keys. A note asks the group's admins to remove you and change the key. To come back you need a new invite.", LeaveWords.sheetText())
         assertEquals("This phone isn't let in, so My group can't be told.", LeaveWords.cantTell(g))

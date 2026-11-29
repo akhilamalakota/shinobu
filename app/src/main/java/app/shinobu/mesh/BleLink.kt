@@ -40,7 +40,7 @@ import android.util.Log
 class BleLink(private val ctx: Context, private val nodeId: String) {
     companion object {
         const val PREFIX = "ble:"
-        private const val TAG = "BlackoutBle"
+        private const val TAG = "ShinobuBle"
         private const val MAX_LINKS = 6
         private const val RETRY_MS = 5_000L
         private const val SWEEP_MS = 5_000L

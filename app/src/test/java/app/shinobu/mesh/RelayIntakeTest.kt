@@ -44,7 +44,7 @@ class RelayIntakeTest {
 
     private val nowMs = 1_800_000_000_000L; private val nowS = nowMs / 1000
     private val bridged = Packet("a8d00000000000c3", nowMs - 10 * 60_000L, 15, ByteArray(100) { 5 })
-    private val box = listOf("t", "dp1-a8d0"); private val x = listOf("x", bridged.id)
+    private val box = listOf("t", "sh1-a8d0"); private val x = listOf("x", bridged.id)
     private fun keptFrom(created: Long) = listOf("expiration", (created + Nostr.KEEP_S).toString())
 
     /** Someone else's packet through the outbox as RelayScope does it, with [copy] as an answer to the #x lookup. True if this phone still posts it. */
@@ -67,7 +67,7 @@ class RelayIntakeTest {
         assertFalse("control: without an expiration it is kept for good", stillPosted(signedEvent(bridged, poster, nowS, listOf(box, x))))
 
         assertTrue("only the x tag: no subscription returns it", stillPosted(signedEvent(bridged, poster, nowS, listOf(x))))
-        assertTrue("another mailbox's tag", stillPosted(signedEvent(bridged, poster, nowS, listOf(listOf("t", "dp1-0794"), x, keptFrom(nowS)))))
+        assertTrue("another mailbox's tag", stillPosted(signedEvent(bridged, poster, nowS, listOf(listOf("t", "sh1-0794"), x, keptFrom(nowS)))))
         assertTrue("the tag without its prefix", stillPosted(signedEvent(bridged, poster, nowS, listOf(listOf("t", "a8d0"), x, keptFrom(nowS)))))
         assertTrue("gone in a minute", stillPosted(signedEvent(bridged, poster, nowS, listOf(box, x, listOf("expiration", (nowS + 60).toString())))))
         assertTrue("a second expiration, gone in a minute", stillPosted(signedEvent(bridged, poster, nowS, listOf(box, x, keptFrom(nowS), listOf("expiration", (nowS + 60).toString())))))
