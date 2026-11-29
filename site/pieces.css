@@ -1,17 +1,16 @@
-/* DRAFT: the pieces the owner picked from the button board (shinobu-button-board.html): 05 Sheen, 07 Chips,
+﻿/* DRAFT: the pieces the owner picked from the button board (shinobu-button-board.html): 05 Sheen, 07 Chips,
    09 Ribbon, 10 Island, 13 Switch, 14 Decode, 15 Spotlight, 19 Depth, 21 Pair, and the messages' pop. One block per piece: to drop a piece, remove its block here and its
    class in index.html. The shapes, lights and timings are the board's; the colors are Shinobu's black, greys and
    white, with the green only for "safe". Every class starts with "p-". */
 .simple {
-  --p-ink: #0B0B0C;
-  --p-soft: #E8E8E8;
-  --p-hi: rgba(255, 255, 255, 0.24);
-  --p-ring: rgba(255, 255, 255, 0.09);
-  --p-lo: rgba(0, 0, 0, 0.42);
-  /* Dark glass: a highlight from the top left, a sheen from top to bottom, a dark base */
-  --p-glass: radial-gradient(120% 150% at 18% -45%, rgba(255, 255, 255, 0.15), transparent 56%), linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 62%), rgba(42, 42, 46, 0.92);
-  /* Its edge: light on the top rim, a faint ring, shade on the bottom rim, a soft drop shadow */
-  --p-glass-edge: inset 0 1px 0 var(--p-hi), inset 0 0 0 1px var(--p-ring), inset 0 -1px 0 var(--p-lo), 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 38px -12px rgba(0, 0, 0, 0.6);
+  --p-ink: #F3ECDC;
+  --p-soft: #1A1A18;
+  --p-hi: rgba(243, 236, 220, 0.55);
+  --p-ring: rgba(10, 10, 10, 0.12);
+  --p-lo: rgba(10, 10, 10, 0.12);
+  /* Warm glass */
+  --p-glass: radial-gradient(120% 150% at 18% -45%, rgba(243, 236, 220, 0.9), transparent 56%), linear-gradient(180deg, rgba(235, 227, 211, 0.95), rgba(222, 210, 188, 0.92) 62%), rgba(235, 227, 211, 0.92);
+  --p-glass-edge: inset 0 1px 0 var(--p-hi), inset 0 0 0 1px var(--p-ring), inset 0 -1px 0 var(--p-lo), 0 1px 2px rgba(10, 10, 10, 0.08), 0 18px 38px -12px rgba(10, 10, 10, 0.18);
   --p-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -29,30 +28,27 @@
 .p-b[disabled] { opacity: 0.5; cursor: default; }
 .p-b[disabled]:active { transform: none; }
 
-/* ---- 05 Sheen: the one main action of a page. A white capsule with dark words, so that on a page of dark glass
-        the eye goes to it first; a band of light crosses it every few seconds. (It was dark glass like the chips
-        until 2026-11-24: with the pages in the menu and the review button, too many things were the same grey.)
-        White means "the main thing here"; dark glass is for what comes second; the menu's pages are plain words. ---- */
-.p-sheen { overflow: hidden; color: var(--p-ink); background: linear-gradient(180deg, #FFFFFF, #E4E4E9); box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.22), 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 44px -16px rgba(255, 255, 255, 0.4); }
-.p-sheen:hover { filter: brightness(1.03); box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.22), 0 1px 2px rgba(0, 0, 0, 0.5), 0 22px 54px -14px rgba(255, 255, 255, 0.6); }
-.p-sheen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%); transform: translateX(-130%); animation: p-sweep 3800ms cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+/* ---- 05 Sheen: primary action. Crimson capsule with warm-light text; a soft band crosses it. ---- */
+.p-sheen { overflow: hidden; color: #F3ECDC; background: linear-gradient(180deg, var(--accent-hover), var(--accent)); box-shadow: inset 0 1px 0 rgba(243,236,220,0.35), inset 0 -1px 0 rgba(10,10,10,0.25), 0 1px 2px rgba(10,10,10,0.18), 0 18px 44px -16px rgba(193,18,31,0.45); }
+.p-sheen:hover { filter: brightness(1.02); box-shadow: inset 0 1px 0 rgba(243,236,220,0.4), inset 0 -1px 0 rgba(10,10,10,0.25), 0 1px 2px rgba(10,10,10,0.18), 0 22px 54px -14px rgba(193,18,31,0.55); }
+.p-sheen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(243,236,220,0.35) 50%, transparent 62%); transform: translateX(-130%); animation: p-sweep 3800ms cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 @keyframes p-sweep { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
 /* The same glass without the band, for a page where several such buttons can show at once: only one has the band */
 .p-sheen.p-noband::after { display: none; }
 
 /* ---- 07 Chips: small glass labels. The other devices under the main action, and "Download" in the menu ---- */
 .p-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.p-chip { height: 34px; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--p-soft); background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), rgba(42, 42, 46, 0.92); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 0 0 1px var(--p-ring), 0 2px 6px rgba(0, 0, 0, 0.3); }
+.p-chip { height: 34px; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--p-soft); background: linear-gradient(180deg, rgba(10, 10, 10, 0.07), rgba(10, 10, 10, 0.02)), rgba(42, 42, 46, 0.92); box-shadow: inset 0 1px 0 rgba(10, 10, 10, 0.15), inset 0 0 0 1px var(--p-ring), 0 2px 6px rgba(10, 10, 10, 0.3); }
 .p-chip:hover { filter: brightness(1.2); }
 .p-chip[hidden] { display: none; }
 /* The chosen one of a set (a tab, a view): brighter glass with a lit rim */
-.p-chip[aria-selected="true"], .p-chip[aria-pressed="true"], .p-chip[aria-current="page"] { color: var(--fg); background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)), rgba(58, 58, 62, 0.94); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3); }
+.p-chip[aria-selected="true"], .p-chip[aria-pressed="true"], .p-chip[aria-current="page"] { color: var(--fg); background: linear-gradient(180deg, rgba(10, 10, 10, 0.16), rgba(10, 10, 10, 0.06)), rgba(58, 58, 62, 0.94); box-shadow: inset 0 1px 0 rgba(10, 10, 10, 0.3), inset 0 0 0 1px rgba(10, 10, 10, 0.4), 0 2px 6px rgba(10, 10, 10, 0.3); }
 /* A chip is 34px tall: this widens what a finger can hit to 44px without changing how it looks */
 .p-chip::before { content: ""; position: absolute; inset: -5px 0; }
 
 /* ---- The small white capsule. Used only inside the island ---- */
-.p-press { color: var(--p-ink); background: linear-gradient(180deg, #FFFFFF, #E6E6EA); box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -12px rgba(255, 255, 255, 0.38); }
-.p-press:hover { filter: brightness(1.03); box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 44px -12px rgba(255, 255, 255, 0.58); }
+.p-press { color: var(--p-ink); background: linear-gradient(180deg, #F3ECDC, #DED2BC); box-shadow: inset 0 1px 0 #F3ECDC, inset 0 -1px 0 rgba(10, 10, 10, 0.2), 0 1px 2px rgba(10, 10, 10, 0.5), 0 12px 32px -12px rgba(10, 10, 10, 0.38); }
+.p-press:hover { filter: brightness(1.03); box-shadow: inset 0 1px 0 #F3ECDC, inset 0 -1px 0 rgba(10, 10, 10, 0.2), 0 1px 2px rgba(10, 10, 10, 0.5), 0 16px 44px -12px rgba(10, 10, 10, 0.58); }
 .p-mini { height: 36px; padding: 0 14px; font-size: 13px; }
 /* 36px to look at, 44px to hit */
 .p-mini::before { content: ""; position: absolute; inset: -4px 0; }
@@ -76,12 +72,12 @@
 /* simple.js holds the rows while the ribbon is out of view, and on a phone until it is fully in view */
 .p-hold .p-track { animation-play-state: paused; }
 @keyframes p-drift { to { transform: translateX(-50%); } }
-.p-pill { display: flex; align-items: center; gap: 10px; padding: 5px 17px 5px 5px; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #4B4B4E, #333336); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.17), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 22px -10px rgba(0, 0, 0, 0.85); }
+.p-pill { display: flex; align-items: center; gap: 10px; padding: 5px 17px 5px 5px; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #DED2BC, #D3C5AC); box-shadow: inset 0 1px 0 rgba(10, 10, 10, 0.17), inset 0 0 0 1px rgba(10, 10, 10, 0.06), 0 10px 22px -10px rgba(10, 10, 10, 0.85); }
 .p-pill:nth-child(odd) { rotate: -2.5deg; }
 .p-pill:nth-child(even) { rotate: 2deg; }
 .p-pill:nth-child(3n) { rotate: -1deg; translate: 0 6px; }
-.p-r2 .p-pill { background: linear-gradient(180deg, #343437, #232325); }
-.p-av { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #101011; color: var(--p-soft); font: 500 12px/1 var(--mono); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.p-r2 .p-pill { background: linear-gradient(180deg, #EBE3D3, #DED2BC); }
+.p-av { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #1A1A18; color: var(--p-soft); font: 500 12px/1 var(--mono); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.12); }
 .p-av .ic { width: 16px; height: 16px; }
 .p-tx { display: grid; gap: 3px; }
 .p-tx b { font: 500 14px/1.1 "Geist", system-ui, sans-serif; color: var(--p-soft); }
@@ -124,14 +120,14 @@
 .p-toggle:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 999px; }
 /* 42px to look at, 44px to hit */
 .p-toggle::before { content: ""; position: absolute; inset: -1px 0; }
-.p-toggle span { position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #FFFFFF, #DCDCE0); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 #FFFFFF; transform: translateX(34px); transition: transform 350ms var(--p-ease), background 300ms ease; }
-.p-cut[data-on="false"] .p-toggle span { transform: translateX(0); background: linear-gradient(180deg, #8F8F94, #6A6A6E); }
+.p-toggle span { position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #C1121F, #8E0C16); color:#F3ECDC; box-shadow: 0 2px 6px rgba(10, 10, 10, 0.5), inset 0 1px 0 #F3ECDC; transform: translateX(34px); transition: transform 350ms var(--p-ease), background 300ms ease; }
+.p-cut[data-on="false"] .p-toggle span { transform: translateX(0); background: linear-gradient(180deg, #7A7468, #5A564F); }
 /* Room for two lines, so the phone below does not move when the sentence changes */
 .p-cutline { max-width: 40ch; min-height: 2.9em; margin: 0; text-align: center; font: 500 13.5px/1.45 "Geist", system-ui, sans-serif; color: var(--p-soft); text-wrap: balance; }
 .p-hops { display: flex; align-items: center; opacity: 0.22; transition: opacity 400ms ease; }
 .p-hops i { position: relative; width: 8px; height: 8px; margin-right: 34px; border-radius: 50%; background: var(--faint); }
 .p-hops i:last-child { margin-right: 0; }
-.p-hops i::after { content: ""; position: absolute; left: 8px; top: 3.5px; width: 34px; height: 1px; background: rgba(255, 255, 255, 0.2); }
+.p-hops i::after { content: ""; position: absolute; left: 8px; top: 3.5px; width: 34px; height: 1px; background: rgba(10, 10, 10, 0.2); }
 .p-hops i:last-child::after { display: none; }
 .p-cut[data-on="false"] .p-hops { opacity: 1; }
 .p-cut[data-on="false"] .p-hops i { animation: p-hop 2400ms linear infinite; }
@@ -139,7 +135,7 @@
 .p-cut[data-on="false"] .p-hops i:nth-child(3) { animation-delay: 800ms; }
 .p-cut[data-on="false"] .p-hops i:nth-child(4) { animation-delay: 1200ms; }
 .p-cut[data-on="false"] .p-hops i:nth-child(5) { animation-delay: 1600ms; }
-@keyframes p-hop { 0%, 12% { background: var(--fg); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16); } 30%, 100% { background: var(--faint); box-shadow: none; } }
+@keyframes p-hop { 0%, 12% { background: var(--fg); box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.16); } 30%, 100% { background: var(--faint); box-shadow: none; } }
 
 /* ---- 14 Decode: one mono line that settles from scrambled letters into its sentence (simple.js), once when it
         comes into view and again on a tap. Mono letters are all one width, so the line never jumps. ---- */
@@ -149,8 +145,8 @@
 /* ---- 15 Spotlight: a card whose edge and corner light up toward the pointer (simple.js sets --sx and --sy).
         With no pointer the light rests at the top left. ---- */
 .p-spot { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: start; justify-items: start; gap: 6px; padding: 20px; border-radius: 20px; background: var(--s1); }
-.p-spot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(230px circle at var(--sx, 28%) var(--sy, 0%), rgba(255, 255, 255, 0.15), transparent 66%); }
-.p-spot::after { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; background: radial-gradient(190px circle at var(--sx, 28%) var(--sy, 0%), rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.08) 72%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.p-spot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(230px circle at var(--sx, 28%) var(--sy, 0%), rgba(10, 10, 10, 0.15), transparent 66%); }
+.p-spot::after { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; background: radial-gradient(190px circle at var(--sx, 28%) var(--sy, 0%), rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.08) 72%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .p-spot-t { margin: 6px 0 0; font: 600 17px/1.2 "Geist", system-ui, sans-serif; letter-spacing: -0.02em; }
 .p-spot-s { margin: 0 0 10px; font: 400 11.5px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); }
 .p-soon { display: inline-flex; align-items: center; height: 34px; color: var(--faint); }
@@ -163,11 +159,11 @@
 .p-dz .phone-slot { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .p-dz.p-turns .phone-slot { will-change: transform; }
 /* The metal band: light, dark, light, dark from the top left */
-.p-dz .phone { background: linear-gradient(145deg, #6D6D72, #242426 38%, #4A4A4E 62%, #171718); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 0 0 1px #000; }
-.p-edge { position: absolute; inset: 0; border-radius: calc(56px * var(--k, 1)); background: #1B1B1D; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); pointer-events: none; }
+.p-dz .phone { background: linear-gradient(145deg, #6D6D72, #242426 38%, #4A4A4E 62%, #171718); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.3), 0 0 0 1px #000; }
+.p-edge { position: absolute; inset: 0; border-radius: calc(56px * var(--k, 1)); background: #1B1B1D; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.07); pointer-events: none; }
 /* The light that moves as it turns. Faint while the phone is flat, so it never gets between you and the screen. */
-.p-glare { position: absolute; inset: 0; border-radius: calc(56px * var(--k, 1)); pointer-events: none; transform: translateZ(1px); opacity: var(--go, 0.3); background: linear-gradient(112deg, transparent calc(var(--gp, 24%) - 24%), rgba(255, 255, 255, 0.15) var(--gp, 24%), transparent calc(var(--gp, 24%) + 24%)); }
-.p-floor { position: absolute; left: 50%; bottom: -8px; width: 60%; height: 26px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.14), transparent); filter: blur(5px); pointer-events: none; }
+.p-glare { position: absolute; inset: 0; border-radius: calc(56px * var(--k, 1)); pointer-events: none; transform: translateZ(1px); opacity: var(--go, 0.3); background: linear-gradient(112deg, transparent calc(var(--gp, 24%) - 24%), rgba(10, 10, 10, 0.15) var(--gp, 24%), transparent calc(var(--gp, 24%) + 24%)); }
+.p-floor { position: absolute; left: 50%; bottom: -8px; width: 60%; height: 26px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 10, 10, 0.14), transparent); filter: blur(5px); pointer-events: none; }
 
 /* ---- 21 Pair: two small phones facing each other, and a message flying from one to the other. Decoration.
         The loop is 4.6 seconds: the dot flies, the message arrives, "Delivered" lights up. ---- */
@@ -177,24 +173,24 @@
 .p-left { transform: rotateY(30deg); }
 .p-right { transform: rotateY(-30deg); }
 .p-dev-e, .p-dev-b, .p-dev-s, .p-dev-l, .p-dev-g { position: absolute; inset: 0; border-radius: 28px; }
-.p-dev-e { background: #1B1B1D; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
-.p-dev-b { background: linear-gradient(145deg, #6D6D72, #242426 38%, #4A4A4E 62%, #171718); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
-.p-dev-s { inset: 5px; border-radius: 23px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 2px #050505; }
-.p-dev-s::before { content: ""; position: absolute; left: 50%; top: 7px; width: 40px; height: 12px; margin-left: -20px; border-radius: 999px; background: #0E0E0F; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.p-dev-e { background: #1B1B1D; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.07); }
+.p-dev-b { background: linear-gradient(145deg, #6D6D72, #242426 38%, #4A4A4E 62%, #171718); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.3); }
+.p-dev-s { inset: 5px; border-radius: 23px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 2px #0A0A0A; }
+.p-dev-s::before { content: ""; position: absolute; left: 50%; top: 7px; width: 40px; height: 12px; margin-left: -20px; border-radius: 999px; background: #1A1A18; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.06); }
 .p-dev-l { inset: 32px 11px 11px; border-radius: 0; transform-style: preserve-3d; display: grid; align-content: start; gap: 8px; }
 .p-dev-l > * { margin: 0; }
 .p-z1 { transform: translateZ(12px); }
 .p-z2 { transform: translateZ(26px); }
-.p-dev-g { pointer-events: none; transform: translateZ(1px); background: linear-gradient(112deg, transparent calc(var(--gp, 34%) - 24%), rgba(255, 255, 255, 0.15) var(--gp, 34%), transparent calc(var(--gp, 34%) + 24%)); }
+.p-dev-g { pointer-events: none; transform: translateZ(1px); background: linear-gradient(112deg, transparent calc(var(--gp, 34%) - 24%), rgba(10, 10, 10, 0.15) var(--gp, 34%), transparent calc(var(--gp, 34%) + 24%)); }
 .p-dstat { padding-bottom: 6px; text-align: center; font: 500 9.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
-.p-db { justify-self: start; max-width: 88%; padding: 7px 10px; border-radius: 14px; background: var(--s2); color: var(--p-soft); font: 400 12px/1.3 "Geist", system-ui, sans-serif; box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.9); }
+.p-db { justify-self: start; max-width: 88%; padding: 7px 10px; border-radius: 14px; background: var(--s2); color: var(--p-soft); font: 400 12px/1.3 "Geist", system-ui, sans-serif; box-shadow: 0 10px 18px -8px rgba(10, 10, 10, 0.9); }
 .p-db.p-me { justify-self: end; background: var(--fg); color: var(--p-ink); }
 .p-dmeta { justify-self: end; font: 500 9px/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--safe); }
 .p-who { position: absolute; left: 0; right: 0; bottom: -28px; text-align: center; font: 500 10.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
 .p-fly { position: absolute; left: 50%; top: 50%; width: 176px; height: 64px; margin: -56px 0 0 -88px; transform: translateZ(30px); }
 .p-fly svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .p-fx { position: absolute; left: 0; bottom: 8px; animation: p-fx 4600ms linear infinite; }
-.p-fy { display: block; width: 9px; height: 9px; margin: 0 0 -4px -4px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.55); animation: p-fy 4600ms linear infinite; }
+.p-fy { display: block; width: 9px; height: 9px; margin: 0 0 -4px -4px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 14px 4px rgba(10, 10, 10, 0.55); animation: p-fy 4600ms linear infinite; }
 @keyframes p-fx { 0%, 18% { transform: translateX(4px); } 55%, 100% { transform: translateX(172px); } }
 @keyframes p-fy { 0%, 17% { transform: translateY(0); opacity: 0; } 18% { transform: translateY(0); opacity: 1; animation-timing-function: cubic-bezier(0, 0, 0.5, 1); } 36.5% { transform: translateY(-36px); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 1, 1); } 55% { transform: translateY(0); opacity: 1; } 58%, 100% { transform: translateY(0); opacity: 0; } }
 .p-rxb { transform-origin: 0 100%; animation: p-rxb 4600ms linear infinite; }
