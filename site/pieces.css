@@ -38,11 +38,11 @@
 
 /* ---- 07 Chips: small glass labels. The other devices under the main action, and "Download" in the menu ---- */
 .p-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.p-chip { height: 34px; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--p-soft); background: linear-gradient(180deg, rgba(10, 10, 10, 0.07), rgba(10, 10, 10, 0.02)), rgba(42, 42, 46, 0.92); box-shadow: inset 0 1px 0 rgba(10, 10, 10, 0.15), inset 0 0 0 1px var(--p-ring), 0 2px 6px rgba(10, 10, 10, 0.3); }
-.p-chip:hover { filter: brightness(1.2); }
+.p-chip { height: 34px; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--fg); background: linear-gradient(180deg, rgba(235,227,211,0.95), rgba(222,210,188,0.92)); box-shadow: inset 0 1px 0 rgba(243,236,220,0.8), inset 0 0 0 1px rgba(10,10,10,0.1), 0 2px 6px rgba(10,10,10,0.08); }
+.p-chip:hover { filter: brightness(0.98); }
 .p-chip[hidden] { display: none; }
 /* The chosen one of a set (a tab, a view): brighter glass with a lit rim */
-.p-chip[aria-selected="true"], .p-chip[aria-pressed="true"], .p-chip[aria-current="page"] { color: var(--fg); background: linear-gradient(180deg, rgba(10, 10, 10, 0.16), rgba(10, 10, 10, 0.06)), rgba(58, 58, 62, 0.94); box-shadow: inset 0 1px 0 rgba(10, 10, 10, 0.3), inset 0 0 0 1px rgba(10, 10, 10, 0.4), 0 2px 6px rgba(10, 10, 10, 0.3); }
+.p-chip[aria-selected="true"], .p-chip[aria-pressed="true"], .p-chip[aria-current="page"] { color: #F3ECDC; background: linear-gradient(180deg, var(--accent-hover), var(--accent)); box-shadow: inset 0 1px 0 rgba(243,236,220,0.3), inset 0 0 0 1px rgba(10,10,10,0.12), 0 2px 8px rgba(193,18,31,0.25); }
 /* A chip is 34px tall: this widens what a finger can hit to 44px without changing how it looks */
 .p-chip::before { content: ""; position: absolute; inset: -5px 0; }
 
